@@ -165,10 +165,15 @@ export function deMarca(productos: readonly Producto[], slug: string): Producto[
   return productos.filter((producto) => marcasDeProducto(producto).map(slugMarca).includes(slug))
 }
 
+/** Editor's Picks: las prendas que la tienda marca con `editorsPick`. */
+export function editorsPicks(productos: readonly Producto[]): Producto[] {
+  return productos.filter((producto) => producto.editorsPick === true)
+}
+
 /**
  * Las prendas rebajadas, cada una solo con sus colores rebajados: un color
- * puede estar en rebaja mientras el otro sigue a precio normal, y en /sale
- * solo entra el que de verdad esta rebajado.
+ * puede estar en rebaja mientras el otro sigue a precio normal, y solo
+ * cuenta como rebajado el que de verdad lo esta.
  */
 export function enRebaja(productos: readonly Producto[]): Producto[] {
   return productos

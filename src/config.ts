@@ -48,12 +48,12 @@ export const VENTA = {
   entrega: { minimo: 10, maximo: 15 },
   /**
    * Devolucion con reembolso del dinero, en dias calendario desde que llega
-   * la prenda. No aplica al sale: alli la venta es final.
+   * la prenda. No aplica a lo rebajado: ahi la venta es final.
    */
   devoluciones: { dias: 30 },
   /**
    * Derecho de retracto de la Ley 1480 (art. 47) para ventas a distancia:
-   * cinco dias habiles desde la entrega, tambien en el sale. Es ley, no una
+   * cinco dias habiles desde la entrega, tambien en rebaja. Es ley, no una
    * decision de la tienda: no se puede bajar.
    */
   retracto: { diasHabiles: 5 },

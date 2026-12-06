@@ -347,11 +347,10 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
           </p>
 
           {/* Antes de escribir, no despues de pagar: quien compra rebajado
-              tiene que saber que no hay devolucion. Solo el color rebajado,
-              que es el que entra en /sale. */}
+              tiene que saber que no hay devolucion. Solo el color rebajado. */}
           {enRebaja && (
             <p class="secundario venta-final">
-              Venta final: las prendas del sale no tienen cambio ni devolución.{' '}
+              Venta final: las prendas en rebaja no tienen cambio ni devolución.{' '}
               <a href="/devoluciones/">Política de devoluciones</a>
             </p>
           )}

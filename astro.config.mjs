@@ -29,8 +29,8 @@ function ultimoCambio(archivo) {
 }
 
 /**
- * Las paginas que piden `noindex` (una marca sin ficha ni piezas, el sale sin
- * rebajas) no van al sitemap: un sitemap que pide rastrear lo que la propia
+ * Las paginas que piden `noindex` (una marca sin ficha ni piezas, Editor's Picks
+ * sin prendas) no van al sitemap: un sitemap que pide rastrear lo que la propia
  * pagina pide no indexar es una contradiccion que Search Console marca como
  * error. La decision vive en cada pagina (prop `sinIndexar` del layout); aqui
  * solo se lee el HTML ya generado, asi que no hay una segunda lista que

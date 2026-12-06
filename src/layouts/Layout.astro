@@ -28,7 +28,7 @@ interface Props {
   sinCanonica?: boolean
   /**
    * Pagina que existe pero no tiene nada que ofrecer todavia: una marca sin
-   * ficha ni piezas, o el sale sin rebajas. Se rastrea -- los enlaces siguen
+   * ficha ni piezas, o Editor's Picks sin prendas. Se rastrea -- los enlaces siguen
    * contando -- pero no se pide que salga en resultados. Tambien la saca del
    * sitemap (lo hace la integracion de astro.config.mjs leyendo esta etiqueta).
    */
@@ -115,12 +115,12 @@ const tituloCompleto =
 
 /**
  * Las dos secciones del catalogo, siempre a la vista en la cabecera: la
- * rebaja y la tienda entera. Marcan la que se esta viendo; las categorias y
+ * seleccion de la casa y la tienda entera. Marcan la que se esta viendo; las categorias y
  * las marcas ya tienen su propio camino, los filtros y el menu.
  */
 const ruta = Astro.url.pathname
 const secciones = [
-  { href: '/sale/', texto: 'Sale', clase: 'enlace-catalogo--sale' },
+  { href: '/editors-picks/', texto: 'Editor’s Picks', clase: 'enlace-catalogo--picks' },
   { href: '/', texto: 'Exclusives', clase: '' },
 ]
 
@@ -382,11 +382,12 @@ const enArchivo = ruta.startsWith('/marca/')
     color: var(--texto);
     font-size: 1.0566rem;
   }
-  /* El burdeos es el unico color de la paleta y se gasta en lo que vende: la
-     rebaja. */
-  .enlace-catalogo--sale {
-    color: var(--burdeos);
-    text-transform: uppercase;
+  /* La seleccion de la casa va en la serif de los titulares, en cursiva: se
+     lee como una firma, no como otra categoria. */
+  .enlace-catalogo--picks {
+    font-family: var(--fuente-titular);
+    font-style: italic;
+    font-size: 1.2rem;
   }
   .enlace-catalogo:hover { text-decoration: underline; }
   .enlace-catalogo[aria-current='page'] {

@@ -6,9 +6,9 @@ import { CONFIG, INSTAGRAM_URL, VENTA } from '../config'
  * Politica de devoluciones.
  *
  * Tres casos, en el orden en que se preguntan: devolver una prenda a precio
- * normal (30 dias, con el dinero de vuelta), una del sale (venta final) y una
+ * normal (30 dias, con el dinero de vuelta), una rebajada (venta final) y una
  * que llego con defecto. El retracto y la garantia van aparte porque son ley
- * (Ley 1480 de 2011, Estatuto del Consumidor) y valen tambien en el sale: la
+ * (Ley 1480 de 2011, Estatuto del Consumidor) y valen tambien en rebaja: la
  * pagina no puede prometer menos que eso.
  *
  * Los plazos salen de VENTA, igual que en la ficha estructurada: si cambian,
@@ -23,7 +23,7 @@ const whatsapp = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIC
 ---
 <Layout
   titulo="Política de devoluciones"
-  descripcion={`Devuelve tu prenda hasta ${dias} días después de recibirla y te reintegramos el dinero. Las prendas del sale son venta final, salvo retracto y garantía.`}
+  descripcion={`Devuelve tu prenda hasta ${dias} días después de recibirla y te reintegramos el dinero. Las prendas en rebaja son venta final, salvo retracto y garantía.`}
 >
   <article class="contenedor politica">
     <h1>Política de devoluciones</h1>
@@ -39,7 +39,7 @@ const whatsapp = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIC
       <li>El envío de la devolución corre por tu cuenta.</li>
     </ul>
 
-    <h2>Prendas del sale</h2>
+    <h2>Prendas en rebaja</h2>
     <p>
       Las prendas rebajadas son <strong>venta final</strong>: no tienen devolución ni cambio. Esto no
       afecta el derecho de retracto ni la garantía, que se explican abajo.
@@ -75,7 +75,7 @@ const whatsapp = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIC
     <h2>Derecho de retracto</h2>
     <p>
       Como compraste a distancia, la ley te da <strong>{retracto} días hábiles</strong> desde la
-      entrega para arrepentirte de la compra, también en prendas del sale (artículo 47 de la Ley
+      entrega para arrepentirte de la compra, también en prendas en rebaja (artículo 47 de la Ley
       1480 de 2011). Aplican las mismas condiciones de la prenda y el envío de vuelta corre por tu
       cuenta. Te reintegramos el dinero completo, a más tardar en 30 días calendario.
     </p>
@@ -85,7 +85,7 @@ const whatsapp = `https://wa.me/${telefono.replace(/\D/g, '')}?text=${encodeURIC
       Si la prenda llega con un defecto de fábrica o no es la que pediste, escríbenos con fotos
       apenas la recibas. Nosotros pagamos el envío y, según el caso, la reparamos, la cambiamos por
       una igual o te devolvemos el dinero, como lo establece la garantía legal de la Ley 1480 de
-      2011. Esto aplica también a las prendas del sale.
+      2011. Esto aplica también a las prendas en rebaja.
     </p>
 
     <p class="nota">

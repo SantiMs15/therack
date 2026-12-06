@@ -47,7 +47,7 @@ export function generoDe(categoria: Categoria): Genero | null {
  * si una prenda se queda sin el, que es preferible a una prenda que no
  * aparece en ningun filtro.
  */
-export const TIPOS = ['bolso', 'buzo', 'camiseta', 'chaqueta', 'gafas', 'hoodie', 'morral', 'pantalon', 'polo', 'sweater'] as const
+export const TIPOS = ['bolso', 'buzo', 'camiseta', 'chaqueta', 'gafas', 'gorra', 'hoodie', 'morral', 'pantalon', 'polo', 'sweater'] as const
 export type Tipo = (typeof TIPOS)[number]
 
 /** En plural: el desplegable nombra grupos de prendas, no una prenda. */
@@ -57,6 +57,7 @@ export const ETIQUETAS_TIPO: Record<Tipo, string> = {
   camiseta: 'Camisetas',
   chaqueta: 'Chaquetas',
   gafas: 'Gafas',
+  gorra: 'Gorras',
   hoodie: 'Hoodies',
   morral: 'Morrales',
   pantalon: 'Pantalones',
@@ -76,6 +77,7 @@ export const ETIQUETAS_TIPO_UNA: Record<Tipo, string> = {
   camiseta: 'Camiseta',
   chaqueta: 'Chaqueta',
   gafas: 'Gafas',
+  gorra: 'Gorra',
   hoodie: 'Hoodie',
   morral: 'Morral',
   pantalon: 'Pantalón',
@@ -170,7 +172,7 @@ export const VarianteSchema = z.strictObject({
   /**
    * Opcionales y, si se declaran, MANDAN sobre los de la prenda: el mismo
    * criterio que `tallas`. Hay colores que se rebajan mientras el otro sigue
-   * a precio normal, y solo ese color entra en /sale.
+   * a precio normal, y solo ese color se marca como rebajado.
    */
   precio: z.number().int('variante.precio: debe ser entero').positive().optional(),
   precioAnterior: z.number().int('variante.precioAnterior: debe ser entero').positive().optional(),
@@ -206,7 +208,7 @@ export const ProductoSchema = z.strictObject({
   precio: z.number().int('precio: debe ser entero').positive('precio: debe ser positivo'),
   /**
    * Precio de antes de la rebaja. Declararlo es lo que mete la prenda en
-   * /sale y pinta el precio tachado con el descuento: no hay otro interruptor
+   * rebaja y pinta el precio tachado con el descuento: no hay otro interruptor
    * que mantener aparte y que pueda contradecirlo.
    */
   precioAnterior: z
@@ -224,6 +226,12 @@ export const ProductoSchema = z.strictObject({
    * 1, 4 y 7.
    */
   arriba: z.boolean().optional(),
+  /**
+   * Entra en Editor's Picks: la seleccion personal de la tienda, las prendas
+   * que mas nos gustan. No tiene que ver con el precio: una prenda rebajada
+   * no entra sola, y una a precio normal puede estar.
+   */
+  editorsPick: z.boolean().optional(),
 })
 
 export type Producto = z.infer<typeof ProductoSchema>

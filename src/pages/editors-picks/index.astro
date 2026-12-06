@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import RejillaProductos from '../../components/RejillaProductos.astro'
+import { productos } from '../../data/productos'
+import { editorsPicks, marcasParaTexto, tarjetasEnOrden } from '../../lib/catalogo'
+import { fichaCategoria, fichaMigas, serializar, type Miga } from '../../lib/datos-estructurados'
+import { CONFIG, MARCAS_PRIMERO, VENTA } from '../../config'
+
+/**
+ * Editor's Picks: la seleccion de la casa. Las prendas que mas nos gustan,
+ * marcadas con `editorsPick` en productos.ts. No depende del precio.
+ *
+ * La pagina existe siempre, haya seleccion o no: esta fija en la cabecera, y
+ * un enlace de la cabecera que lleva a un 404 es peor que una pagina vacia.
+ */
+const picks = editorsPicks(productos)
+
+const descripcion = picks.length
+  ? `Editor's Picks de ${CONFIG.nombre}: las prendas que más nos gustan, de ` +
+    `${marcasParaTexto(picks, MARCAS_PRIMERO, 3)}. ` +
+    `Envío gratis a toda Colombia en ${VENTA.entrega.minimo} a ${VENTA.entrega.maximo} días.`
+  : `Editor's Picks de ${CONFIG.nombre}: las prendas que más nos gustan. Muy pronto.`
+
+if (!Astro.site) {
+  throw new Error('Astro.site no esta definido: revisa el campo `site` en astro.config.mjs')
+}
+const migas: Miga[] = [{ nombre: 'Inicio', ruta: '/' }, { nombre: "Editor's Picks" }]
+const migasJson = serializar(fichaMigas(migas, Astro.site))
+
+const listadoJson = picks.length
+  ? serializar(
+      fichaCategoria({
+        nombre: "Editor's Picks",
+        descripcion,
+        url: new URL('/editors-picks/', Astro.site).href,
+        urls: tarjetasEnOrden(picks).map(
+          ({ producto, variante }) =>
+            new URL(`/producto/${producto.slug}/${variante.slug}/`, Astro.site).href
+        ),
+      })
+    )
+  : null
+---
+<Layout
+  titulo="Editor’s Picks: las prendas que más nos gustan"
+  descripcion={descripcion}
+  sinIndexar={picks.length === 0}
+>
+  <script type="application/ld+json" is:inline set:html={migasJson}></script>
+  {listadoJson && <script type="application/ld+json" is:inline set:html={listadoJson}></script>}
+
+  <div class="contenedor catalogo-pagina">
+    <header class="entrada">
+      <h1>Editor’s Picks</h1>
+      <p>Lo que más nos gusta de la tienda, escogido a mano.</p>
+    </header>
+    {picks.length ? (
+      <RejillaProductos productos={picks} ordenable />
+    ) : (
+      <p class="vacio">
+        Estamos escogiendo la selección. <a href="/">Mira las Exclusives</a>.
+      </p>
+    )}
+  </div>
+</Layout>
+
+<style>
+  .catalogo-pagina { padding-block: var(--espacio-2) var(--espacio-4); }
+  .entrada { padding-block: var(--espacio-1) var(--espacio-2); }
+  .entrada h1 {
+    font-family: var(--fuente-titular);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1;
+    margin: 0;
+  }
+  .entrada p {
+    color: var(--texto-suave);
+    margin: 0.5rem 0 0;
+  }
+  .vacio {
+    color: var(--texto-suave);
+    padding-block: var(--espacio-4);
+  }
+  .vacio a {
+    color: var(--texto);
+    text-underline-offset: 0.35em;
+  }
+</style>

@@ -236,7 +236,15 @@ const archivo: unknown[] = [
   },
 
   {
+    nombre: 'Market Studios',
+  },
+
+  {
     nombre: 'New Balance',
+  },
+
+  {
+    nombre: 'New Era',
   },
 
   {
@@ -255,6 +263,10 @@ const archivo: unknown[] = [
         'La trajimos por su equipo técnico: piezas pensadas para entrenar que también se ven bien fuera de la cancha, y que aquí se consiguen originales.',
       ],
     },
+  },
+
+  {
+    nombre: 'Nude Project',
   },
 
   {
