@@ -297,6 +297,35 @@ const catalogo: unknown[] = [
     ],
     destacado: true,
   },
+  {
+    slug: 'eme-studios-thrill-master-knit-sweater',
+    nombre: 'Thrill Navy Master Knit Sweater',
+    marca: 'Eme Studios',
+    categoria: 'hombre',
+    tipo: 'buzo',
+    precio: 396000,
+    tallas: [...TALLAS_HOMBRE],
+    descripcion:
+      'Buzo de punto grueso Eme Studios en azul marino, cuello redondo acanalado y franja crema en pecho y mangas con EME tejido en burdeos al frente y STUDIOS en la espalda.',
+    variantes: [
+      {
+        color: 'Azul marino',
+        slug: 'azul-marino',
+        imagenes: [
+          {
+            archivo: 'eme-studios-thrill-master-knit-sweater-azul-marino-frente.jpg',
+            alt: 'Buzo de punto Eme Studios azul marino, vista frontal de la prenda sola con la franja crema y EME tejido en burdeos en el pecho',
+          },
+          {
+            archivo: 'eme-studios-thrill-master-knit-sweater-azul-marino-espalda.jpg',
+            alt: 'Buzo de punto Eme Studios azul marino, vista de espalda de la prenda sola con la franja crema y STUDIOS tejido en burdeos',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+  },
 ]
 
 export const productos: Producto[] = validarCatalogo(catalogo)
