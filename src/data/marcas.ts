@@ -50,10 +50,12 @@ const archivo: unknown[] = [
       fundacion: 2014,
       fundadores: ['Teddy Santis'],
       propuesta:
-        'El Nueva York de los noventa hecho ropa de todos los días.',
+        'El Nueva York de los noventa hecho ropa de todos los días: camisetas, buzos y gorras de Aimé Leon Dore.',
+      lema: 'Nueva York hecho ropa',
       texto: [
         'Teddy Santis creció en Queens y montó la marca sin venir de la moda: abrió una tienda en el Lower East Side y se puso a vestir a la gente que ya conocía. Esa es toda la historia, y se nota en la ropa.',
-        'La trajimos porque resuelve algo que en Colombia falta: prendas que se ven caras sin gritar el logo. Un polo de punto, una sudadera de peso, una gorra con la M de Mets bordada pequeña. Se ponen un lunes.',
+        'Con los años llegaron las colaboraciones que la volvieron conocida fuera de Nueva York: los New Balance 550 que rescató del archivo y los Porsche 911 restaurados con sus colores. Aimé Leon Dore y Porsche, un carro y una marca de ropa, contando la misma idea de lujo tranquilo.',
+        'La trajimos porque resuelve algo que en Colombia falta: prendas que se ven caras sin gritar el logo. Una camiseta de algodón grueso, un buzo de punto, una gorra con la M de Mets bordada pequeña. Se ponen un lunes.',
       ],
     },
   },
@@ -64,6 +66,20 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Asics',
+    ficha: {
+      pais: 'Japón',
+      ciudad: 'Kobe',
+      fundacion: 1949,
+      fundadores: ['Kihachiro Onitsuka'],
+      propuesta:
+        'Tenis Asics originales para hombre y mujer: la amortiguación Gel, del Gel-Kayano y el Novablast para correr al Gel-NYC para la calle.',
+      lema: 'tenis Gel-Kayano y Gel-NYC',
+      texto: [
+        'Asics es una marca de Japón. Su historia empieza en 1949 en Kobe, cuando Kihachiro Onitsuka se puso a hacer zapatillas de baloncesto. En 1977 su empresa se fusionó con otras dos y tomó el nombre de Asics, que sale de una frase en latín: anima sana in corpore sano, alma sana en cuerpo sano.',
+        'Su sello es la amortiguación Gel, que se ve en la suela de casi todos sus tenis. Con ella hizo el Gel-Kayano, uno de los tenis de running más vendidos desde los noventa, y después el Gel-Nimbus y el Novablast. Hoy los modelos de archivo, como el Gel-Kayano 14, el Gel-NYC o el Gel-1130, se llevan más en la calle que en la pista.',
+        'La trajimos porque son tenis técnicos que no se ven técnicos: se corre con ellos y se sale con ellos, y aquí se consiguen originales.',
+      ],
+    },
   },
 
   {
@@ -76,6 +92,19 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Birkenstock',
+    ficha: {
+      pais: 'Alemania',
+      fundacion: 1774,
+      fundadores: ['Johann Adam Birkenstock'],
+      propuesta:
+        'Sandalias y zuecos Birkenstock originales, con la plantilla de corcho que se amolda al pie: la Arizona y el Boston.',
+      lema: 'sandalias Arizona y zuecos Boston',
+      texto: [
+        'Birkenstock es una marca de Alemania. El primer zapatero de la familia, Johann Adam Birkenstock, aparece en los registros de una parroquia en 1774, y a finales del siglo XIX sus descendientes empezaron a hacer plantillas que seguían la forma del pie.',
+        'De esa plantilla de corcho y látex sale todo lo demás. En 1973 llegó la Arizona, la sandalia Birkenstock de dos tiras que hoy es la más reconocible de la marca, y después el Boston, el zueco cerrado que se volvió de los más buscados. Son chanclas para unos y calzado de diario para otros.',
+        'La trajimos porque es el calzado que se pone uno sin pensar y se amolda con el uso: con los años se vuelve más cómodo, no menos. Aquí se consigue Birkenstock original en Colombia.',
+      ],
+    },
   },
 
   {
@@ -86,11 +115,11 @@ const archivo: unknown[] = [
       fundacion: 1968,
       fundadores: ['Calvin Klein', 'Barry Schwartz'],
       propuesta:
-        'Minimalismo de Nueva York, original: el boxer con el nombre en el elástico, jeans y básicos sin adornos.',
-      lema: 'minimalismo de Nueva York',
+        'Minimalismo de Nueva York, original: el boxer Calvin Klein con el nombre en el elástico, tenis, gorras y básicos sin adornos.',
+      lema: 'boxer, tenis y gorras',
       texto: [
-        'Calvin Klein es una marca de Estados Unidos. Calvin Klein la fundó en Nueva York en 1968 con Barry Schwartz, su amigo de infancia, y empezaron haciendo abrigos.',
-        'Su sello es el minimalismo: líneas limpias, pocos colores y nada que sobre. En los ochenta puso su nombre en el elástico de la ropa interior, y el boxer Calvin Klein se volvió la prenda más reconocible de la marca, junto a sus jeans.',
+        'Calvin Klein es una marca de Estados Unidos. El diseñador Calvin Klein la fundó en Nueva York en 1968 con Barry Schwartz, su amigo de infancia, y empezaron haciendo abrigos.',
+        'Su sello es el minimalismo: líneas limpias, pocos colores y nada que sobre. En los ochenta puso su nombre en el elástico de la ropa interior, y el boxer Calvin Klein se volvió la prenda más reconocible de la marca, junto a sus jeans. Hoy ese mismo logo va en camisas, chaquetas, gorras y tenis Calvin Klein para hombre y mujer.',
         'La trajimos porque son los básicos que se usan todos los días, y en los básicos es donde más se nota la diferencia de llevar algo original.',
       ],
     },
@@ -104,11 +133,11 @@ const archivo: unknown[] = [
       fundacion: 1978,
       fundadores: ['Renzo Rosso'],
       propuesta:
-        'El denim italiano que se atrevió a ser irreverente: buzos y hoodies originales con el logo Oval D.',
-      lema: 'el denim italiano',
+        'El denim italiano que se atrevió a ser irreverente: jeans, tenis, bolsos y camisetas Diesel originales con el logo Oval D.',
+      lema: 'jeans, tenis y bolsos',
       texto: [
         'Diesel es una marca de Italia. Renzo Rosso la fundó en 1978 en Molvena, un pueblo del Véneto, con una idea sencilla: hacer jeans que no se parecieran a los de nadie más.',
-        'En los noventa se hizo famosa por sus campañas provocadoras con el lema For Successful Living, el mismo que hoy aparece estampado en sus prendas. Desde 2020 la dirige Glenn Martens, que recuperó el logo Oval D y le dio a la marca un aire más joven y experimental.',
+        'En los noventa se hizo famosa por sus campañas provocadoras con el lema For Successful Living, el mismo que hoy aparece estampado en sus prendas. Desde 2020 la dirige Glenn Martens, que recuperó el logo Oval D y lo llevó a todo: camisetas, pantalones, bolsos Diesel para mujer y tenis Diesel para hombre.',
         'La trajimos porque es streetwear con historia: buzos y hoodies con diseño propio, que se reconocen de lejos y aquí se consiguen originales.',
       ],
     },
@@ -171,6 +200,21 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Essentials',
+    ficha: {
+      nombreBusqueda: 'Fear of God Essentials',
+      pais: 'Estados Unidos',
+      ciudad: 'Los Ángeles',
+      fundacion: 2013,
+      fundadores: ['Jerry Lorenzo'],
+      propuesta:
+        'La línea de básicos de Fear of God: hoodies Essentials, camisetas y ropa oversize con el logo en el pecho.',
+      lema: 'hoodies oversize',
+      texto: [
+        'Essentials es la línea de básicos de Fear of God, la marca que Jerry Lorenzo fundó en Los Ángeles en 2013. Lorenzo no venía de la moda: trabajó en el béisbol y en la promoción de eventos antes de sacar su primera colección.',
+        'Fear of God se hizo un nombre con prendas amplias, colores tierra y precios de lujo, y más tarde con su línea deportiva junto a Adidas. En 2018 sacó Essentials para llevar esa misma silueta a la ropa de todos los días: hoodies, camisetas y pantalones de sudadera con el logo en el pecho, a un precio más alcanzable.',
+        'La trajimos porque el hoodie Essentials es el que mejor resuelve el oversize: tela de peso, corte amplio sin verse descuidado y colores que combinan con todo. Aquí se consigue original.',
+      ],
+    },
   },
 
   {
@@ -181,12 +225,12 @@ const archivo: unknown[] = [
       fundacion: 1924,
       fundadores: ['Hugo Boss'],
       propuesta:
-        'Sastrería alemana llevada a la calle: gorras, zapatos y ropa original con el corte limpio de BOSS.',
-      lema: 'sastrería alemana',
+        'Sastrería alemana llevada a la calle: zapatos, tenis, gorras y camisetas Hugo Boss originales, con el corte limpio de BOSS.',
+      lema: 'zapatos, gorras y camisetas',
       texto: [
         'Hugo Boss es una marca alemana. Hugo Boss abrió su taller de confección en 1924 en Metzingen, un pueblo del sur de Alemania donde la marca sigue teniendo su sede.',
-        'Se hizo un nombre con la sastrería: trajes de corte preciso que en los años ochenta vistieron a medio mundo. Hoy tiene dos líneas, BOSS, la más clásica, y HUGO, la más joven, y la misma precisión llega a gorras, zapatos y ropa de diario.',
-        'La trajimos porque es la forma de llevar esa sastrería sin ponerse un traje: una gorra, unos zapatos o una prenda de BOSS suben cualquier pinta sin que se note el esfuerzo.',
+        'Se hizo un nombre con la sastrería: sacos y trajes de corte preciso que en los años ochenta vistieron a medio mundo. Hoy tiene dos líneas, BOSS, la más clásica, y HUGO, la más joven, y la misma precisión llega a camisas, polos, jeans, gorras, zapatos y tenis Hugo Boss para hombre.',
+        'La trajimos porque es la forma de llevar esa sastrería sin ponerse un traje: una gorra, unos zapatos o una camiseta de BOSS suben cualquier pinta sin que se note el esfuerzo.',
       ],
     },
   },
@@ -199,12 +243,12 @@ const archivo: unknown[] = [
       fundacion: 1984,
       fundadores: ['Karl Lagerfeld'],
       propuesta:
-        'Bolsos y ropa original con la silueta de Karl, la coleta y las gafas oscuras: París en blanco y negro.',
-      lema: 'el estilo de París',
+        'Bolsos, tenis y camisetas Karl Lagerfeld originales, con la silueta de Karl y sus gafas oscuras: París en blanco y negro.',
+      lema: 'bolsos y tenis de París',
       texto: [
         'Karl Lagerfeld es una marca francesa, nacida en París en 1984 con el nombre del diseñador que la creó.',
-        'Su firma es fácil de reconocer: la silueta de Karl, con la coleta blanca y las gafas oscuras, y una paleta que casi no sale del blanco y el negro. Con esa identidad hace bolsos, ropa y accesorios, sobre todo para mujer.',
-        'La trajimos porque es moda de París a un precio que se puede alcanzar, y sus bolsos son de las piezas que más se buscan de la marca en Colombia.',
+        'Su logo es fácil de reconocer: la silueta de Karl, con la coleta blanca y las gafas oscuras, y a veces a su lado Choupette, la gata que se volvió casi tan famosa como él. La paleta casi no sale del blanco y el negro, y con esa identidad hace bolsos, tenis, camisetas y accesorios, sobre todo para mujer.',
+        'La trajimos porque es moda de París a un precio que se puede alcanzar, y los bolsos Karl Lagerfeld son de las piezas que más se buscan de la marca en Colombia.',
       ],
     },
   },
@@ -221,12 +265,12 @@ const archivo: unknown[] = [
       fundacion: 1933,
       fundadores: ['René Lacoste', 'André Gillier'],
       propuesta:
-        'El polo de piqué que nació en las canchas de tenis en 1933, original y con el cocodrilo en el pecho.',
-      lema: 'el cocodrilo francés',
+        'El polo de piqué que nació en las canchas de tenis en 1933, con el cocodrilo en el pecho. También buzos, gorras y tenis Lacoste.',
+      lema: 'polos, tenis y gorras',
       texto: [
         'Lacoste es una marca francesa. Nació en 1933, cuando el tenista René Lacoste se asoció con André Gillier, dueño de una fábrica de punto, para hacer la camisa que él mismo usaba en la cancha: un polo de piqué de algodón, de manga corta, más fresco que las camisas de la época.',
-        'El cocodrilo viene de un apodo. La prensa de Estados Unidos empezó a llamar así a René Lacoste por una apuesta sobre una maleta de piel de cocodrilo, y él se lo hizo bordar en la chaqueta. Cuando salió el polo, el cocodrilo fue al pecho, y fue de los primeros logos que se vieron por fuera de una prenda.',
-        'La trajimos porque es de las marcas que más se buscan en Colombia, y comprarla original no debería ser una apuesta. Aquí no solo está el polo clásico: también hay buzos, hoodies y polos de punto de la temporada.',
+        'El cocodrilo viene de un apodo. La prensa de Estados Unidos empezó a llamar así a René Lacoste por una apuesta sobre una maleta de piel de cocodrilo, y él se lo hizo bordar en la chaqueta. Cuando salió el polo, el cocodrilo fue al pecho, y fue de los primeros logos que se vieron por fuera de una prenda. Hoy va también en buzos, gorras y tenis Lacoste para hombre y mujer.',
+        'La trajimos porque es de las marcas que más se buscan en Colombia, y comprarla original no debería ser una apuesta. Aquí no solo está el polo Lacoste clásico: también hay buzos, hoodies y polos de punto de la temporada.',
       ],
     },
   },
@@ -241,10 +285,38 @@ const archivo: unknown[] = [
 
   {
     nombre: 'New Balance',
+    ficha: {
+      pais: 'Estados Unidos',
+      ciudad: 'Boston',
+      fundacion: 1906,
+      fundadores: ['William J. Riley'],
+      propuesta:
+        'Tenis New Balance originales para hombre y mujer: el 530, el 9060, el 550 y los clásicos hechos en Estados Unidos y Reino Unido.',
+      lema: '530, 9060 y 550',
+      texto: [
+        'New Balance es una marca de Estados Unidos. William J. Riley la fundó en Boston en 1906 haciendo plantillas para el arco del pie, y el nombre viene de ahí: devolverle el equilibrio a quien pasaba el día parado.',
+        'Pasó de las plantillas a los tenis de running, y de ahí a la calle. Es de las pocas marcas grandes que todavía fabrican parte de sus modelos en Estados Unidos y en Reino Unido, como el 990. Sus siluetas de archivo, el 530, el 550, el 574, el 1906R, el 2002R y el 9060, son hoy de los tenis más buscados en Colombia.',
+        'La trajimos porque son tenis que aguantan el uso diario y pasan de moda poco: se llevan con jean, con sudadera o con pantalón de tela. Aquí se consiguen originales.',
+      ],
+    },
   },
 
   {
     nombre: 'New Era',
+    ficha: {
+      pais: 'Estados Unidos',
+      ciudad: 'Buffalo',
+      fundacion: 1920,
+      fundadores: ['Ehrhardt Koch'],
+      propuesta:
+        'Gorras New Era originales: la 59FIFTY cerrada de las Grandes Ligas, y las ajustables 9FORTY y 9FIFTY.',
+      lema: 'las gorras 59FIFTY',
+      texto: [
+        'New Era es una marca de Estados Unidos. Ehrhardt Koch la fundó en Buffalo, Nueva York, en 1920, y en sus primeros años hacía gorras de vestir. En los treinta empezó con las de béisbol.',
+        'En 1954 sacó la 59FIFTY, la gorra New Era cerrada de visera plana y copa alta que hoy llevan en el campo todos los equipos de las Grandes Ligas. Se compra por talla, no se ajusta, y por eso revisar las tallas New Era antes de pedirla es parte de la costumbre. Para quien prefiere ajustarla, están la 9FORTY y la 9FIFTY.',
+        'La trajimos porque una gorra New Era original se nota: el bordado, la estructura de la copa y el sticker en la visera, que mucha gente deja puesto.',
+      ],
+    },
   },
 
   {
@@ -255,11 +327,11 @@ const archivo: unknown[] = [
       fundacion: 1964,
       fundadores: ['Bill Bowerman', 'Phil Knight'],
       propuesta:
-        'El swoosh original: la marca que nació en una pista de atletismo de Oregón y se volvió la más reconocida del deporte.',
-      lema: 'el swoosh original',
+        'El swoosh original: tenis, Nike Tech y la ropa de la marca que nació en una pista de atletismo de Oregón.',
+      lema: 'tenis, Nike Tech y Air Force 1',
       texto: [
         'Nike es una marca de Estados Unidos. Bill Bowerman, entrenador de atletismo de la Universidad de Oregón, y Phil Knight, uno de sus corredores, la empezaron en 1964 con otro nombre, Blue Ribbon Sports, vendiendo zapatillas importadas desde el maletero de un carro.',
-        'En 1971 tomó el nombre de Nike, la diosa griega de la victoria, y estrenó el swoosh, el trazo que hoy se reconoce sin necesidad de leer la marca. Desde entonces hace equipo para atletas de casi todos los deportes, de las zapatillas a las gafas de sol.',
+        'En 1971 tomó el nombre de Nike, la diosa griega de la victoria, y estrenó el swoosh, el trazo que hoy se reconoce sin necesidad de leer la marca. De ahí salieron los tenis que cambiaron la calle, como el Air Force 1, el Air Max Plus, al que todos llaman TN, el Dunk de Nike SB y el Vomero, y líneas de ropa como Nike Tech, el conjunto de tela fleece que se volvió uniforme.',
         'La trajimos por su equipo técnico: piezas pensadas para entrenar que también se ven bien fuera de la cancha, y que aquí se consiguen originales.',
       ],
     },
@@ -267,14 +339,56 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Nude Project',
+    ficha: {
+      pais: 'España',
+      ciudad: 'Barcelona',
+      fundacion: 2018,
+      fundadores: ['Bruno Casanovas', 'Álex Benlloch'],
+      propuesta:
+        'Streetwear de Barcelona: hoodies, camisetas y buzos Nude Project oversize con la cereza bordada. By artists for artists.',
+      lema: 'hoodies y camisetas de Barcelona',
+      texto: [
+        'Nude Project es una marca de España. Bruno Casanovas y Álex Benlloch la empezaron en Barcelona en 2018, cuando todavía estaban en la universidad, vendiendo camisetas a sus amigos y por Instagram.',
+        'Su lema, by artists for artists, va en casi todas sus prendas, y la cereza se volvió su firma. En pocos años pasó de los drops por redes a tener tiendas en Madrid y Barcelona, y sus hoodies, que en España llaman sudaderas, se agotan en cada lanzamiento igual que sus camisetas y camisas.',
+        'La trajimos porque es streetwear europeo que todavía casi no se ve en Colombia: cortes oversize, telas gruesas y detalles bordados que se notan de cerca.',
+      ],
+    },
   },
 
   {
     nombre: 'On Running',
+    ficha: {
+      pais: 'Suiza',
+      ciudad: 'Zúrich',
+      fundacion: 2010,
+      fundadores: ['Olivier Bernhard', 'David Allemann', 'Caspar Coppetti'],
+      propuesta:
+        'Tenis On originales con la suela CloudTec de cápsulas huecas: el On Cloud, el Cloudmonster y el Cloudtilt, para hombre y mujer.',
+      lema: 'tenis Cloud y Cloudmonster',
+      texto: [
+        'On es una marca de Suiza. Olivier Bernhard, campeón de duatlón, la fundó en Zúrich en 2010 con dos amigos, David Allemann y Caspar Coppetti, alrededor de un prototipo de suela hecho con trozos de manguera de jardín.',
+        'De esa idea salió CloudTec: la suela de cápsulas huecas que se comprimen al pisar y se ve en todos sus tenis. Desde 2019 Roger Federer es socio de la marca, y el On Cloud, que empezó como tenis de running, se volvió de los más usados en la ciudad. El Cloudmonster llevó la misma suela a un tenis más alto y más amortiguado.',
+        'La trajimos porque son de los tenis más cómodos para estar todo el día de pie, y su diseño limpio funciona igual con ropa deportiva que con jean. Aquí se consiguen originales.',
+      ],
+    },
   },
 
   {
     nombre: 'Onitsuka Tiger',
+    ficha: {
+      pais: 'Japón',
+      ciudad: 'Kobe',
+      fundacion: 1949,
+      fundadores: ['Kihachiro Onitsuka'],
+      propuesta:
+        'Tenis Onitsuka Tiger originales, con las rayas cruzadas de 1966: el Mexico 66, el amarillo que se vio en Kill Bill.',
+      lema: 'el Mexico 66 de Kobe',
+      texto: [
+        'Onitsuka Tiger es una marca de Japón. Kihachiro Onitsuka la fundó en Kobe en 1949 haciendo zapatillas de baloncesto, y en 1977 se fusionó con otras dos empresas para formar Asics. En 2002 volvió a salir con su nombre original, como la línea de archivo de Asics.',
+        'Sus rayas cruzadas aparecieron en 1966, y el Mexico 66 se llama así por los Juegos Olímpicos de México de 1968, donde los llevó el equipo de Japón. En 2003 Uma Thurman usó unos Onitsuka Tiger amarillos con negro en Kill Bill, y desde entonces es su modelo más reconocido.',
+        'La trajimos porque es un tenis bajo y liviano, de suela delgada, que se ve bien con casi todo, y es difícil conseguir Onitsuka Tiger original en Colombia.',
+      ],
+    },
   },
 
   {
@@ -290,11 +404,11 @@ const archivo: unknown[] = [
       fundacion: 1967,
       fundadores: ['Ralph Lauren'],
       propuesta:
-        'La camisa polo con el jugador bordado en el pecho, original: el clásico americano que nació en Nueva York.',
-      lema: 'el clásico americano',
+        'La camisa polo con el jugador bordado en el pecho, original: el clásico americano en camisas, buzos, chaquetas y gorras.',
+      lema: 'camisas, buzos y gorras',
       texto: [
         'Ralph Lauren es una marca de Estados Unidos. Ralph Lauren, que creció en el Bronx, la empezó en Nueva York en 1967 vendiendo corbatas anchas, y a esa primera línea la llamó Polo.',
-        'En 1972 sacó la camisa polo con el jugador de polo bordado en el pecho, y esa prenda se volvió la marca: por eso en Colombia casi nadie dice Ralph Lauren a secas, sino polo Ralph Lauren. Detrás vino todo un estilo, el del clásico americano: camisas oxford, buzos de punto y chaquetas que no pasan de moda.',
+        'En 1972 sacó la camisa polo con el jugador de polo bordado en el pecho, y esa prenda se volvió la marca: por eso en Colombia casi nadie dice Ralph Lauren a secas, sino Polo Ralph Lauren. Detrás vino todo un estilo, el del clásico americano: camisas oxford, buzos y suéteres de punto, chaquetas que no pasan de moda y, desde los noventa, el Polo Bear tejido en el pecho.',
         'La trajimos porque es la prenda de marca que se puede llevar en cualquier ocasión, del trabajo a un fin de semana, y aquí se consigue original.',
       ],
     },
@@ -306,6 +420,20 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Salomon',
+    ficha: {
+      pais: 'Francia',
+      ciudad: 'Annecy',
+      fundacion: 1947,
+      fundadores: ['François Salomon'],
+      propuesta:
+        'Tenis Salomon originales, de la montaña a la ciudad: el XT-6, el XT-4, el Speedcross y botas para hombre y mujer.',
+      lema: 'tenis XT-6 y botas de montaña',
+      texto: [
+        'Salomon es una marca de Francia. François Salomon la fundó en 1947 en Annecy, al pie de los Alpes, haciendo cantos de acero para esquís. Después vinieron las fijaciones, las botas de esquí y, en los noventa, los tenis y las botas para correr y caminar por la montaña.',
+        'El XT-6 nació como tenis para carreras de ultradistancia, y su suela de agarre y sus cordones rápidos lo sacaron de los senderos: hoy es de los tenis Salomon más buscados por quien sigue la moda, en Colombia y afuera.',
+        'La trajimos porque son tenis hechos para aguantar terreno de verdad, y eso se nota en la ciudad: agarre, estructura y un diseño que no se parece al de ninguna otra marca. Aquí se consiguen originales.',
+      ],
+    },
   },
 
   {
@@ -316,12 +444,12 @@ const archivo: unknown[] = [
       fundacion: 1985,
       fundadores: ['Tommy Hilfiger'],
       propuesta:
-        'El preppy americano original: polos, camisas oxford y buzos medio cierre, con la bandera de la marca.',
-      lema: 'preppy de Nueva York',
+        'El preppy americano original: buzos medio cierre, camisetas, camisas y chaquetas Tommy Hilfiger con la bandera de la marca.',
+      lema: 'buzos, camisetas y chaquetas',
       texto: [
         'Tommy Hilfiger es una marca de Estados Unidos. Tommy Hilfiger, que había empezado vendiendo jeans en una tienda de su pueblo, Elmira, la lanzó en Nueva York en 1985.',
-        'Arrancó con una valla en Times Square que ponía su nombre junto al de los grandes diseñadores americanos del momento, cuando casi nadie lo conocía. Funcionó: la bandera roja, blanca y azul se volvió la firma del preppy americano, esa ropa de universidad de la costa este hecha de polos, camisas oxford y buzos de punto.',
-        'La trajimos porque es el preppy que mejor aguanta el día a día: prendas que combinan con todo y se ven cuidadas sin esfuerzo. Aquí se consigue original, incluido el buzo medio cierre, que en Colombia casi nadie ofrece de la marca.',
+        'Arrancó con una valla en Times Square que ponía su nombre junto al de los grandes diseñadores americanos del momento, cuando casi nadie lo conocía. Funcionó: la bandera roja, blanca y azul se volvió la firma del preppy americano, esa ropa de universidad de la costa este hecha de polos, camisas oxford, suéteres de punto y chaquetas.',
+        'La trajimos porque es el preppy que mejor aguanta el día a día: prendas para hombre y mujer que combinan con todo y se ven cuidadas sin esfuerzo. Aquí se consigue original, incluido el buzo Tommy Hilfiger medio cierre, que en Colombia casi nadie ofrece de la marca.',
       ],
     },
   },

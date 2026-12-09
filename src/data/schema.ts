@@ -350,7 +350,7 @@ export const FichaMarcaSchema = z.strictObject({
   pais: z.string().min(1, 'ficha.pais: no puede estar vacio'),
   /** Opcional: de algunas marcas se cuenta el pais y basta. */
   ciudad: z.string().min(1).optional(),
-  fundacion: z.number().int().min(1800).max(2100),
+  fundacion: z.number().int().min(1700).max(2100),
   fundadores: z.array(z.string().min(1)).min(1, 'ficha.fundadores: al menos uno'),
   /** Una frase. Se lee bajo los datos, en el archivo y en el buscador. */
   propuesta: z.string().min(1, 'ficha.propuesta: no puede estar vacia'),

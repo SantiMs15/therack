@@ -23,6 +23,8 @@ import {
   type Miga,
 } from '../../../lib/datos-estructurados'
 import { slugMarca } from '../../../lib/filtros'
+import { marcaBusquedaDe } from '../../../lib/marcas'
+import { marcas } from '../../../data/marcas'
 import { resolverImagen } from '../../../lib/imagenes-productos'
 import { resumir } from '../../../lib/formato'
 import { construirEnlaceWhatsApp } from '../../../lib/whatsapp'
@@ -62,6 +64,9 @@ const titulo = `${producto.nombre} - ${variante.color}`
  * que no puede faltar. El nombre de la tienda lo anade el layout si cabe.
  */
 const marca = nombreMarca(producto)
+// En el titulo, la marca como se busca: "Hoodie Fear of God Essentials", no
+// "Hoodie Essentials", que en el buscador es una palabra suelta.
+const marcaTitulo = marcaBusquedaDe(producto, marcas)
 const MAXIMO_TITULO = 60
 // El tipo ya abre el titulo: si el nombre del fabricante lo repite ("Fleece
 // Hoodie") se quita del nombre, que "Hoodie Essentials Fleece Hoodie" gasta
@@ -71,8 +76,11 @@ const nombreSinTipo = producto.nombre
   .split(' ')
   .filter((palabra) => palabra.toLowerCase() !== tipoUna.toLowerCase())
   .join(' ')
+// Si la marca ya empieza por el tipo ("Polo Ralph Lauren" en un polo), el
+// tipo no se repite delante.
+const tipoTitulo = marcaTitulo?.toLowerCase().startsWith(tipoUna.toLowerCase() + ' ') ? '' : tipoUna
 const componer = (modelo: string) =>
-  [tipoUna, marca, modelo].filter(Boolean).join(' ') + ` · ${variante.color}`
+  [tipoTitulo, marcaTitulo, modelo].filter(Boolean).join(' ') + ` · ${variante.color}`
 // Si no cabe, el modelo se recorta por el final palabra a palabra antes de
 // perderlo entero: "Bolso Karl Lagerfeld Maybelle Small · Negro" distingue la
 // pieza de los otros bolsos negros de la marca; "Bolso Karl Lagerfeld · Negro"

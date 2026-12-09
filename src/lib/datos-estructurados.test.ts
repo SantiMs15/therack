@@ -3,6 +3,7 @@ import { validarCatalogo, type Producto, type Variante } from '../data/schema'
 import { CONFIG, INSTAGRAM_URL, VENTA } from '../config'
 import {
   fichaCategoria,
+  fichaGrupo,
   fichaMigas,
   fichaProducto,
   fichaTienda,
@@ -216,9 +217,12 @@ describe('fichaTienda', () => {
     expect(t().sameAs).toContain(INSTAGRAM_URL)
   })
 
-  it('declara Colombia como zona de venta y el pago en texto', () => {
+  it('declara Colombia como zona de venta', () => {
     expect(t().areaServed).toEqual({ '@type': 'Country', name: 'Colombia' })
-    expect(t().paymentAccepted).toBe(VENTA.pago.texto)
+  })
+
+  it('no usa paymentAccepted, que no existe en OnlineStore', () => {
+    expect(t()).not.toHaveProperty('paymentAccepted')
   })
 
   it('da el telefono como punto de contacto', () => {
@@ -310,5 +314,42 @@ describe('fichaCategoria', () => {
     const f = cat([])
     expect(f.mainEntity.numberOfItems).toBe(0)
     expect(f.mainEntity.itemListElement).toEqual([])
+  })
+})
+
+describe('fichaGrupo', () => {
+  const producto = catalogo({
+    variantes: [
+      { color: 'Negro', slug: 'negro', imagenes: ['x.jpg'], disponible: true },
+      { color: 'Beige', slug: 'beige', imagenes: ['y.jpg'], disponible: false, precio: 350_000 },
+    ],
+  })
+  const grupo = fichaGrupo({
+    producto,
+    variante: producto.variantes[0]!,
+    url: URL_FICHA,
+    imagenes: FOTOS,
+    urlDe: (v) => `https://therackstore.shop/producto/chaqueta-puffer/${v.slug}/`,
+  })
+  const [actual, otro] = grupo.hasVariant as Record<string, any>[]
+
+  it('el color de la pagina va entero', () => {
+    expect(actual!.name).toBe('Puffer Jacket - Negro')
+    expect(actual!.offers.shippingDetails).toBeDefined()
+  })
+
+  it('los otros colores llevan nombre y oferta, para que ningun Product quede incompleto', () => {
+    expect(otro).toMatchObject({
+      '@type': 'Product',
+      name: 'Puffer Jacket - Beige',
+      url: 'https://therackstore.shop/producto/chaqueta-puffer/beige/',
+      inProductGroupWithID: 'chaqueta-puffer',
+      offers: {
+        '@type': 'Offer',
+        price: 350_000,
+        priceCurrency: VENTA.moneda,
+        availability: 'https://schema.org/OutOfStock',
+      },
+    })
   })
 })

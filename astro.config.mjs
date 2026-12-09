@@ -63,7 +63,15 @@ const TIENDA = ultimoCambio('src/config.ts')
 
 export default defineConfig({
   site: 'https://therackstore.shop',
-  build: { format: 'directory' },
+  // CSS y JS siempre en archivos aparte, nunca dentro del HTML. Astro mete
+  // en la pagina lo que pesa menos de 4 KB, y en este sitio eso era casi todo
+  // -- menu, galeria, visor, fundidos, estilos de cada componente --: entre
+  // 7 y 11 KB repetidos en cada pagina, descargados otra vez en cada
+  // navegacion. Aparte viajan una vez y quedan en cache (/_astro/ se sirve
+  // con cache de un ano). De paso el HTML queda con mas texto que codigo,
+  // que es lo que mide Semrush en "low text-HTML ratio".
+  build: { format: 'directory', inlineStylesheets: 'never' },
+  vite: { build: { assetsInlineLimit: 0 } },
   // El sitemap se genera solo a partir de las rutas del build y del `site` de
   // arriba. Hay que regenerarlo con cada despliegue, que es lo que ya pasa:
   // sale de `npm run build` como un archivo mas de dist/.

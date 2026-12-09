@@ -147,6 +147,35 @@ export function fichaProducto(datos: DatosFicha) {
 }
 
 /**
+ * Los otros colores de un grupo, en corto: nombre, color, precio y si se
+ * puede pedir, con la URL de su pagina.
+ *
+ * Google acepta un color de otra pagina con solo la URL, pero otros lectores
+ * (Semrush, entre ellos) toman cada Product por separado y lo marcan como
+ * incompleto sin `name` ni `offers`. Con esto pasa en los dos. La ficha
+ * entera -- fotos, tallas, envio, devoluciones -- sigue estando solo en la
+ * pagina de cada color.
+ */
+function resumenVariante(producto: Producto, variante: Variante, url: string) {
+  const hayStock = variante.disponible && tallasDisponibles(producto, variante).length > 0
+  return {
+    '@type': 'Product',
+    name: `${producto.nombre} - ${variante.color}`,
+    url,
+    color: variante.color,
+    sku: `${producto.slug}-${variante.slug}`,
+    inProductGroupWithID: producto.slug,
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceCurrency: VENTA.moneda,
+      price: precioDe(producto, variante),
+      availability: hayStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    },
+  }
+}
+
+/**
  * La ficha de una prenda con varios colores.
  *
  * Con un Product suelto por pagina, Google veia dos prendas casi iguales
@@ -173,7 +202,7 @@ export function fichaGrupo(
     hasVariant: producto.variantes.map((v) =>
       v.slug === variante.slug
         ? { ...productoVariante(datos), inProductGroupWithID: producto.slug }
-        : { '@type': 'Product', url: urlDe(v) }
+        : resumenVariante(producto, v, urlDe(v))
     ),
   }
 }
@@ -304,7 +333,9 @@ export function fichaTienda({ url, logo }: { url: string; logo: string }) {
     sameAs: [INSTAGRAM_URL],
     hasMerchantReturnPolicy: politicaDevoluciones({ sitio: url }),
     areaServed: { '@type': 'Country', name: 'Colombia' },
-    paymentAccepted: VENTA.pago.texto,
+    // Sin paymentAccepted: es de LocalBusiness y no existe en OnlineStore,
+    // asi que los validadores lo marcan. El medio de pago ya va en cada
+    // Offer, como acceptedPaymentMethod.
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',

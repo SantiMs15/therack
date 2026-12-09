@@ -130,6 +130,96 @@ export function galeriaDeMarca(
   return marca.ficha ? Array.from({ length: MAXIMO_GALERIA }, () => reserva) : []
 }
 
+/** Como se busca la marca: "Polo Ralph Lauren", "Fear of God Essentials". */
+export function nombreBusqueda(marca: Marca): string {
+  return marca.ficha?.nombreBusqueda ?? marca.nombre
+}
+
+/**
+ * La marca de una prenda escrita como se busca, para el titulo de su ficha.
+ *
+ * Solo cuando la prenda es de UNA marca: una colaboracion ya se nombra con
+ * las dos ("Aimé Leon Dore × New Balance") y alargarla no cabe en 60
+ * caracteres. Sin la marca en el archivo, el nombre tal cual.
+ */
+export function marcaBusquedaDe(producto: Producto, marcas: readonly Marca[]): string | undefined {
+  const lista = marcasDeProducto(producto)
+  if (lista.length !== 1) return lista.length ? lista.join(' × ') : undefined
+  const marca = marcas.find((m) => m.slug === slugMarca(lista[0]))
+  return marca ? nombreBusqueda(marca) : lista[0]
+}
+
+/**
+ * El titulo de la rejilla en la pagina de una marca: "Buzos y chaquetas
+ * Tommy Hilfiger". Es como se busca ("buzo tommy hilfiger"), y "Piezas
+ * disponibles" no le decia al buscador que habia en la pagina.
+ */
+export function tituloPiezas(marca: Marca, prendas: readonly Producto[]): string {
+  const tipos = tiposDe(prendas).map((t) => t.etiqueta.toLowerCase())
+  if (tipos.length === 0) return `Piezas ${nombreBusqueda(marca)}`
+  return `${capitalizar(enumerar(tipos))} ${nombreBusqueda(marca)}`
+}
+
+/** Una pregunta de la pagina de marca, con su respuesta en texto plano. */
+export interface PreguntaMarca {
+  pregunta: string
+  respuesta: string
+}
+
+/**
+ * Las preguntas frecuentes de la pagina de una marca.
+ *
+ * Son las que se hace quien llega buscando "<marca> colombia": si es
+ * original, si hay, cuanto tarda y como se paga. Las respuestas salen de la
+ * config y del catalogo, no de un texto escrito por marca, asi que no pueden
+ * quedarse diciendo un plazo o un stock que ya cambio.
+ *
+ * Tambien es texto de verdad en una pagina que era casi todo fotos: Semrush
+ * la marcaba por tener poco texto frente al codigo.
+ */
+export function preguntasMarca(marca: Marca, prendas: readonly Producto[]): PreguntaMarca[] {
+  const nombre = nombreBusqueda(marca)
+  const tipos = tiposDe(prendas).map((t) => t.etiqueta.toLowerCase())
+  const { minimo, maximo } = VENTA.entrega
+  const envio =
+    VENTA.envio.costo === 0
+      ? `El envío es gratis a cualquier ciudad de Colombia, de Bogotá y Medellín a Cali o Barranquilla, y tarda de ${minimo} a ${maximo} días.`
+      : `Enviamos a cualquier ciudad de Colombia, de Bogotá y Medellín a Cali o Barranquilla, y el pedido tarda de ${minimo} a ${maximo} días.`
+
+  return [
+    {
+      pregunta: `¿Dónde comprar ${nombre} original en Colombia?`,
+      respuesta:
+        `En ${CONFIG.nombre}, online y con envío a todo el país. ` +
+        `Las prendas de ${marca.nombre} llegan nuevas, con etiquetas y compradas en tiendas oficiales.`,
+    },
+    {
+      pregunta: `¿Hay ${nombre} disponible ahora?`,
+      respuesta: prendas.length
+        ? `Sí: ${prendas.length} ${prendas.length === 1 ? 'pieza' : 'piezas'} de ${enumerar(tipos)}, aquí abajo. ` +
+          'Cada ficha dice los colores y las tallas que quedan.'
+        : `Ahora mismo no hay piezas de ${marca.nombre} en la tienda. ` +
+          `En Instagram (@${CONFIG.instagram}) anunciamos lo que va llegando.`,
+    },
+    {
+      pregunta: '¿Cuánto tarda el envío?',
+      respuesta: envio,
+    },
+    {
+      pregunta: '¿Cómo se pide y se paga?',
+      respuesta:
+        'Desde el botón de WhatsApp de cada prenda: eliges color y talla, y nos escribes con el pedido ya armado. ' +
+        `El pago es por ${VENTA.pago.texto.toLowerCase()}.`,
+    },
+    {
+      pregunta: '¿Se puede devolver?',
+      respuesta:
+        `Sí, hasta ${VENTA.devoluciones.dias} días después de recibir la prenda, sin usar y con sus etiquetas. ` +
+        `Lo que está en rebaja es venta final, salvo el derecho de retracto (${VENTA.retracto.diasHabiles} días hábiles) y la garantía.`,
+    },
+  ]
+}
+
 /**
  * Comprueba que cada marca del catalogo esta en el archivo. Una prenda de una
  * marca que no esta enlazaria a una pagina que no existe.
