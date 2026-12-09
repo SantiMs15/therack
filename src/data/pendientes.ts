@@ -21,39 +21,6 @@ import { TALLA_UNICA, TALLAS_HOMBRE } from './schema'
  */
 export const pendientes: unknown[] = [
   {
-    slug: 'aime-leon-dore-yankees-washed-logo-tee',
-    nombre: 'Yankees Washed Logo Tee',
-    marca: 'Aimé Leon Dore',
-    categoria: 'hombre',
-    tipo: 'camiseta',
-    precio: 466000,
-    tallas: [...TALLAS_HOMBRE],
-    descripcion:
-      'Camiseta Aimé Leon Dore en algodón con lavado envejecido y el logo de los New York Yankees al frente.',
-    variantes: [
-      {
-        color: 'Laurel Wreath',
-        slug: 'laurel-wreath',
-        imagenes: [
-          'aime-leon-dore-yankees-washed-logo-tee-laurel-wreath-frente.jpg',
-          'aime-leon-dore-yankees-washed-logo-tee-laurel-wreath-espalda.jpg',
-        ],
-        disponible: true,
-      },
-      {
-        color: 'Naval Academy',
-        slug: 'naval-academy',
-        imagenes: [
-          'aime-leon-dore-yankees-washed-logo-tee-naval-academy-frente.jpg',
-          'aime-leon-dore-yankees-washed-logo-tee-naval-academy-espalda.jpg',
-        ],
-        disponible: true,
-      },
-    ],
-    destacado: true,
-  },
-
-  {
     slug: 'aime-leon-dore-unisphere-hat',
     nombre: 'Unisphere Hat',
     marca: 'Aimé Leon Dore',
@@ -125,52 +92,6 @@ export const pendientes: unknown[] = [
   },
 
   {
-    slug: 'nude-project-marble-hoodie',
-    nombre: 'Marble Hoodie',
-    marca: 'Nude Project',
-    categoria: 'hombre',
-    tipo: 'hoodie',
-    precio: 612000,
-    tallas: [...TALLAS_HOMBRE],
-    descripcion: 'Hoodie Nude Project en algodón, capucha, bolsillo canguro y estampado Marble.',
-    variantes: [
-      {
-        color: 'Marfil',
-        slug: 'marfil',
-        imagenes: [
-          'nude-project-marble-hoodie-marfil-frente.jpg',
-          'nude-project-marble-hoodie-marfil-espalda.jpg',
-        ],
-        disponible: true,
-      },
-    ],
-    destacado: true,
-  },
-
-  {
-    slug: 'nude-project-wavy-knit-sweater',
-    nombre: 'Wavy Knit Sweater',
-    marca: 'Nude Project',
-    categoria: 'hombre',
-    tipo: 'buzo',
-    precio: 719000,
-    tallas: [...TALLAS_HOMBRE],
-    descripcion: 'Buzo de punto Nude Project en color marfil con patrón ondulado tejido.',
-    variantes: [
-      {
-        color: 'Marfil',
-        slug: 'marfil',
-        imagenes: [
-          'nude-project-wavy-knit-sweater-marfil-frente.jpg',
-          'nude-project-wavy-knit-sweater-marfil-espalda.jpg',
-        ],
-        disponible: true,
-      },
-    ],
-    destacado: true,
-  },
-
-  {
     slug: 'nude-project-beast-zip-up-hoodie',
     nombre: 'Beast Zip-up Hoodie',
     marca: 'Nude Project',
@@ -196,29 +117,6 @@ export const pendientes: unknown[] = [
         imagenes: [
           'nude-project-beast-zip-up-hoodie-ceniza-frente.jpg',
           'nude-project-beast-zip-up-hoodie-ceniza-espalda.jpg',
-        ],
-        disponible: true,
-      },
-    ],
-    destacado: true,
-  },
-
-  {
-    slug: 'nude-project-soho-tee',
-    nombre: 'Soho Tee',
-    marca: 'Nude Project',
-    categoria: 'hombre',
-    tipo: 'camiseta',
-    precio: 396000,
-    tallas: ['XS', 'S'],
-    descripcion: 'Camiseta Nude Project en algodón, cuello redondo y gráfico Soho.',
-    variantes: [
-      {
-        color: 'Negro',
-        slug: 'negro',
-        imagenes: [
-          'nude-project-soho-tee-negro-frente.jpg',
-          'nude-project-soho-tee-negro-espalda.jpg',
         ],
         disponible: true,
       },

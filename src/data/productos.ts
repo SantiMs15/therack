@@ -236,6 +236,7 @@ const catalogo: unknown[] = [
       },
     ],
     destacado: true,
+    editorsPick: true,
   },
 
   {
@@ -262,6 +263,7 @@ const catalogo: unknown[] = [
       },
     ],
     destacado: true,
+    editorsPick: true,
   },
 
   {
@@ -325,6 +327,128 @@ const catalogo: unknown[] = [
       },
     ],
     destacado: true,
+    editorsPick: true,
+  },
+  {
+    slug: 'nude-project-marble-hoodie',
+    nombre: 'Marble Hoodie',
+    marca: 'Nude Project',
+    categoria: 'hombre',
+    tipo: 'hoodie',
+    precio: 612000,
+    tallas: [...TALLAS_HOMBRE],
+    descripcion:
+      'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.',
+    variantes: [
+      {
+        color: 'Ivory',
+        slug: 'ivory',
+        imagenes: [
+          {
+            archivo: 'nude-project-marble-hoodie-ivory-frente.jpg',
+            alt: 'Hoodie oversize Nude Project, vista frontal de la prenda sola con capucha, cordones y cereza bordada en el bolsillo canguro',
+          },
+          {
+            archivo: 'nude-project-marble-hoodie-ivory-espalda.jpg',
+            alt: 'Hoodie oversize Nude Project, vista de espalda de la prenda sola con NudeProject® en arco aplicado tono sobre tono',
+            portada: true,
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+  {
+    slug: 'nude-project-wavy-knit-sweater',
+    nombre: 'Wavy Knit Sweater',
+    marca: 'Nude Project',
+    categoria: 'hombre',
+    tipo: 'buzo',
+    precio: 719000,
+    tallas: ['L'],
+    descripcion:
+      'Buzo de punto acanalado grueso Nude Project, cuello redondo y puños con ojal para el pulgar. Al frente, NUDE PROJECT y "by artists for artists" bordados en negro con una cereza roja; en la espalda, parche de la marca bajo el cuello.',
+    variantes: [
+      {
+        color: 'Ivory',
+        slug: 'ivory',
+        imagenes: [
+          {
+            archivo: 'nude-project-wavy-knit-sweater-ivory-frente.jpg',
+            alt: 'Buzo de punto acanalado Nude Project, vista frontal de la prenda sola con NUDE PROJECT y by artists for artists bordados en negro y una cereza roja',
+          },
+          {
+            archivo: 'nude-project-wavy-knit-sweater-ivory-espalda.jpg',
+            alt: 'Buzo de punto acanalado Nude Project, vista de espalda de la prenda sola con el parche Nude Project bajo el cuello',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+  {
+    slug: 'nude-project-soho-tee',
+    nombre: 'Soho Tee',
+    marca: 'Nude Project',
+    categoria: 'hombre',
+    tipo: 'camiseta',
+    precio: 396000,
+    tallas: ['XS', 'S'],
+    descripcion:
+      'Camiseta negra Nude Project de corte oversize en algodón grueso y cuello redondo. Al frente, el logo Nude Project con una cereza roja bordado en pequeño; en la espalda, cuatro cerezas en rojo, naranja, amarillo y rosa con efecto desgastado bajo NUDE PROJECT en blanco.',
+    variantes: [
+      {
+        color: 'Negro',
+        slug: 'negro',
+        imagenes: [
+          {
+            archivo: 'nude-project-soho-tee-negro-espalda.jpg',
+            alt: 'Camiseta negra Nude Project, vista de espalda de la prenda sola con cuatro cerezas de colores desgastadas y NUDE PROJECT en blanco',
+          },
+          {
+            archivo: 'nude-project-soho-tee-negro-frente.jpg',
+            alt: 'Camiseta negra Nude Project, vista frontal de la prenda sola con el logo Nude Project y una cereza roja bordados en el pecho',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+  {
+    slug: 'aime-leon-dore-yankees-washed-logo-tee',
+    nombre: 'Yankees Washed Logo Tee',
+    marca: 'Aimé Leon Dore',
+    categoria: 'hombre',
+    tipo: 'camiseta',
+    precio: 466000,
+    tallas: [...TALLAS_HOMBRE],
+    descripcion:
+      'Camiseta Aimé Leon Dore en algodón grueso con lavado envejecido, corte amplio y cuello redondo acanalado. Al frente, el logo NY de los New York Yankees tono sobre tono en el pecho; en la espalda, NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore, todo en el mismo tono.',
+    variantes: [
+      {
+        color: 'Laurel Wreath',
+        slug: 'laurel-wreath',
+        imagenes: [
+          {
+            archivo: 'aime-leon-dore-yankees-washed-logo-tee-laurel-wreath-frente.jpg',
+            alt: 'Camiseta Aimé Leon Dore verde salvia lavada, vista frontal de la prenda sola con el logo NY de los Yankees tono sobre tono en el pecho',
+          },
+          {
+            archivo: 'aime-leon-dore-yankees-washed-logo-tee-laurel-wreath-espalda.jpg',
+            alt: 'Camiseta Aimé Leon Dore verde salvia lavada, vista de espalda de la prenda sola con NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore tono sobre tono',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
   },
 ]
 
