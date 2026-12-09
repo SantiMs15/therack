@@ -20,7 +20,7 @@ import {
   type Producto,
 } from '../data/schema'
 import { deMarca, enumerar, prendasDeCategoria } from './catalogo'
-import { formatearPrecio, resumir } from './formato'
+import { formatearPrecio, parrafos, resumir } from './formato'
 import { marcaBusquedaDe, nombreBusqueda } from './marcas'
 
 interface Entrada {
@@ -105,7 +105,7 @@ export function llmsTxt({ productos, marcas, sitio }: Entrada): string {
       const nota = [
         precioPrenda(producto),
         `${colores.length > 1 ? 'Colores' : 'Color'} ${enumerar(colores.map((v) => v.color.toLowerCase()))}`,
-        resumir(producto.descripcion, 140),
+        resumir(parrafos(producto.descripcion)[0]!, 140),
       ].join('. ')
       return enlace(
         nombrePrenda(producto, marcas),

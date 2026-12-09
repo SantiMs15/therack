@@ -16,6 +16,19 @@ export function formatearPrecio(valor: number): string {
 }
 
 /**
+ * Los parrafos de una descripcion de prenda, separados por una linea en
+ * blanco. El primero es la entrada: lo que se lee junto al precio y lo unico
+ * que se resume para el buscador; los demas van debajo del boton de compra,
+ * para que el texto largo no lo empuje fuera de la pantalla.
+ */
+export function parrafos(texto: string): string[] {
+  return texto
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0)
+}
+
+/**
  * Recorta un texto para la meta description, que es donde un buscador corta
  * hacia los 155 caracteres y deja la frase a medias.
  *

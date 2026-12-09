@@ -26,7 +26,7 @@ import { slugMarca } from '../../../lib/filtros'
 import { marcaBusquedaDe } from '../../../lib/marcas'
 import { marcas } from '../../../data/marcas'
 import { resolverImagen } from '../../../lib/imagenes-productos'
-import { resumir } from '../../../lib/formato'
+import { parrafos, resumir } from '../../../lib/formato'
 import { construirEnlaceWhatsApp } from '../../../lib/whatsapp'
 import { CONFIG, INSTAGRAM_URL } from '../../../config'
 
@@ -101,8 +101,9 @@ const tituloBuscador = componer(palabras.join(' '))
  * prenda, asi que dos paginas indexables la compartian palabra por palabra.
  * Se recorta y se le anade el color cuando hay mas de uno.
  */
+const [entrada, ...masDescripcion] = parrafos(producto.descripcion)
 const descripcionBuscador =
-  resumir(producto.descripcion, 140) +
+  resumir(entrada!, 140) +
   (producto.variantes.length > 1 ? ` Color ${variante.color.toLowerCase()}.` : '')
 // El alt describe cada foto por separado. Donde la variante no lo declara se
 // compone con marca y color, que es lo que distingue una ficha de otra.
@@ -320,7 +321,7 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
 
       <div class="detalle">
       <Precio producto={producto} variante={variante} />
-      <p class="descripcion">{producto.descripcion}</p>
+      <p class="descripcion">{entrada}</p>
 
       {variante.disponible ? (
         <>
@@ -379,6 +380,12 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
         </>
       ) : (
         <p class="agotado-aviso">Agotado</p>
+      )}
+
+      {masDescripcion.length > 0 && (
+        <div class="sobre-prenda">
+          {masDescripcion.map((p) => <p class="descripcion">{p}</p>)}
+        </div>
       )}
       </div>
     </div>
@@ -772,6 +779,7 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
   /* En la sans de la marca, como el texto de las fichas del archivo: la
      typewriter se cansa a partir de la segunda linea. */
   .descripcion { font-family: var(--fuente-marca); color: var(--texto-suave); max-width: 55ch; }
+  .sobre-prenda { margin-top: var(--espacio-4); }
   .colores { margin-block: var(--espacio-3) var(--espacio-2); }
   .etiqueta {
     display: block;

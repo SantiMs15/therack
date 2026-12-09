@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { formatearPrecio, resumir } from './formato'
+import { formatearPrecio, parrafos, resumir } from './formato'
 
 describe('formatearPrecio', () => {
   it('usa punto como separador de miles', () => {
@@ -61,5 +61,19 @@ describe('resumir', () => {
     const r = resumir(t, 25).replace('…', '').trimEnd()
     expect(t.startsWith(r)).toBe(true)
     expect(t[r.length] === ' ' || r.length === t.length).toBe(true)
+  })
+})
+
+describe('parrafos', () => {
+  it('parte la descripcion por lineas en blanco', () => {
+    expect(parrafos('Uno.\n\nDos.\n\n\nTres.')).toEqual(['Uno.', 'Dos.', 'Tres.'])
+  })
+
+  it('una descripcion de un solo parrafo queda igual', () => {
+    expect(parrafos('Buzo de algodón.')).toEqual(['Buzo de algodón.'])
+  })
+
+  it('quita espacios sobrantes en los bordes y descarta parrafos vacios', () => {
+    expect(parrafos('  Uno. \n\n  \n\n Dos.  ')).toEqual(['Uno.', 'Dos.'])
   })
 })

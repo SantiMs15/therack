@@ -32,7 +32,9 @@ const catalogo: unknown[] = [
     precio: 320000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Buzo Lacoste Classic Printed Crew Neck original en algodón, corte clásico y estampado Classic Logo al frente.',
+      'Buzo Lacoste Classic Printed Crew Neck original en algodón, corte clásico y estampado Classic Logo al frente.\n\n' +
+      'Es un buzo Lacoste de cuello redondo para el día a día. El verde oscuro combina con jean azul, con negro y con beige, y el estampado al frente basta: no necesita más. En Bogotá se lleva solo en las mañanas frías o encima de una camiseta blanca cuando cae la tarde.\n\n' +
+      'Lacoste nació en París en 1933 con el polo de piqué que René Lacoste usaba en la cancha, y el cocodrilo sigue siendo su firma. Este buzo Lacoste para hombre es original.',
     variantes: [
       {
         color: 'Verde',
@@ -62,7 +64,9 @@ const catalogo: unknown[] = [
     precio: 345000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Buzo Tommy Hilfiger de algodón, cuello alto acanalado con cremallera hasta el pecho y bandera bordada en el costado.',
+      'Buzo Tommy Hilfiger de algodón, cuello alto acanalado con cremallera hasta el pecho y bandera bordada en el costado.\n\n' +
+      'El buzo medio cierre es de las prendas más reconocibles de Tommy Hilfiger. Abierto, deja ver el cuello de una camisa o de una camiseta; cerrado, abriga el cuello en las noches de Bogotá. Funciona con chino, con jean y hasta con pantalón de sudadera.\n\n' +
+      'Lo tenemos en beige, el más fácil de combinar, y en borgoña, un color con más carácter para la temporada fría. Es un suéter Tommy Hilfiger original para hombre, un modelo de la marca que en Colombia casi no se consigue.',
     variantes: [
       {
         color: 'Beige',
@@ -113,7 +117,9 @@ const catalogo: unknown[] = [
     precio: 435000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Buzo Tommy Hilfiger de punto texturizado en algodón, cuello alto con cremallera hasta el pecho y bandera bordada en el costado.',
+      'Buzo Tommy Hilfiger de punto texturizado en algodón, cuello alto con cremallera hasta el pecho y bandera bordada en el costado.\n\n' +
+      'Frente al modelo clásico, este buzo Tommy Hilfiger tiene un punto con más relieve, que se nota sobre todo en los hombros y las mangas y le da cara de suéter de invierno. El azul marino es el color de la casa, el mismo de la bandera.\n\n' +
+      'Va sobre una camisa oxford o una camiseta blanca, con chino beige o jean. Buzo Tommy Hilfiger para hombre, original.',
     variantes: [
       {
         color: 'Azul marino',
@@ -145,7 +151,9 @@ const catalogo: unknown[] = [
     precioAnterior: 680000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Chaqueta Tommy Hilfiger resistente al agua, cuello alto con la capucha guardada dentro, cremallera con tapeta, bolsillos laterales, bajo y puños elásticos, Hilfiger bordado en rojo en el pecho y la bandera en la manga.',
+      'Chaqueta Tommy Hilfiger resistente al agua, cuello alto con la capucha guardada dentro, cremallera con tapeta, bolsillos laterales, bajo y puños elásticos, Hilfiger bordado en rojo en el pecho y la bandera en la manga.\n\n' +
+      'Es una chaqueta Tommy Hilfiger para hombre hecha para el clima de Bogotá: resiste la llovizna y, cuando el aguacero llega sin avisar, la capucha sale del cuello en un momento. Guardada, la chaqueta se ve limpia, con el cuello alto cerrado y nada colgando.\n\n' +
+      'El azul marino con los detalles en rojo son los colores de la marca. Se lleva con jean, con chino o con sudadera, y encima de un buzo cuando el frío aprieta.',
     variantes: [
       {
         color: 'Azul marino',
@@ -180,7 +188,9 @@ const catalogo: unknown[] = [
     precio: 458000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Hoodie Essentials de Fear of God en tejido fleece de algodón, corte oversize, capucha forrada y el logo Essentials Fear of God en el pecho y en la espalda.',
+      'Hoodie Essentials de Fear of God en tejido fleece de algodón, corte oversize, capucha forrada y el logo Essentials Fear of God en el pecho y en la espalda.\n\n' +
+      'El hoodie Essentials es la prenda que hizo conocida a Fear of God fuera de Los Ángeles: tela de peso y un corte amplio que se ve buscado, no descuidado. El negro es el más versátil de la línea, y el logo grande en blanco de la espalda es su único contraste.\n\n' +
+      'Si buscas Fear of God Essentials en Colombia, este es original. Va con pantalón de sudadera, jean ancho o cargo. Viene amplio a propósito: si lo quieres menos holgado, considera una talla menos de la que usas.',
     variantes: [
       {
         color: 'Negro',
@@ -214,7 +224,9 @@ const catalogo: unknown[] = [
     precio: 382000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Camiseta Aimé Leon Dore en algodón color crudo, cuello redondo acanalado y corte recto. Lleva el escudo Unisphere de Queens estampado en verde: pequeño sobre el pecho y en grande en la espalda, con la firma Aimé Leon Dore y la leyenda Queens, New York · The World’s Borough.',
+      'Camiseta Aimé Leon Dore en algodón color crudo, cuello redondo acanalado y corte recto. Lleva el escudo Unisphere de Queens estampado en verde: pequeño sobre el pecho y en grande en la espalda, con la firma Aimé Leon Dore y la leyenda Queens, New York · The World’s Borough.\n\n' +
+      'El Unisphere es el globo de acero que se levantó en Flushing Meadows, Queens, para la Feria Mundial de 1964. Teddy Santis, el fundador de Aimé Leon Dore, creció en ese barrio, y por eso la espalda dice Queens, New York · The World’s Borough.\n\n' +
+      'Es una camiseta Aimé Leon Dore original para llevar sola con jean o chino, o debajo de una camisa abierta. El color crudo, que la marca llama Pristine, deja que el verde del estampado mande.',
     variantes: [
       {
         color: 'Pristine',
@@ -248,7 +260,9 @@ const catalogo: unknown[] = [
     precio: 217000,
     tallas: ['M', 'L'],
     descripcion:
-      'Camiseta Pleasures en algodón, cuello redondo acanalado y corte holgado. Cruza el pecho el logo Pleasures en letra gótica arqueada, aplicado en cuero sintético negro y tachonado con remaches plateados. En negro con lavado desgastado.',
+      'Camiseta Pleasures en algodón, cuello redondo acanalado y corte holgado. Cruza el pecho el logo Pleasures en letra gótica arqueada, aplicado en cuero sintético negro y tachonado con remaches plateados. En negro con lavado desgastado.\n\n' +
+      'Es la camiseta con más ruido del catálogo. El lavado desgastado le da cara de camiseta vieja de concierto, y el logo tachonado la acerca al punk y al metal, referencias de siempre de Pleasures. Se lleva sola, con jean ancho o pantalón negro, y una chaqueta de cuero o de jean si hace frío.\n\n' +
+      'Pleasures es una marca de Los Ángeles que casi no se ve en Colombia; la trajimos por prendas como esta.',
     variantes: [
       {
         color: 'Negro',
@@ -275,7 +289,9 @@ const catalogo: unknown[] = [
     precio: 365000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Buzo Tommy Hilfiger de punto trenzado en algodón, cuello alto con cremallera hasta el pecho, cinta tricolor en el cuello y bandera bordada en el costado.',
+      'Buzo Tommy Hilfiger de punto trenzado en algodón, cuello alto con cremallera hasta el pecho, cinta tricolor en el cuello y bandera bordada en el costado.\n\n' +
+      'El punto trenzado es el de los suéteres de pescador y de los clubes de la costa este de Estados Unidos, y aquí llega con el cuello medio cierre de Tommy Hilfiger. Es un suéter Tommy Hilfiger para cuando baja la temperatura.\n\n' +
+      'En negro se ve más formal que en los colores claros: con camisa blanca debajo y jean, como en la foto, sirve para la oficina y para salir de noche.',
     variantes: [
       {
         color: 'Negro',
@@ -308,7 +324,9 @@ const catalogo: unknown[] = [
     precio: 396000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Buzo de punto grueso Eme Studios en azul marino, cuello redondo acanalado y franja crema en pecho y mangas con EME tejido en burdeos al frente y STUDIOS en la espalda.',
+      'Buzo de punto grueso Eme Studios en azul marino, cuello redondo acanalado y franja crema en pecho y mangas con EME tejido en burdeos al frente y STUDIOS en la espalda.\n\n' +
+      'Eme Studios es una marca de Elche, en España, que creció con drops por redes antes de tener tienda propia. Este buzo tiene el aire de los suéteres universitarios de antes: una franja de otro color y letras tejidas, no estampadas, que se notan al tacto.\n\n' +
+      'El azul marino con crema y burdeos combina con jean claro, con pantalón beige o con negro. La marca diseña con cortes sin género, así que lo llevan igual hombres y mujeres.',
     variantes: [
       {
         color: 'Azul marino',
@@ -338,7 +356,9 @@ const catalogo: unknown[] = [
     precio: 612000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.',
+      'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.\n\n' +
+      'La cereza es la firma de Nude Project, la marca de Barcelona que empezó vendiendo camisetas por Instagram. En este hoodie va bordada en el bolsillo, tono sobre tono, y el arco de la espalda tiene un borde deshilachado que solo se ve de cerca.\n\n' +
+      'Es un hoodie Nude Project original de corte oversize, lo que en España llaman sudadera. El ivory, un blanco roto, va con negro, con gris o con jean.',
     variantes: [
       {
         color: 'Ivory',
@@ -369,7 +389,9 @@ const catalogo: unknown[] = [
     precio: 719000,
     tallas: ['L'],
     descripcion:
-      'Buzo de punto acanalado grueso Nude Project, cuello redondo y puños con ojal para el pulgar. Al frente, NUDE PROJECT y "by artists for artists" bordados en negro con una cereza roja; en la espalda, parche de la marca bajo el cuello.',
+      'Buzo de punto acanalado grueso Nude Project, cuello redondo y puños con ojal para el pulgar. Al frente, NUDE PROJECT y "by artists for artists" bordados en negro con una cereza roja; en la espalda, parche de la marca bajo el cuello.\n\n' +
+      'By artists for artists es el lema de Nude Project y aparece en casi todas sus prendas; aquí va bordado junto a la cereza roja, la firma de la marca. El punto acanalado grueso lo vuelve un buzo de abrigo, y el ojal del puño deja meter el pulgar para que la manga no se suba.\n\n' +
+      'Es una pieza de Nude Project que todavía casi no se ve en Colombia. El ivory se lleva con jean oscuro, pantalón negro o cargo.',
     variantes: [
       {
         color: 'Ivory',
@@ -399,7 +421,9 @@ const catalogo: unknown[] = [
     precio: 396000,
     tallas: ['XS', 'S'],
     descripcion:
-      'Camiseta negra Nude Project de corte oversize en algodón grueso y cuello redondo. Al frente, el logo Nude Project con una cereza roja bordado en pequeño; en la espalda, cuatro cerezas en rojo, naranja, amarillo y rosa con efecto desgastado bajo NUDE PROJECT en blanco.',
+      'Camiseta negra Nude Project de corte oversize en algodón grueso y cuello redondo. Al frente, el logo Nude Project con una cereza roja bordado en pequeño; en la espalda, cuatro cerezas en rojo, naranja, amarillo y rosa con efecto desgastado bajo NUDE PROJECT en blanco.\n\n' +
+      'Por delante es una camiseta negra casi lisa. La gracia está en la espalda: cuatro cerezas de colores con un desgastado que las hace ver como un estampado de años. La cereza es la firma de Nude Project, la marca que Bruno Casanovas y Álex Benlloch empezaron en Barcelona en 2018.\n\n' +
+      'Camiseta Nude Project original de corte oversize, amplia de hombros y de cuerpo. Va con jean ancho, cargo o shorts.',
     variantes: [
       {
         color: 'Negro',
@@ -429,7 +453,9 @@ const catalogo: unknown[] = [
     precio: 466000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
-      'Camiseta Aimé Leon Dore en algodón grueso con lavado envejecido, corte amplio y cuello redondo acanalado. Al frente, el logo NY de los New York Yankees tono sobre tono en el pecho; en la espalda, NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore, todo en el mismo tono.',
+      'Camiseta Aimé Leon Dore en algodón grueso con lavado envejecido, corte amplio y cuello redondo acanalado. Al frente, el logo NY de los New York Yankees tono sobre tono en el pecho; en la espalda, NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore, todo en el mismo tono.\n\n' +
+      'Aimé Leon Dore nació en Queens, y el béisbol de Nueva York aparece seguido en su ropa. Esta camiseta lleva el NY de los Yankees sin los colores del equipo: todo en un mismo tono, como si los lavados lo hubieran borrado con los años.\n\n' +
+      'El color, que la marca llama Laurel Wreath, es un verde salvia que combina con crudo, beige, gris y jean. Camiseta Aimé Leon Dore original, de corte amplio, para llevar sola o debajo de una camisa abierta.',
     variantes: [
       {
         color: 'Laurel Wreath',
