@@ -147,8 +147,11 @@ export function fichaProducto(datos: DatosFicha) {
 }
 
 /**
- * Los otros colores de un grupo, en corto: nombre, color, precio y si se
- * puede pedir, con la URL de su pagina.
+ * Los otros colores de un grupo, en corto: nombre, foto, color, precio y si
+ * se puede pedir, con la URL de su pagina.
+ *
+ * La foto es obligatoria en cuanto hay oferta: con precio, el Product cuenta
+ * como ficha de comercio (Merchant listing) y sin `image` sale como error.
  *
  * Google acepta un color de otra pagina con solo la URL, pero otros lectores
  * (Semrush, entre ellos) toman cada Product por separado y lo marcan como
@@ -156,12 +159,18 @@ export function fichaProducto(datos: DatosFicha) {
  * entera -- fotos, tallas, envio, devoluciones -- sigue estando solo en la
  * pagina de cada color.
  */
-function resumenVariante(producto: Producto, variante: Variante, url: string) {
+function resumenVariante(
+  producto: Producto,
+  variante: Variante,
+  url: string,
+  imagenes: readonly string[]
+) {
   const hayStock = variante.disponible && tallasDisponibles(producto, variante).length > 0
   return {
     '@type': 'Product',
     name: `${producto.nombre} - ${variante.color}`,
     url,
+    image: imagenes,
     color: variante.color,
     sku: `${producto.slug}-${variante.slug}`,
     inProductGroupWithID: producto.slug,
@@ -188,9 +197,11 @@ export function fichaGrupo(
   datos: DatosFicha & {
     /** URL absoluta de cada color, en el orden del catalogo. */
     urlDe: (variante: Variante) => string
+    /** URLs absolutas de las fotos de cada color: basta con la de portada. */
+    imagenesDe: (variante: Variante) => readonly string[]
   }
 ) {
-  const { producto, variante, urlDe } = datos
+  const { producto, variante, urlDe, imagenesDe } = datos
   return {
     '@context': 'https://schema.org',
     '@type': 'ProductGroup',
@@ -202,7 +213,7 @@ export function fichaGrupo(
     hasVariant: producto.variantes.map((v) =>
       v.slug === variante.slug
         ? { ...productoVariante(datos), inProductGroupWithID: producto.slug }
-        : resumenVariante(producto, v, urlDe(v))
+        : resumenVariante(producto, v, urlDe(v), imagenesDe(v))
     ),
   }
 }

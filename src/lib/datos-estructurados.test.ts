@@ -330,6 +330,7 @@ describe('fichaGrupo', () => {
     url: URL_FICHA,
     imagenes: FOTOS,
     urlDe: (v) => `https://therackstore.shop/producto/chaqueta-puffer/${v.slug}/`,
+    imagenesDe: (v) => [`https://therackstore.shop/_astro/${v.slug}.webp`],
   })
   const [actual, otro] = grupo.hasVariant as Record<string, any>[]
 
@@ -344,6 +345,7 @@ describe('fichaGrupo', () => {
       name: 'Puffer Jacket - Beige',
       url: 'https://therackstore.shop/producto/chaqueta-puffer/beige/',
       inProductGroupWithID: 'chaqueta-puffer',
+      image: ['https://therackstore.shop/_astro/beige.webp'],
       offers: {
         '@type': 'Offer',
         price: 350_000,

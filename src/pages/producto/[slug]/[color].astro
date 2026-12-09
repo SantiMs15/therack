@@ -159,6 +159,19 @@ const optimizadas = await Promise.all(
 )
 const absolutas = optimizadas.map((foto) => new URL(foto.src, Astro.site).href)
 
+// La foto de portada de cada color, para los otros colores del grupo en la
+// ficha estructurada. Mismo getImage que arriba, asi que es el mismo archivo
+// que ya sirve la pagina de ese color: no se emite nada nuevo.
+const portadasColores = new Map(
+  await Promise.all(
+    producto.variantes.map(async (v) => {
+      const foto = v.imagenes.find((f) => f.portada) ?? v.imagenes[0]!
+      const imagen = await getImage({ src: resolverImagen(foto.archivo), format: 'webp' })
+      return [v.slug, [new URL(imagen.src, Astro.site).href]] as const
+    })
+  )
+)
+
 // La misma foto que abre la prenda en la rejilla: hay prendas que se venden
 // por la espalda, y el enlace pegado en un chat tiene que enseñar eso.
 const iPortada = Math.max(0, variante.imagenes.findIndex((foto) => foto.portada))
@@ -175,6 +188,7 @@ const fichaJson = serializar(
     ? fichaGrupo({
         ...datosFicha,
         urlDe: (v) => new URL(`/producto/${producto.slug}/${v.slug}/`, Astro.site).href,
+        imagenesDe: (v) => portadasColores.get(v.slug) ?? [],
       })
     : fichaProducto(datosFicha)
 )
