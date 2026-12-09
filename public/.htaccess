@@ -127,4 +127,10 @@ ErrorDocument 404 /404.html
 # llms.txt y robots.txt se sirven como estaticos, sin la cabecera que pone el
 # build. Sin charset, Apache los manda como texto plano a secas y un lector
 # puede tomar las tildes de llms.txt ("Envío", "Bogotá") como Latin-1.
+#
+# AddCharset solo no basto: en vivo llms.txt seguia saliendo como text/plain
+# sin charset. AddDefaultCharset lo pone en toda respuesta text/plain y
+# text/html, y el AddType lo deja dicho en el tipo mismo del .txt.
+AddDefaultCharset UTF-8
 AddCharset utf-8 .txt .xml
+AddType "text/plain; charset=utf-8" .txt
