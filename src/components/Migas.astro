@@ -55,14 +55,26 @@ const { migas } = Astro.props
     padding-block-start: var(--espacio-3);
   }
 
+  /* Siempre una linea: el ultimo escalon, que repite el titulo de la pagina,
+     se corta con puntos suspensivos si no cabe. Con salto de linea, una
+     prenda de nombre largo pasaba a dos renglones cuando llegaba la
+     typewriter de Typekit -- mas ancha que la letra de reserva -- y toda la
+     ficha bajaba de golpe: CLS de 0,2 en el movil. */
   .migas ol {
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
     gap: 0 0.6ch;
     margin: 0;
     padding: 0;
     list-style: none;
+    white-space: nowrap;
+  }
+  .migas li { flex-shrink: 0; }
+  .migas li:last-child {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* El separador se pinta desde CSS y no como texto: un lector de pantalla ya

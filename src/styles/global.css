@@ -1,3 +1,19 @@
+/* Reserva de la typewriter mientras llega de Typekit: la misma Geist, pero
+   escalada al ancho de la typewriter (medido en Chrome: 1,26 veces la Geist
+   en el texto del sitio). Sin esto, al llegar la typewriter cada linea se
+   alargaba un cuarto, los parrafos ganaban renglones y lo de debajo saltaba:
+   CLS de 0,2 en /tienda y en las fichas con migas largas. El alto de linea no
+   cambia porque line-height va sin unidades y no lo toca size-adjust.
+   Mismo archivo que importa @fontsource-variable/geist: se baja una vez. */
+@font-face {
+  font-family: 'Geist reserva typewriter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations');
+  size-adjust: 126%;
+}
+
 :root {
   /* Muestreado del fondo de las fotos de producto: la prenda se recorta
      contra el mismo gris, asi que la foto no deja recuadro sobre la pagina. */
@@ -10,7 +26,7 @@
   --burdeos: #7B1E2E;
 
   --fuente-titular: 'Instrument Serif', Georgia, serif;
-  --fuente-ui: 'secret-service-typewriter', 'Geist Variable', system-ui, sans-serif;
+  --fuente-ui: 'secret-service-typewriter', 'Geist reserva typewriter', 'Geist Variable', system-ui, sans-serif;
   /* La marca de la prenda se queda en la sans anterior: la typewriter le
      restaba jerarquia al nombre propio del fabricante. */
   --fuente-marca: 'Geist Variable', system-ui, sans-serif;
