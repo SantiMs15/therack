@@ -121,7 +121,7 @@ const tituloCompleto =
 const ruta = Astro.url.pathname
 const secciones = [
   { href: '/editors-picks/', texto: 'Editor’s Picks', clase: 'enlace-catalogo--picks' },
-  { href: '/', texto: 'Exclusives', clase: '' },
+  { href: '/', texto: 'Prendas', clase: '' },
 ]
 
 /**
@@ -373,7 +373,7 @@ const enArchivo = ruta.startsWith('/marca/')
     gap: var(--espacio-4);
   }
 
-  /* Sale y Exclusives: mismo cuerpo que el boton del menu, que es su vecino.
+  /* Sale y Prendas: mismo cuerpo que el boton del menu, que es su vecino.
      Por encima del panel abierto, igual que el boton, para que se puedan
      seguir pulsando. */
   .enlace-catalogo {
