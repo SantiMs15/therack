@@ -229,7 +229,7 @@ const catalogo: unknown[] = [
       'Es una camiseta Aimé Leon Dore original para llevar sola con jean o chino, o debajo de una camisa abierta. El color crudo, que la marca llama Pristine, deja que el verde del estampado mande.',
     variantes: [
       {
-        color: 'Pristine',
+        color: 'Pristine (crudo)',
         slug: 'pristine',
         imagenes: [
           {
@@ -304,6 +304,39 @@ const catalogo: unknown[] = [
           {
             archivo: 'pleasures-dynamic-short-sleeve-crewneck-negro-espalda.jpg',
             alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con dos querubines grandes bordados, uno fumando, sobre el logo PLEASURES en gris',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+
+  {
+    slug: 'pleasures-neural-heavyweight-shirt',
+    nombre: 'Neural Heavyweight Shirt',
+    marca: 'Pleasures',
+    categoria: 'hombre',
+    tipo: 'camiseta',
+    precio: 249000,
+    tallas: ['S', 'M'],
+    descripcion:
+      'Camiseta Pleasures negra en algodón pesado, cuello redondo acanalado, hombro caído y corte amplio. Al frente, el logo PLEASURES pequeño en letra gótica blanca, en arco sobre el pecho; en la espalda, el mismo logo en grande, de hombro a hombro, bajando por las mangas.\n\n' +
+      'La letra gótica viene del metal y del tatuaje, dos referencias que Pleasures usa desde que empezó. Por delante la camiseta se ve sobria; el golpe está atrás, con el logo que abraza los hombros.\n\n' +
+      'Pleasures es una marca de Los Ángeles que casi no se ve en Colombia. Esta camiseta va con jean ancho, cargo o pantalón negro, y unos tenis gruesos o botas.',
+    variantes: [
+      {
+        color: 'Negro',
+        slug: 'negro',
+        imagenes: [
+          {
+            archivo: 'pleasures-neural-heavyweight-shirt-negro-frente.jpg',
+            alt: 'Camiseta Pleasures negra, vista frontal de la prenda sola con el logo PLEASURES pequeño en letra gótica blanca en arco sobre el pecho',
+          },
+          {
+            archivo: 'pleasures-neural-heavyweight-shirt-negro-espalda.jpg',
+            alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con el logo PLEASURES grande en letra gótica blanca de hombro a hombro, bajando por las mangas',
           },
         ],
         disponible: true,
@@ -391,10 +424,10 @@ const catalogo: unknown[] = [
     descripcion:
       'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.\n\n' +
       'La cereza es la firma de Nude Project, la marca de Barcelona que empezó vendiendo camisetas por Instagram. En este hoodie va bordada en el bolsillo, tono sobre tono, y el arco de la espalda tiene un borde deshilachado que solo se ve de cerca.\n\n' +
-      'Es un hoodie Nude Project original de corte oversize, lo que en España llaman sudadera. El ivory, un blanco roto, va con negro, con gris o con jean.',
+      'Es un hoodie Nude Project original de corte oversize, lo que en España llaman sudadera. El marfil, un blanco roto, va con negro, con gris o con jean.',
     variantes: [
       {
-        color: 'Ivory',
+        color: 'Marfil',
         slug: 'ivory',
         imagenes: [
           {
@@ -424,10 +457,10 @@ const catalogo: unknown[] = [
     descripcion:
       'Buzo de punto acanalado grueso Nude Project, cuello redondo y puños con ojal para el pulgar. Al frente, NUDE PROJECT y "by artists for artists" bordados en negro con una cereza roja; en la espalda, parche de la marca bajo el cuello.\n\n' +
       'By artists for artists es el lema de Nude Project y aparece en casi todas sus prendas; aquí va bordado junto a la cereza roja, la firma de la marca. El punto acanalado grueso lo vuelve un buzo de abrigo, y el ojal del puño deja meter el pulgar para que la manga no se suba.\n\n' +
-      'Es una pieza de Nude Project que todavía casi no se ve en Colombia. El ivory se lleva con jean oscuro, pantalón negro o cargo.',
+      'Es una pieza de Nude Project que todavía casi no se ve en Colombia. El marfil se lleva con jean oscuro, pantalón negro o cargo.',
     variantes: [
       {
-        color: 'Ivory',
+        color: 'Marfil',
         slug: 'ivory',
         imagenes: [
           {
@@ -488,10 +521,10 @@ const catalogo: unknown[] = [
     descripcion:
       'Camiseta Aimé Leon Dore en algodón grueso con lavado envejecido, corte amplio y cuello redondo acanalado. Al frente, el logo NY de los New York Yankees tono sobre tono en el pecho; en la espalda, NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore, todo en el mismo tono.\n\n' +
       'Aimé Leon Dore nació en Queens, y el béisbol de Nueva York aparece seguido en su ropa. Esta camiseta lleva el NY de los Yankees sin los colores del equipo: todo en un mismo tono, como si los lavados lo hubieran borrado con los años.\n\n' +
-      'Viene en tres colores: Laurel Wreath, un verde salvia que combina con crudo, beige, gris y jean; Naval Academy, un azul oscuro deslavado, y Carbon, un negro lavado. Camiseta Aimé Leon Dore original, de corte amplio, para llevar sola o debajo de una camisa abierta.',
+      'Viene en tres colores: Laurel wreath, un verde salvia que combina con crudo, beige, gris y jean; Naval academy, un azul oscuro deslavado, y Carbon, un negro lavado. Camiseta Aimé Leon Dore original, de corte amplio, para llevar sola o debajo de una camisa abierta.',
     variantes: [
       {
-        color: 'Laurel Wreath',
+        color: 'Laurel wreath',
         slug: 'laurel-wreath',
         imagenes: [
           {
@@ -506,7 +539,7 @@ const catalogo: unknown[] = [
         disponible: true,
       },
       {
-        color: 'Naval Academy',
+        color: 'Naval academy',
         slug: 'naval-academy',
         imagenes: [
           {
@@ -603,7 +636,7 @@ const catalogo: unknown[] = [
       {
         color: 'Blanco',
         slug: 'blanco',
-        tallas: ['XS', { talla: 'S', disponible: false }, 'M', 'L'],
+        tallas: ['XS', 'M', 'L'],
         imagenes: [
           {
             archivo: 'diesel-sweatshirt-with-distressed-flocked-logo-blanco-frente.jpg',
