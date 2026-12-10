@@ -281,6 +281,39 @@ const catalogo: unknown[] = [
   },
 
   {
+    slug: 'pleasures-dynamic-short-sleeve-crewneck',
+    nombre: 'Dynamic Short-Sleeve Crewneck',
+    marca: 'Pleasures',
+    categoria: 'hombre',
+    tipo: 'camiseta',
+    precio: 290000,
+    tallas: ['M', 'L'],
+    descripcion:
+      'Camiseta Pleasures negra en algodón grueso, cuello redondo acanalado, hombro caído y corte amplio. Al frente, en el pecho, dos querubines pequeños sobre el logo PLEASURES en gris; en la espalda, los mismos querubines en grande, bordados, uno de ellos fumando, sobre el logo PLEASURES.\n\n' +
+      'Los querubines son los del cuadro de Rafael que todo el mundo ha visto en postales, pero Pleasures les pone un cigarrillo y los cuelga sobre su logo. Esa mezcla de arte clásico con humor irreverente es muy de la marca.\n\n' +
+      'Pleasures es una marca de Los Ángeles que casi no se ve en Colombia. Esta camiseta va con jean ancho, cargo o pantalón negro, y unos tenis gruesos.',
+    variantes: [
+      {
+        color: 'Negro',
+        slug: 'negro',
+        imagenes: [
+          {
+            archivo: 'pleasures-dynamic-short-sleeve-crewneck-negro-frente.jpg',
+            alt: 'Camiseta Pleasures negra, vista frontal de la prenda sola con dos querubines pequeños sobre el logo PLEASURES en gris en el pecho',
+          },
+          {
+            archivo: 'pleasures-dynamic-short-sleeve-crewneck-negro-espalda.jpg',
+            alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con dos querubines grandes bordados, uno fumando, sobre el logo PLEASURES en gris',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+
+  {
     slug: 'tommy-hilfiger-cable-knit-quarter-zip-sweater',
     nombre: 'Cable Knit Quarter-Zip Sweater',
     marca: 'Tommy Hilfiger',
@@ -455,7 +488,7 @@ const catalogo: unknown[] = [
     descripcion:
       'Camiseta Aimé Leon Dore en algodón grueso con lavado envejecido, corte amplio y cuello redondo acanalado. Al frente, el logo NY de los New York Yankees tono sobre tono en el pecho; en la espalda, NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore, todo en el mismo tono.\n\n' +
       'Aimé Leon Dore nació en Queens, y el béisbol de Nueva York aparece seguido en su ropa. Esta camiseta lleva el NY de los Yankees sin los colores del equipo: todo en un mismo tono, como si los lavados lo hubieran borrado con los años.\n\n' +
-      'El color, que la marca llama Laurel Wreath, es un verde salvia que combina con crudo, beige, gris y jean. Camiseta Aimé Leon Dore original, de corte amplio, para llevar sola o debajo de una camisa abierta.',
+      'Viene en tres colores: Laurel Wreath, un verde salvia que combina con crudo, beige, gris y jean; Naval Academy, un azul oscuro deslavado, y Carbon, un negro lavado. Camiseta Aimé Leon Dore original, de corte amplio, para llevar sola o debajo de una camisa abierta.',
     variantes: [
       {
         color: 'Laurel Wreath',
@@ -468,6 +501,117 @@ const catalogo: unknown[] = [
           {
             archivo: 'aime-leon-dore-yankees-washed-logo-tee-laurel-wreath-espalda.jpg',
             alt: 'Camiseta Aimé Leon Dore verde salvia lavada, vista de espalda de la prenda sola con NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore tono sobre tono',
+          },
+        ],
+        disponible: true,
+      },
+      {
+        color: 'Naval Academy',
+        slug: 'naval-academy',
+        imagenes: [
+          {
+            archivo: 'aime-leon-dore-yankees-washed-logo-tee-naval-academy-frente.jpg',
+            alt: 'Camiseta Aimé Leon Dore azul oscuro lavada, vista frontal de la prenda sola con el logo NY de los Yankees tono sobre tono en el pecho',
+          },
+          {
+            archivo: 'aime-leon-dore-yankees-washed-logo-tee-naval-academy-espalda.jpg',
+            alt: 'Camiseta Aimé Leon Dore azul oscuro lavada, vista de espalda de la prenda sola con NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore tono sobre tono',
+          },
+        ],
+        disponible: true,
+      },
+      {
+        color: 'Carbon',
+        slug: 'carbon',
+        imagenes: [
+          {
+            archivo: 'aime-leon-dore-yankees-washed-logo-tee-carbon-frente.jpg',
+            alt: 'Camiseta Aimé Leon Dore negra lavada, vista frontal de la prenda sola con el logo NY de los Yankees negro sobre negro en el pecho',
+          },
+          {
+            archivo: 'aime-leon-dore-yankees-washed-logo-tee-carbon-espalda.jpg',
+            alt: 'Camiseta Aimé Leon Dore negra lavada, vista de espalda de la prenda sola con NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore negro sobre negro',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+  {
+    slug: 'diesel-cotton-sweatshirt-with-graphic-print',
+    nombre: 'Cotton sweatshirt with graphic print',
+    marca: 'Diesel',
+    categoria: 'hombre',
+    tipo: 'buzo',
+    precio: 549000,
+    tallas: ['L', 'XL'],
+    descripcion:
+      'Buzo Diesel de algodón, cuello redondo, hombro caído y corte amplio. Al frente, el logo DIESEL en blanco difuminado como pintura en aerosol que escurre hacia abajo, con la etiqueta roja de la marca en el pecho y en el cuello; la espalda va lisa en negro.\n\n' +
+      'El logo Diesel es la firma de la marca desde los noventa, y aquí aparece corrido, como si lo hubieran pintado a mano y la pintura se hubiera chorreado. La etiqueta roja en el pecho es la misma que Diesel cose en sus jeans.\n\n' +
+      'Buzo Diesel original para hombre, de algodón grueso para las tardes frías de Bogotá. Va con jean oscuro, pantalón negro o cargo, y unos tenis blancos.',
+    variantes: [
+      {
+        color: 'Multicolor',
+        slug: 'multicolor',
+        imagenes: [
+          {
+            archivo: 'diesel-cotton-sweatshirt-with-graphic-print-multicolor-frente.jpg',
+            alt: 'Buzo Diesel negro, vista frontal de la prenda sola con el logo DIESEL en blanco difuminado que escurre hacia abajo y la etiqueta roja Diesel en el pecho',
+          },
+          {
+            archivo: 'diesel-cotton-sweatshirt-with-graphic-print-multicolor-espalda.jpg',
+            alt: 'Buzo Diesel negro, vista de espalda de la prenda sola, lisa',
+          },
+        ],
+        disponible: true,
+      },
+    ],
+    destacado: true,
+    editorsPick: true,
+  },
+  {
+    slug: 'diesel-sweatshirt-with-distressed-flocked-logo',
+    nombre: 'Sweatshirt with Distressed Flocked Logo',
+    marca: 'Diesel',
+    categoria: 'hombre',
+    tipo: 'buzo',
+    precio: 672000,
+    tallas: ['XS', 'S', 'M', 'L'],
+    descripcion:
+      'Buzo Diesel de algodón, cuello redondo acanalado, hombro caído y corte amplio. Al frente, el logo Oval D grande en afelpado con efecto desgastado, como si se hubiera cuarteado con los años; etiqueta roja Diesel en el cuello y espalda lisa.\n\n' +
+      'El Oval D es el logo histórico de Diesel, que Glenn Martens recuperó al tomar la dirección creativa en 2020. Aquí va en afelpado, una textura suave y en relieve, y con partes que parecen caídas a propósito, para que el buzo se vea usado desde el primer día.\n\n' +
+      'Viene en dos colores: negro lavado con el logo en blanco, y blanco con el logo en negro. Buzo Diesel original para hombre, de algodón grueso para el frío de Bogotá. Va con jean claro u oscuro, pantalón cargo o sudadera, y tenis blancos o negros.',
+    variantes: [
+      {
+        color: 'Negro',
+        slug: 'negro',
+        tallas: ['XS', 'S', 'M'],
+        imagenes: [
+          {
+            archivo: 'diesel-sweatshirt-with-distressed-flocked-logo-negro-frente.jpg',
+            alt: 'Buzo Diesel negro lavado, vista frontal de la prenda sola con el logo Oval D grande en blanco desgastado al frente y la etiqueta roja Diesel en el cuello',
+          },
+          {
+            archivo: 'diesel-sweatshirt-with-distressed-flocked-logo-negro-espalda.jpg',
+            alt: 'Buzo Diesel negro lavado, vista de espalda de la prenda sola, lisa',
+          },
+        ],
+        disponible: true,
+      },
+      {
+        color: 'Blanco',
+        slug: 'blanco',
+        tallas: ['XS', { talla: 'S', disponible: false }, 'M', 'L'],
+        imagenes: [
+          {
+            archivo: 'diesel-sweatshirt-with-distressed-flocked-logo-blanco-frente.jpg',
+            alt: 'Buzo Diesel blanco, vista frontal de la prenda sola con el logo Oval D grande en negro desgastado al frente y la etiqueta roja Diesel en el cuello',
+          },
+          {
+            archivo: 'diesel-sweatshirt-with-distressed-flocked-logo-blanco-espalda.jpg',
+            alt: 'Buzo Diesel blanco, vista de espalda de la prenda sola, lisa',
           },
         ],
         disponible: true,
