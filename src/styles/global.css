@@ -1,17 +1,45 @@
-/* Reserva de la typewriter mientras llega de Typekit: la misma Geist, pero
-   escalada al ancho de la typewriter (medido en Chrome: 1,26 veces la Geist
-   en el texto del sitio). Sin esto, al llegar la typewriter cada linea se
-   alargaba un cuarto, los parrafos ganaban renglones y lo de debajo saltaba:
-   CLS de 0,2 en /tienda y en las fichas con migas largas. El alto de linea no
-   cambia porque line-height va sin unidades y no lo toca size-adjust.
-   Mismo archivo que importa @fontsource-variable/geist: se baja una vez. */
+/* Reserva de la typewriter mientras llega de Typekit: una monoespaciada que
+   ya este instalada en el dispositivo, escalada al ancho de la typewriter.
+
+   La typewriter tambien es monoespaciada (0,586 em por letra, medido en
+   Chrome), y casi todas las monoespaciadas de sistema miden 0,600 em: con un
+   solo size-adjust cada letra ocupa lo mismo que ocupara la typewriter, asi
+   que al llegar esta no se mueve ni un renglon. Tiene que ser de sistema y
+   no descargada: una reserva que tambien se descarga llega despues del
+   primer pintado con red lenta, y el salto pasa a ser fuente del sistema ->
+   reserva (CLS de 0,4 en /tienda con la Geist escalada que hubo antes).
+
+   Courier New: Windows, macOS, iOS. Liberation Mono y Cousine: Linux, con
+   las mismas medidas. Droid/Noto/Roboto Mono: Android. DejaVu y Menlo miden
+   0,602, un 0,3 % de diferencia. El alto de linea no cambia: line-height va
+   sin unidades y size-adjust no lo toca. */
 @font-face {
-  font-family: 'Geist reserva typewriter';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations');
-  size-adjust: 126%;
+  font-family: 'Reserva typewriter';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'),
+    local('LiberationMono'), local('Cousine'), local('Droid Sans Mono'),
+    local('DroidSansMono'), local('Noto Sans Mono'), local('Roboto Mono'),
+    local('DejaVu Sans Mono'), local('Menlo');
+  size-adjust: 97.65%;
+}
+
+/* Lo mismo para las otras dos fuentes, que se descargan del propio sitio:
+   mientras llegan se lee una de sistema con su mismo ancho (medido en Chrome
+   sobre el texto de las paginas de marca). La Geist mide 1,012 veces la
+   Arial; la Instrument Serif, 0,824 veces la Times (y 0,757 la Georgia que
+   habia de reserva, que movia los titulares y cortaba distinto la linea de
+   datos de las marcas). Liberation y Tinos/Arimo tienen las medidas de
+   Times y Arial en Linux y Android. */
+@font-face {
+  font-family: 'Reserva Geist';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'),
+    local('LiberationSans'), local('Arimo'), local('Helvetica');
+  size-adjust: 101.2%;
+}
+@font-face {
+  font-family: 'Reserva Instrument Serif';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'),
+    local('LiberationSerif'), local('Tinos'), local('Times');
+  size-adjust: 82.4%;
 }
 
 :root {
@@ -25,11 +53,11 @@
      de la paleta, asi que se gasta donde tiene que frenar al que lee. */
   --burdeos: #7B1E2E;
 
-  --fuente-titular: 'Instrument Serif', Georgia, serif;
-  --fuente-ui: 'secret-service-typewriter', 'Geist reserva typewriter', 'Geist Variable', system-ui, sans-serif;
+  --fuente-titular: 'Instrument Serif', 'Reserva Instrument Serif', Georgia, serif;
+  --fuente-ui: 'secret-service-typewriter', 'Reserva typewriter', 'Geist Variable', 'Reserva Geist', system-ui, sans-serif;
   /* La marca de la prenda se queda en la sans anterior: la typewriter le
      restaba jerarquia al nombre propio del fabricante. */
-  --fuente-marca: 'Geist Variable', system-ui, sans-serif;
+  --fuente-marca: 'Geist Variable', 'Reserva Geist', system-ui, sans-serif;
 
   /* Alto de la cabecera pegajosa: padding-block (2rem x2) + el logo (36px).
      Lo necesita la columna de filtros para pegarse justo debajo. */
