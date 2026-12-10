@@ -31,6 +31,13 @@
 # `(/.*)?` y no `/(.*)`: tambien entra la URL sin barra ni color.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Colores que la prenda ya no trae (no estan en la hoja): al color que
+  # sigue a la venta. Van antes del cambio de slug para que la URL vieja
+  # (crew-neck-lacoste/negro) llegue en un salto y no termine en 404.
+  RewriteRule ^producto/(crew-neck-lacoste|lacoste-classic-printed-crew-neck)/negro/?$ /producto/lacoste-classic-printed-crew-neck/verde/ [R=301,L]
+  RewriteRule ^producto/pleasures-twitch-studded-crewneck-t-shirt/blanco/?$ /producto/pleasures-twitch-studded-crewneck-t-shirt/negro/ [R=301,L]
+  # Hoodie Essentials de septiembre, anterior a los slugs de hoy.
+  RewriteRule ^producto/essentials-hoodie(/.*)?$ /marca/essentials/ [R=301,L]
   RewriteRule ^producto/intarsia-wool-sweater(/.*)?$ /producto/lacoste-intarsia-wool-sweater$1 [R=301,L]
   RewriteRule ^producto/multi-print-fleece-hoodie(/.*)?$ /producto/lacoste-multi-print-fleece-hoodie$1 [R=301,L]
   RewriteRule ^producto/striped-cable-knit-polo(/.*)?$ /producto/lacoste-striped-cable-knit-polo$1 [R=301,L]
