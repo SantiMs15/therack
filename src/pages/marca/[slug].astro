@@ -6,6 +6,7 @@ import Migas from '../../components/Migas.astro'
 import RejillaProductos from '../../components/RejillaProductos.astro'
 import { marcas } from '../../data/marcas'
 import { productos } from '../../data/productos'
+import { agotados as AGOTADOS } from '../../data/agotados'
 import { deMarca, enumerar, tarjetasEnOrden } from '../../lib/catalogo'
 import { fichaMarca, fichaMigas, serializar, type Miga } from '../../lib/datos-estructurados'
 import { resolverImagen, resolverImagenMarca, urlLogo } from '../../lib/imagenes-productos'
@@ -35,6 +36,9 @@ export function getStaticPaths() {
 const { marca } = Astro.props
 const { ficha } = marca
 const prendas = deMarca(productos, marca.slug)
+// Las que pueden volver: al final, aparte, y fuera del ItemList y de las
+// preguntas, que hablan de lo que se puede pedir hoy.
+const agotadas = deMarca(AGOTADOS, marca.slug)
 
 if (!Astro.site) {
   throw new Error('Astro.site no esta definido: revisa el campo `site` en astro.config.mjs')
@@ -177,6 +181,13 @@ const fichaJson = ficha
         Ahora mismo no hay piezas de {marca.nombre} en la tienda.
         <a href="/">Mira el resto del catálogo</a>.
       </p>
+    )}
+
+    {agotadas.length > 0 && (
+      <section class="marca__piezas">
+        <h2>Agotadas por ahora</h2>
+        <RejillaProductos productos={agotadas} marcaPagina={marca.nombre} />
+      </section>
     )}
 
     {/* Solo en las paginas que se indexan: una marca sin ficha ni piezas

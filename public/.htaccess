@@ -47,41 +47,11 @@
   RewriteRule ^producto/twitch-studded-crewneck-t-shirt(/.*)?$ /producto/pleasures-twitch-studded-crewneck-t-shirt$1 [R=301,L]
   RewriteRule ^producto/pinstripe-night-sky-knit-sweater(/.*)?$ /producto/eme-studios-pinstripe-night-sky-knit-sweater$1 [R=301,L]
 
-  # Prendas retiradas: su enlace sigue en chats, asi que lleva a la marca en
-  # vez de a un 404. La tarjeta de compartir (/tarjeta/...) tambien.
-  RewriteRule ^(producto|tarjeta)/diesel-oval-d-sleeve-sweatshirt(/.*)?$ /marca/diesel/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/ralph-lauren-loopback-fleece-hoodie(/.*)?$ /marca/ralph-lauren/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/diesel-ginn-crewneck-sweatshirt(/.*)?$ /marca/diesel/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/tommy-hilfiger-mixed-media-puffer-jacket(/.*)?$ /marca/tommy-hilfiger/ [R=301,L]
-  # Retiradas el 2026-12-05: no estan en la hoja de inventario.
-  RewriteRule ^(producto|tarjeta)/lacoste-intarsia-wool-sweater(/.*)?$ /marca/lacoste/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/lacoste-multi-print-fleece-hoodie(/.*)?$ /marca/lacoste/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/lacoste-striped-cable-knit-polo(/.*)?$ /marca/lacoste/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/tommy-hilfiger-crewneck-favorite-t-shirt(/.*)?$ /marca/tommy-hilfiger/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/tommy-hilfiger-back-flag-logo-pullover-hoodie(/.*)?$ /marca/tommy-hilfiger/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/essentials-fleece-hoodie(/.*)?$ /marca/essentials/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/aime-leon-dore-unisphere-waffle-thermal(/.*)?$ /marca/aime-leon-dore/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/aime-leon-dore-souvenir-tee(/.*)?$ /marca/aime-leon-dore/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/aime-leon-dore-new-balance-geo-print-crewneck(/.*)?$ /marca/aime-leon-dore/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/kidsuper-studios-astronaut-tee(/.*)?$ /marca/kidsuper-studios/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/eme-studios-pinstripe-night-sky-knit-sweater(/.*)?$ /marca/eme-studios/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/diesel-zip-shoulder-hoodie(/.*)?$ /marca/diesel/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/diesel-successful-living-hoodie(/.*)?$ /marca/diesel/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/adidas-szn-french-terry-loose-pants(/.*)?$ /marca/adidas/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/adidas-adilenium-season-5-cargo-pants(/.*)?$ /marca/adidas/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/adidas-adicolor-spacer-oversized-hoodie(/.*)?$ /marca/adidas/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/nike-flyfree-shield-101(/.*)?$ /marca/nike/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-fleece-logo-zip-sweater(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-floating-chest-karl-graphic-tee(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-monogram-figure-hoodie(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-fleece-karl-armor-hoodie(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-adele-small-bucket-handbag(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-maybelle-crossbody(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-maybelle-small-crossbody-handbag(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-khloe-logo-backpack(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-khloe-monogram-backpack(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-logo-zip-up-polo-top(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
-  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-choupette-crewneck-sweatshirt(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
+  # Las prendas que salen de la hoja de inventario NO se redirigen: siguen
+  # publicadas como agotadas (src/data/agotados.ts), para que Merchant las
+  # vea sin stock y la URL no pierda lo ganado. Solo una prenda que no vaya a
+  # volver nunca iria aqui, con 301 a la pagina de su marca:
+  #   RewriteRule ^(producto|tarjeta)/<slug>(/.*)?$ /marca/<marca>/ [R=301,L]
 </IfModule>
 
 # Sirve la pagina 404 propia (con logo y salida al catalogo) en vez de la

@@ -5,6 +5,7 @@ import BotonWhatsApp from '../../../components/BotonWhatsApp.astro'
 import Migas from '../../../components/Migas.astro'
 import Precio from '../../../components/Precio.astro'
 import { productos } from '../../../data/productos'
+import { agotados } from '../../../data/agotados'
 import {
   ETIQUETAS_CATEGORIA,
   ETIQUETAS_TIPO_UNA,
@@ -34,7 +35,8 @@ export function getStaticPaths() {
   // Una pagina por cada color. Asi el enlace que viaja en el mensaje de
   // WhatsApp lleva al color exacto que miraba el cliente, en vez de a una
   // ficha generica donde tendria que volver a elegirlo.
-  return productos.flatMap((producto) =>
+  // Las agotadas que pueden volver siguen con su ficha: ver data/agotados.ts.
+  return [...productos, ...agotados].flatMap((producto) =>
     producto.variantes.map((variante) => ({
       params: { slug: producto.slug, color: variante.slug },
       props: { producto, variante },

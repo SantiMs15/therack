@@ -9,6 +9,7 @@
 import type { APIRoute } from 'astro'
 import { getImage } from 'astro:assets'
 import { productos } from '../data/productos'
+import { agotados } from '../data/agotados'
 import type { Producto, Variante } from '../data/schema'
 import { feedGoogle } from '../lib/feed-google'
 import { resolverImagen } from '../lib/imagenes-productos'
@@ -20,8 +21,12 @@ export const GET: APIRoute = async ({ site }) => {
 
   // JPEG y no WebP: Merchant acepta los dos, pero el JPEG es el que ningun
   // destino de Google rechaza. La portada primero, que es la que se anuncia.
+  // Las agotadas tambien: van como out_of_stock y Merchant deja de
+  // anunciarlas, en vez de quedarse con la copia vieja en la que salian
+  // activas. Ver data/agotados.ts.
+  const todas = [...productos, ...agotados]
   const fotos = new Map<string, string[]>()
-  for (const producto of productos) {
+  for (const producto of todas) {
     for (const variante of producto.variantes) {
       const ordenadas = [...variante.imagenes].sort(
         (a, b) => Number(Boolean(b.portada)) - Number(Boolean(a.portada))
@@ -37,7 +42,7 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   const xml = feedGoogle({
-    productos,
+    productos: todas,
     sitio: site,
     imagenesDe: (p: Producto, v: Variante) => fotos.get(`${p.slug}/${v.slug}`) ?? [],
   })

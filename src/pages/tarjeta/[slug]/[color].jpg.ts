@@ -15,10 +15,12 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { productos } from '../../../data/productos'
+import { agotados } from '../../../data/agotados'
 import type { Producto, Variante } from '../../../data/schema'
 
 export const getStaticPaths = (() =>
-  productos.flatMap((producto) =>
+  // Tambien las agotadas: su ficha sigue publicada y comparte esta imagen.
+  [...productos, ...agotados].flatMap((producto) =>
     producto.variantes.map((variante) => ({
       params: { slug: producto.slug, color: variante.slug },
       props: { producto, variante },
