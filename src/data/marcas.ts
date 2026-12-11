@@ -57,7 +57,9 @@ const archivo: unknown[] = [
       texto: [
         'Teddy Santis creció en Queens y montó la marca sin venir de la moda: abrió una tienda en el Lower East Side y se puso a vestir a la gente que ya conocía. Esa es toda la historia, y se nota en la ropa.',
         'Con los años llegaron las colaboraciones que la volvieron conocida fuera de Nueva York: los New Balance 550 que rescató del archivo y los Porsche 911 restaurados con sus colores. Aimé Leon Dore y Porsche, un carro y una marca de ropa, contando la misma idea de lujo tranquilo.',
-        'La trajimos porque hace prendas que se ven caras sin gritar el logo. Una camiseta de algodón grueso, un buzo de punto, una gorra con la M de Mets bordada pequeña. Se ponen un lunes.',
+        'El estilo de Aimé Leon Dore es clásico y sereno. Mezcla ropa deportiva con prendas más arregladas y tiene un aire nostálgico, de los noventa. Los colores son suaves y los logos casi siempre discretos, lo que le da un tono elegante sin volverse formal.',
+        'Transmite calma y seguridad. Es ropa cómoda y cuidada en los detalles, para quien disfruta vestirse bien sin que parezca un esfuerzo.',
+        'La trajimos porque hace prendas que se ven caras sin gritar el logo. Una camiseta de algodón grueso, un buzo de punto, una gorra con un bordado pequeño. Se ponen un lunes.',
       ],
     },
   },
@@ -220,7 +222,8 @@ const archivo: unknown[] = [
       texto: [
         'Essentials es la línea de básicos de Fear of God, la marca que Jerry Lorenzo fundó en Los Ángeles en 2013. Lorenzo no venía de la moda: trabajó en el béisbol y en la promoción de eventos antes de sacar su primera colección.',
         'Fear of God se hizo un nombre con prendas amplias, colores tierra y precios de lujo, y más tarde con su línea deportiva junto a Adidas. En 2018 sacó Essentials para llevar esa misma silueta a la ropa de todos los días: hoodies, camisetas y pantalones de sudadera con el logo en el pecho, a un precio más alcanzable.',
-        'La trajimos porque el hoodie Essentials es el que mejor resuelve el oversize: tela de peso, corte amplio sin verse descuidado y colores que combinan con todo. Aquí se consigue original.',
+        'El estilo de Essentials es minimalista, relajado y equilibrado. Usa pocos adornos, colores neutros y cortes cómodos, así que la ropa se ve cuidada sin llamar mucho la atención. Se siente tranquila y fácil de llevar.',
+        'La trajimos porque son prendas sencillas y bien hechas, que combinan con casi todo. Le quedan bien a quien busca estar cómodo, repetir la misma prenda varias veces y verse bien sin pensarlo mucho. Aquí se consigue original.',
       ],
     },
   },
