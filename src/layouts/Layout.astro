@@ -143,6 +143,11 @@ const enArchivo = ruta.startsWith('/marca/')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Verificacion de Bing Webmaster Tools, solo en la portada. No borrar:
+        sin ella Bing deja de reconocer al dueno del sitio. */}
+    {Astro.url.pathname === '/' && (
+      <meta name="msvalidate.01" content="9A0568011FDB9756450C88FE1A7EDA0F" />
+    )}
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     {!sinCanonica && <link rel="canonical" href={canonica.href} />}
