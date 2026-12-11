@@ -122,7 +122,7 @@ export const pendientes: unknown[] = [
     categoria: 'hombre',
     tipo: 'camiseta',
     precio: 201000,
-    tallas: ['S', 'M', 'L', 'XL', 'XXL'],
+    tallas: ['S', 'M', 'L', 'XL'],
     descripcion: 'Camiseta Market Studios en algodón, cuello redondo y gráfico Lasso Lockup.',
     variantes: [
       {
@@ -146,7 +146,7 @@ export const pendientes: unknown[] = [
     categoria: 'hombre',
     tipo: 'sweater',
     precio: 355000,
-    tallas: ['S', 'M', 'L', 'XL', 'XXL'],
+    tallas: ['S', 'M', 'L', 'XL'],
     descripcion: 'Sweater tejido Market Studios con el diseño Cubism Beware.',
     variantes: [
       {

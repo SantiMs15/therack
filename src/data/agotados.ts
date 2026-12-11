@@ -348,7 +348,7 @@ const catalogo: unknown[] = [
     categoria: 'mujer',
     tipo: 'polo',
     precio: 270000,
-    tallas: TALLAS_MUJER.map((talla) => ({ talla, disponible: talla !== 'XXL' })),
+    tallas: [...TALLAS_MUJER],
     descripcion:
       'Polo Karl Lagerfeld de mujer en punto acanalado blanco, cuello camisero con cremallera hasta el pecho, logo Karl Lagerfeld Paris bordado en negro y franjas laterales a rayas con el nombre Karl.',
     variantes: [
@@ -504,7 +504,7 @@ const catalogo: unknown[] = [
     tipo: 'polo',
     precio: 285000,
     // Toda la escala de mujer. La M sigue a la vista, tachada: que la prenda
-    // llegue de la XXS a la XXL importa aunque hoy falte una talla del medio.
+    // llegue de la XXS a la XL importa aunque hoy falte una talla del medio.
     tallas: TALLAS_MUJER.map((talla) => ({ talla, disponible: talla !== 'M' })),
     descripcion:
       'Polo Lacoste de punto trenzado en algodón, cuello y puños con ribete blanco en contraste, tres botones y cocodrilo bordado en el pecho.',
@@ -680,7 +680,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'buzo',
     precio: 580000,
-    tallas: TALLAS_HOMBRE.map((talla) => ({ talla, disponible: !['XS', 'XL', 'XXL'].includes(talla) })),
+    tallas: TALLAS_HOMBRE.map((talla) => ({ talla, disponible: !['XS', 'XL'].includes(talla) })),
     descripcion:
       'Buzo Aimé Leon Dore × New Balance en punto de algodón color hueso, cuello redondo acanalado y puños y bajo en rib. Lleva el globo terráqueo de New Balance tramado en puntos grises, que cruza el pecho y baja por una manga, y la firma AIMÉ tejida abajo a la derecha.',
     variantes: [

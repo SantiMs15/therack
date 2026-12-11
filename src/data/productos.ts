@@ -423,7 +423,6 @@ const catalogo: unknown[] = [
       { talla: 'M', gtin: '8435674680920' },
       { talla: 'L', gtin: '8435674680937' },
       { talla: 'XL', gtin: '8435674680944' },
-      { talla: 'XXL', gtin: '8435674680951' },
     ],
     descripcion:
       'Buzo de punto grueso Eme Studios en azul marino, cuello redondo acanalado y franja crema en pecho y mangas con EME tejido en burdeos al frente y STUDIOS en la espalda.\n\n' +
@@ -464,7 +463,6 @@ const catalogo: unknown[] = [
       { talla: 'M', gtin: '8435780895744' },
       { talla: 'L', gtin: '8435780895751' },
       { talla: 'XL', gtin: '8435780895768' },
-      { talla: 'XXL', gtin: '8435780895775' },
     ],
     descripcion:
       'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.\n\n' +

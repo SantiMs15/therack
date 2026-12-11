@@ -87,14 +87,15 @@ export const ETIQUETAS_TIPO_UNA: Record<Tipo, string> = {
 
 /**
  * Escala de tallas de la ropa de mujer, de la mas pequena a la mas grande.
+ * La tienda trabaja hasta la XL: no se trae XXL.
  * Es el rango que maneja la tienda, no lo que hay de cada prenda: el campo
  * `tallas` de un producto declara solo las que se pueden pedir hoy, asi que
  * una prenda a la que le falte una talla la quita de esta lista.
  */
-export const TALLAS_MUJER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'] as const
+export const TALLAS_MUJER = ['XXS', 'XS', 'S', 'M', 'L', 'XL'] as const
 
 /** La misma escala para la ropa de hombre, que empieza una talla mas arriba. */
-export const TALLAS_HOMBRE = ['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const
+export const TALLAS_HOMBRE = ['XS', 'S', 'M', 'L', 'XL'] as const
 
 /**
  * La talla de lo que no tiene tallas: gafas, gorras, bolsos. Se declara como
