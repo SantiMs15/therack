@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { marcas } from '../data/marcas'
 import { productos } from '../data/productos'
-import { deMarca } from './catalogo'
+import { deMarca, tarjetasEnOrden } from './catalogo'
+import { rutaColeccion, textoPrendas } from './colecciones'
 import {
   descripcionMarca,
   lugarDe,
@@ -58,7 +59,9 @@ describe('preguntasMarca', () => {
     const prendas = deMarca(productos, tommy.slug)
     const [donde, hay] = preguntasMarca(tommy, prendas)
     expect(donde!.pregunta).toBe('¿Dónde comprar Tommy Hilfiger original en Colombia?')
-    expect(hay!.respuesta).toMatch(new RegExp(`^Sí: ${prendas.length} piezas de buzos y chaquetas`))
+    // Cuenta tarjetas (colores), como la cabecera de la coleccion
+    const tarjetas = textoPrendas(tarjetasEnOrden(prendas).length)
+    expect(hay!.respuesta).toMatch(new RegExp(`^Sí: ${tarjetas} de buzos y chaquetas`))
   })
 
   it('sin piezas lo dice, sin prometer cuando llegan', () => {
@@ -119,5 +122,24 @@ describe('preguntasMarca segun donde van las prendas', () => {
     const prendas = deMarca(productos, tommy.slug)
     expect(preguntasMarca(tommy, prendas, 'arriba')[1]!.respuesta).toMatch(/aquí arriba/)
     expect(preguntasMarca(tommy, prendas)[1]!.respuesta).toMatch(/aquí abajo/)
+  })
+})
+
+describe('preguntasMarca con coleccion', () => {
+  const nude = marca('nude-project')
+  const prendas = deMarca(productos, nude.slug)
+  const ruta = rutaColeccion(nude.slug)
+
+  it('donde comprar y disponibilidad enlazan a la coleccion con la marca en el texto', () => {
+    const [donde, hay] = preguntasMarca(nude, prendas, 'abajo', { ruta })
+    for (const p of [donde!, hay!]) {
+      expect(p.enlace?.ruta).toBe(ruta)
+      expect(p.enlace?.texto).toContain('Nude Project')
+    }
+    expect(hay!.respuesta).not.toMatch(/aquí abajo/)
+  })
+
+  it('sin coleccion no hay enlace (la propia coleccion no se enlaza a si misma)', () => {
+    for (const p of preguntasMarca(nude, prendas, 'arriba')) expect(p.enlace).toBeUndefined()
   })
 })

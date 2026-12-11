@@ -45,6 +45,13 @@ const agotadas = deMarca(AGOTADOS, marca.slug)
 // el mismo que dice la pagina de la coleccion, para que no se contradigan.
 const tieneColeccion = marcasConColeccion(marcas, productos).some((m) => m.slug === marca.slug)
 const textoColeccion = `Ver la colección (${textoPrendas(tarjetasEnOrden(prendas).length)})`
+const coleccion = tieneColeccion ? { ruta: rutaColeccion(marca.slug) } : undefined
+
+// Noindex si no hay nada propio que contar: sin ficha ni piezas, o sin ficha
+// y con coleccion, que ya atiende a quien busca la marca. Sin historia, esta
+// pagina solo repetiria la rejilla de la coleccion y competiria con ella. El
+// sitemap se entera solo: filtra las paginas con noindex.
+const sinIndexar = !ficha && (prendas.length === 0 || tieneColeccion)
 
 if (!Astro.site) {
   throw new Error('Astro.site no esta definido: revisa el campo `site` en astro.config.mjs')
@@ -84,7 +91,8 @@ const migas: Miga[] = [
 const migasJson = serializar(fichaMigas(migas, Astro.site))
 
 // Solo con ficha: un Brand sin fundacion ni origen no le cuenta al buscador
-// nada que el titulo no diga ya.
+// nada que el titulo no diga ya. Con coleccion, sin ItemList: el listado de
+// las prendas lo declara la coleccion, y esta pagina se queda con el Brand.
 const fichaJson = ficha
   ? serializar(
       fichaMarca({
@@ -93,10 +101,12 @@ const fichaJson = ficha
         url: new URL(`/marca/${marca.slug}/`, Astro.site).href,
         imagen: new URL(portada.datos.src, Astro.site).href,
         lugar: lugarDe(ficha),
-        urls: tarjetasEnOrden(prendas).map(
-          ({ producto, variante }) =>
-            new URL(`/producto/${producto.slug}/${variante.slug}/`, Astro.site).href
-        ),
+        urls: tieneColeccion
+          ? []
+          : tarjetasEnOrden(prendas).map(
+              ({ producto, variante }) =>
+                new URL(`/producto/${producto.slug}/${variante.slug}/`, Astro.site).href
+            ),
       })
     )
   : null
@@ -108,7 +118,7 @@ const fichaJson = ficha
   imagenAlt={portada.alt}
   imagenAncho={1200}
   imagenAlto={630}
-  sinIndexar={!ficha && prendas.length === 0}
+  sinIndexar={sinIndexar}
 >
   <script type="application/ld+json" is:inline set:html={migasJson}></script>
   {fichaJson && <script type="application/ld+json" is:inline set:html={fichaJson}></script>}
@@ -201,15 +211,24 @@ const fichaJson = ficha
       </section>
     )}
 
-    {/* Solo en las paginas que se indexan: una marca sin ficha ni piezas
-        pide noindex y no tiene nada propio que responder. */}
-    {(ficha || prendas.length > 0) && (
+    {/* Solo en las paginas que se indexan: sin ficha la pagina pide noindex
+        y no tiene nada propio que responder. Con coleccion, donde comprar y
+        si hay llevan a ella. */}
+    {!sinIndexar && (
       <section class="marca__preguntas" aria-labelledby="preguntas-titulo">
         <h2 id="preguntas-titulo">Preguntas sobre {marca.nombre}</h2>
-        {preguntasMarca(marca, prendas).map(({ pregunta, respuesta }) => (
+        {preguntasMarca(marca, prendas, 'abajo', coleccion).map(({ pregunta, respuesta, enlace }) => (
           <div class="marca__pregunta">
             <h3>{pregunta}</h3>
-            <p>{respuesta}</p>
+            <p>
+              {respuesta}
+              {enlace && (
+                <>
+                  {' '}
+                  <a href={enlace.ruta}>{enlace.texto}</a>.
+                </>
+              )}
+            </p>
           </div>
         ))}
         <p class="marca__preguntas-mas">
@@ -377,6 +396,7 @@ const fichaJson = ficha
     line-height: 1.25;
   }
   .marca__pregunta p { margin: 0; }
+  .marca__pregunta a { color: inherit; }
   .marca__preguntas-mas {
     margin-block-start: var(--espacio-3);
     color: var(--texto-suave);

@@ -405,7 +405,11 @@ export const FichaMarcaSchema = z.strictObject({
   fundadores: z.array(z.string().min(1)).min(1, 'ficha.fundadores: al menos uno'),
   /** Una frase. Se lee bajo los datos, en el archivo y en el buscador. */
   propuesta: z.string().min(1, 'ficha.propuesta: no puede estar vacia'),
-  /** Remate del titulo para el buscador: "Lacoste en Colombia: <lema>". */
+  /**
+   * Remate del titulo para el buscador ("Lacoste en Colombia: <lema>"). Ya no
+   * lo lee nadie: el titulo de la coleccion es fijo y el de la ficha es
+   * informativo. Se deja el campo para no borrar los textos escritos.
+   */
   lema: z.string().min(1).optional(),
   /**
    * La meta description de la pagina de coleccion (/coleccion/<slug>/),

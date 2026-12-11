@@ -132,6 +132,29 @@ export function generosDe(productos: readonly Producto[]): Opcion[] {
   }))
 }
 
+/**
+ * Los generos que de verdad filtran en una pagina que filtra en el navegador
+ * (la coleccion de una marca): solo los que esconderian al menos una prenda.
+ *
+ * Un genero en el que entran todas las prendas dejaria la rejilla igual que
+ * "Todos", y con todo unisex el desplegable entero no hace nada: ahi sale
+ * vacio y no se pinta.
+ */
+export function generosQueFiltran(productos: readonly Producto[]): Opcion[] {
+  return generosDe(productos).filter(({ valor }) =>
+    productos.some((producto) => !generosDeProducto(producto).includes(valor as Genero))
+  )
+}
+
+/**
+ * Si una prenda se puede pedir hoy: algun color disponible. Una sola regla
+ * para la coleccion y para llms.txt, que antes la escribian cada uno a su
+ * manera y podian no coincidir.
+ */
+export function seVende(producto: Producto): boolean {
+  return producto.variantes.some((variante) => variante.disponible)
+}
+
 /** Los tipos de prenda presentes, en el orden declarado en el schema. */
 export function tiposDe(productos: readonly Producto[]): Opcion[] {
   const presentes = new Set<Tipo>(productos.map((producto) => producto.tipo))

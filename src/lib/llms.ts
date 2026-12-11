@@ -19,7 +19,7 @@ import {
   type Marca,
   type Producto,
 } from '../data/schema'
-import { deMarca, enumerar, prendasDeCategoria, tiposDe } from './catalogo'
+import { deMarca, enumerar, prendasDeCategoria, seVende, tiposDe } from './catalogo'
 import { formatearPrecio, parrafos, resumir } from './formato'
 import { rutaColeccion } from './colecciones'
 import { marcaBusquedaDe, nombreBusqueda } from './marcas'
@@ -64,7 +64,7 @@ function precioPrenda(producto: Producto): string {
 
 export function llmsTxt({ productos, marcas, sitio }: Entrada): string {
   const url = (ruta: string) => new URL(ruta, sitio).href
-  const enVenta = productos.filter((p) => p.variantes.some((v) => v.disponible))
+  const enVenta = productos.filter(seVende)
   // Separadas: la propuesta de una marca habla de todo lo que hace, y un
   // buscador con IA recomendaba aqui tenis que la tienda no tiene.
   const conPrendas = marcas.filter((m) => deMarca(enVenta, m.slug).length > 0)

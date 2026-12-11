@@ -53,7 +53,7 @@ const archivo: unknown[] = [
         'El Nueva York de los noventa hecho ropa de todos los días: camisetas, buzos y gorras de Aimé Leon Dore.',
       lema: 'camisetas y buzos de Nueva York',
       descripcionBuscador:
-        'Compra Aimé Leon Dore original en Colombia: camisetas, buzos y la colaboración con New Balance. Envío gratis a todo el país. Pide por WhatsApp.',
+        'Compra Aimé Leon Dore original en Colombia: camisetas de la marca de Nueva York. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Teddy Santis creció en Queens y montó la marca sin venir de la moda: abrió una tienda en el Lower East Side y se puso a vestir a la gente que ya conocía. Esa es toda la historia, y se nota en la ropa.',
         'Con los años llegaron las colaboraciones que la volvieron conocida fuera de Nueva York: los New Balance 550 que rescató del archivo y los Porsche 911 restaurados con sus colores. Aimé Leon Dore y Porsche, un carro y una marca de ropa, contando la misma idea de lujo tranquilo.',

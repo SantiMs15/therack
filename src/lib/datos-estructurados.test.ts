@@ -4,6 +4,7 @@ import { CONFIG, INSTAGRAM_URL, VENTA } from '../config'
 import {
   fichaCategoria,
   fichaGrupo,
+  fichaMarca,
   fichaMigas,
   fichaProducto,
   fichaTienda,
@@ -368,5 +369,32 @@ describe('fichaGrupo', () => {
         availability: 'https://schema.org/OutOfStock',
       },
     })
+  })
+})
+
+describe('fichaMarca', () => {
+  const base = {
+    nombre: 'Nude Project',
+    ficha: {
+      pais: 'España',
+      fundacion: 2018,
+      fundadores: ['Bruno Casanovas', 'Alex Benlloch'],
+      propuesta: 'Ropa de calle de Valencia.',
+      texto: ['Un parrafo.'],
+    },
+    url: 'https://therackstore.shop/marca/nude-project/',
+    imagen: 'https://therackstore.shop/_astro/portada.jpg',
+    lugar: 'España',
+  }
+
+  it('con prendas declara el ItemList', () => {
+    const d = fichaMarca({ ...base, urls: ['https://therackstore.shop/producto/a/negro/'] })
+    expect(d.mainEntity).toMatchObject({ '@type': 'ItemList', numberOfItems: 1 })
+  })
+
+  it('sin URLs (la coleccion es duena del listado) se queda con el Brand y sin ItemList', () => {
+    const d = fichaMarca({ ...base, urls: [] })
+    expect(d).not.toHaveProperty('mainEntity')
+    expect(d.about).toMatchObject({ '@type': 'Brand', name: 'Nude Project', foundingDate: '2018' })
   })
 })

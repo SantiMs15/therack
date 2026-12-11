@@ -5,7 +5,9 @@ import {
   enRebaja,
   enumerar,
   generosDe,
+  generosQueFiltran,
   marcasDe,
+  seVende,
   tarjetasEnOrden,
   tiposDe,
 } from './catalogo'
@@ -196,5 +198,46 @@ describe('enRebaja', () => {
 
   it('una prenda sin ningun color rebajado no entra', () => {
     expect(enRebaja(validarCatalogo([{ ...base, variantes: [color('negro')] }]))).toEqual([])
+  })
+})
+
+describe('generosQueFiltran', () => {
+  it('con todo unisex no queda ninguno: cada genero mostraria lo mismo', () => {
+    const catalogo = [
+      producto({ slug: 'a', categoria: 'hombre', tambienEn: ['mujer'] }),
+      producto({ slug: 'b', categoria: 'mujer', tambienEn: ['hombre'] }),
+    ]
+    expect(generosQueFiltran(catalogo)).toEqual([])
+  })
+
+  it('mezclado, solo los generos que esconden alguna prenda', () => {
+    const catalogo = [
+      producto({ slug: 'a', categoria: 'hombre' }),
+      producto({ slug: 'b', categoria: 'hombre', tambienEn: ['mujer'] }),
+    ]
+    expect(generosQueFiltran(catalogo).map((o) => o.valor)).toEqual(['mujer'])
+  })
+
+  it('con prendas de un genero y del otro, los dos filtran', () => {
+    const catalogo = [
+      producto({ slug: 'a', categoria: 'mujer' }),
+      producto({ slug: 'b', categoria: 'hombre' }),
+    ]
+    expect(generosQueFiltran(catalogo).map((o) => o.valor)).toEqual(['mujer', 'hombre'])
+  })
+})
+
+describe('seVende', () => {
+  it('cuenta si algun color se puede pedir', () => {
+    const variantes = [
+      { color: 'Negro', slug: 'negro', imagenes: ['x.jpg'], disponible: false },
+      { color: 'Verde', slug: 'verde', imagenes: ['y.jpg'], disponible: true },
+    ]
+    expect(seVende(producto({ variantes }))).toBe(true)
+  })
+
+  it('con todos los colores agotados no cuenta', () => {
+    const variantes = [{ color: 'Negro', slug: 'negro', imagenes: ['x.jpg'], disponible: false }]
+    expect(seVende(producto({ variantes }))).toBe(false)
   })
 })

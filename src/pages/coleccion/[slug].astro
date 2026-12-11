@@ -131,13 +131,17 @@ const listadoJson = serializar(
     )}
 
     {/* Unas lineas de la marca y el paso a su historia: quien llega
-        buscando la marca puede querer saber por que la trajimos. */}
-    <section class="coleccion__marca">
-      {ficha && <p class="coleccion__propuesta">{ficha.propuesta}</p>}
-      <a class="coleccion__historia" href={`/marca/${marca.slug}/`}>
-        Conoce la historia de {marca.nombre}
-      </a>
-    </section>
+        buscando la marca puede querer saber por que la trajimos. Sin ficha
+        no hay historia que contar (y su pagina pide noindex), asi que no se
+        enlaza. */}
+    {ficha && (
+      <section class="coleccion__marca">
+        <p class="coleccion__propuesta">{ficha.propuesta}</p>
+        <a class="coleccion__historia" href={`/marca/${marca.slug}/`}>
+          Conoce la historia de {marca.nombre}
+        </a>
+      </section>
+    )}
 
     <section class="marca__preguntas" aria-labelledby="preguntas-titulo">
       <h2 id="preguntas-titulo">Preguntas sobre {marca.nombre}</h2>

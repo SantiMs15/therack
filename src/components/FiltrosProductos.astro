@@ -69,7 +69,12 @@ const {
 
 // Un desplegable con una sola opcion solo puede mentir sobre lo que hace: no
 // se pinta. Y sin ningun desplegable no hay panel que abrir.
-const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
+//
+// El genero que filtra es la excepcion: alli solo llegan los que esconden
+// alguna prenda (generosQueFiltran), asi que uno solo ya es una eleccion de
+// verdad frente a "Todos".
+const hayGenero = generoNavega ? generos.length > 1 : generos.length > 0
+const hayPanel = hayGenero || tipos.length > 1 || marcas.length > 1
 ---
 
 {/* `display: contents` en .filtros: no pinta caja propia, asi que sus tres
@@ -102,7 +107,7 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
         <span class="filtros__rotulo">Filtros</span>
 
         <div class="filtros__desplegables">
-          {generos.length > 1 && (
+          {hayGenero && (
             <Desplegable
               clave="genero"
               etiqueta="Género"

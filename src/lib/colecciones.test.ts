@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+import { VENTA } from '../config'
 import { marcas } from '../data/marcas'
 import { productos } from '../data/productos'
 import { deMarca } from './catalogo'
@@ -35,6 +36,16 @@ describe('marcasConColeccion', () => {
     const lista = marcasConColeccion(marcas, [colab]).map((m) => m.slug)
     expect(lista).toEqual(expect.arrayContaining(['lacoste', 'eme-studios']))
   })
+
+  it('una prenda con todos los colores agotados no abre coleccion', () => {
+    const base = productos[0]!
+    const agotada = {
+      ...base,
+      marca: 'Lacoste',
+      variantes: base.variantes.map((v) => ({ ...v, disponible: false })),
+    } as (typeof productos)[number]
+    expect(marcasConColeccion(marcas, [agotada]).map((m) => m.slug)).not.toContain('lacoste')
+  })
 })
 
 describe('tituloColeccion', () => {
@@ -63,6 +74,22 @@ describe('descripcionColeccion', () => {
     const texto = descripcionColeccion({ ...tommy, ficha: undefined }, deMarca(productos, tommy.slug))
     expect(texto.startsWith(`Compra ${nombreBusqueda(tommy)} original en Colombia`)).toBe(true)
     expect(texto.toLowerCase()).toMatch(/buzos|camisetas|chaquetas|polos|pantalones|gorras/)
+  })
+
+  describe('con envio pagado', () => {
+    const envio = VENTA.envio as { costo: number }
+    const original = envio.costo
+    afterEach(() => {
+      envio.costo = original
+    })
+
+    it('no promete envio gratis', () => {
+      envio.costo = 15_000
+      const tommy = marca('tommy-hilfiger')
+      const texto = descripcionColeccion({ ...tommy, ficha: undefined }, deMarca(productos, tommy.slug))
+      expect(texto).not.toMatch(/gratis/i)
+      expect(texto.length).toBeLessThanOrEqual(155)
+    })
   })
 
   it('cabe en 155 caracteres para toda marca con coleccion', () => {

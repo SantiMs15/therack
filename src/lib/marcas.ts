@@ -8,7 +8,7 @@
 import type { ImageMetadata } from 'astro'
 import { marcasDeProducto, type FichaMarca, type Marca, type Producto } from '../data/schema'
 import { CONFIG, VENTA } from '../config'
-import { capitalizar, enumerar, tiposDe } from './catalogo'
+import { capitalizar, enumerar, tarjetasEnOrden, tiposDe } from './catalogo'
 import { slugMarca } from './filtros'
 import { resumir } from './formato'
 
@@ -160,10 +160,24 @@ export function tituloPiezas(marca: Marca, prendas: readonly Producto[]): string
   return `${capitalizar(enumerar(tipos))} ${nombreBusqueda(marca)}`
 }
 
-/** Una pregunta de la pagina de marca, con su respuesta en texto plano. */
+/**
+ * "1 prenda" / "3 prendas". Un solo sitio para la ficha de marca, la
+ * coleccion y sus preguntas: el conteo es de tarjetas y los textos tienen que
+ * coincidir.
+ */
+export function textoPrendas(n: number): string {
+  return `${n} ${n === 1 ? 'prenda' : 'prendas'}`
+}
+
+/**
+ * Una pregunta de la pagina de marca, con su respuesta en texto plano. El
+ * `enlace` va detras de la respuesta, como una frase mas: es el paso a la
+ * coleccion, que es la pagina que atiende la compra.
+ */
 export interface PreguntaMarca {
   pregunta: string
   respuesta: string
+  enlace?: { texto: string; ruta: string }
 }
 
 /**
@@ -179,13 +193,26 @@ export interface PreguntaMarca {
  *
  * Tambien es texto de verdad en una pagina que era casi todo fotos: Semrush
  * la marcaba por tener poco texto frente al codigo.
+ *
+ * Con `coleccion` (la ficha de una marca que la tiene), donde comprar y si hay
+ * llevan a ella con un enlace: la compra es de la coleccion, y la ficha no
+ * tiene que competir con ella por esa busqueda. La coleccion no lo pasa, para
+ * no enlazarse a si misma.
+ *
+ * El conteo es de tarjetas (colores), el mismo que la cabecera de la
+ * coleccion: en la misma pagina no pueden salir dos numeros.
  */
 export function preguntasMarca(
   marca: Marca,
   prendas: readonly Producto[],
-  rejilla: 'arriba' | 'abajo' = 'abajo'
+  rejilla: 'arriba' | 'abajo' = 'abajo',
+  coleccion?: { ruta: string }
 ): PreguntaMarca[] {
   const nombre = nombreBusqueda(marca)
+  const cuantas = textoPrendas(tarjetasEnOrden(prendas).length)
+  const enlace = coleccion
+    ? { texto: `Ver la colección de ${nombre}`, ruta: coleccion.ruta }
+    : undefined
   const tipos = tiposDe(prendas).map((t) => t.etiqueta.toLowerCase())
   const { minimo, maximo } = VENTA.entrega
   const envio =
@@ -199,14 +226,16 @@ export function preguntasMarca(
       respuesta:
         `En ${CONFIG.nombre}, online y con envío a todo el país. ` +
         `Las prendas de ${marca.nombre} son originales y llegan nuevas y con etiquetas.`,
+      enlace,
     },
     {
       pregunta: `¿Hay ${nombre} disponible ahora?`,
       respuesta: prendas.length
-        ? `Sí: ${prendas.length} ${prendas.length === 1 ? 'pieza' : 'piezas'} de ${enumerar(tipos)}, aquí ${rejilla}. ` +
+        ? `Sí: ${cuantas} de ${enumerar(tipos)}${coleccion ? '' : `, aquí ${rejilla}`}. ` +
           'Cada ficha dice los colores y las tallas que quedan.'
         : `Ahora mismo no hay piezas de ${marca.nombre} en la tienda. ` +
           `En Instagram (@${CONFIG.instagram}) anunciamos lo que va llegando.`,
+      enlace: prendas.length ? enlace : undefined,
     },
     {
       pregunta: '¿Cuánto tarda el envío?',

@@ -7,15 +7,16 @@
  */
 import { marcasDeProducto, type Marca, type Producto } from '../data/schema'
 import { VENTA } from '../config'
-import { enumerar, tiposDe } from './catalogo'
+import { enumerar, seVende, tiposDe } from './catalogo'
 import { slugMarca } from './filtros'
 import { resumir } from './formato'
 import { LIMITE_DESCRIPCION, nombreBusqueda } from './marcas'
 
 /**
  * Las marcas que tienen coleccion: las que tienen al menos una prenda en
- * stock. Una coleccion vacia seria una pagina sin nada que comprar, y sin
- * stock la marca se queda solo con su pagina de historia.
+ * stock, con la misma regla que llms.txt (seVende: algun color disponible).
+ * Una coleccion vacia seria una pagina sin nada que comprar, y sin stock la
+ * marca se queda solo con su pagina de historia.
  *
  * Una colaboracion cuenta para cada una de sus marcas.
  */
@@ -23,7 +24,9 @@ export function marcasConColeccion(
   marcas: readonly Marca[],
   productos: readonly Producto[]
 ): Marca[] {
-  const conStock = new Set(productos.flatMap((p) => marcasDeProducto(p).map(slugMarca)))
+  const conStock = new Set(
+    productos.filter(seVende).flatMap((p) => marcasDeProducto(p).map(slugMarca))
+  )
   return marcas.filter((marca) => conStock.has(marca.slug))
 }
 
@@ -44,6 +47,9 @@ export function tituloColeccion(marca: Marca): string {
  * Si la ficha trae una descripcion pensada para el buscador, esa manda. Si no,
  * se arma con los tipos de prenda y el envio, de la mas completa a la mas
  * escueta: se queda la primera que cabe, y el envio es lo primero en caer.
+ * "Envío gratis" solo si la config lo sostiene, con la misma condicion que la
+ * cabecera de la coleccion: con envio pagado se dice solo que llega a todo el
+ * pais.
  */
 export function descripcionColeccion(marca: Marca, prendas: readonly Producto[]): string {
   if (marca.ficha?.descripcionBuscador && prendas.length > 0) return marca.ficha.descripcionBuscador
@@ -52,8 +58,9 @@ export function descripcionColeccion(marca: Marca, prendas: readonly Producto[])
   const tipos = tiposDe(prendas).map((t) => t.etiqueta.toLowerCase())
   const compra = `Compra ${nombre} original en Colombia`
   const inicio = tipos.length ? `${compra}: ${enumerar(tipos)}.` : `${compra}.`
-  const largo = ` Envío gratis a toda Colombia en ${VENTA.entrega.minimo} a ${VENTA.entrega.maximo} días.`
-  const corto = ' Envío gratis a toda Colombia.'
+  const envio = VENTA.envio.costo === 0 ? 'Envío gratis' : 'Envío'
+  const largo = ` ${envio} a toda Colombia en ${VENTA.entrega.minimo} a ${VENTA.entrega.maximo} días.`
+  const corto = ` ${envio} a toda Colombia.`
 
   const opciones = [inicio + largo, inicio + corto, inicio]
   return opciones.find((o) => o.length <= LIMITE_DESCRIPCION) ?? resumir(inicio, LIMITE_DESCRIPCION)
@@ -64,10 +71,7 @@ export function rutaColeccion(slug: string): string {
   return `/coleccion/${slug}/`
 }
 
-/**
- * "1 prenda" / "3 prendas". Un solo sitio para la ficha de marca y la
- * coleccion: el conteo es de tarjetas y los dos textos tienen que coincidir.
- */
-export function textoPrendas(n: number): string {
-  return `${n} ${n === 1 ? 'prenda' : 'prendas'}`
-}
+// Vive en marcas.ts (las preguntas la usan y marcas.ts no puede importar de
+// aqui sin un ciclo); se reexporta para que las paginas sigan igual.
+export { textoPrendas } from './marcas'
+

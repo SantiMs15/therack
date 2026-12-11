@@ -2,7 +2,7 @@
 import { productos as CATALOGO } from '../data/productos'
 import { marcas as ARCHIVO } from '../data/marcas'
 import type { Genero, Producto } from '../data/schema'
-import { generosDe, marcasDe, tarjetasEnOrden, tiposDe } from '../lib/catalogo'
+import { generosDe, generosQueFiltran, marcasDe, tarjetasEnOrden, tiposDe } from '../lib/catalogo'
 import FiltrosProductos from './FiltrosProductos.astro'
 import TarjetaProducto from './TarjetaProducto.astro'
 
@@ -30,10 +30,12 @@ const {
 } = Astro.props
 
 // Navegando, el desplegable lleva a cualquier genero del catalogo aunque esta
-// rejilla no lo tenga. Filtrando, solo tiene sentido ofrecer los de aqui: un
-// genero sin prendas en la pagina dejaria la rejilla vacia.
+// rejilla no lo tenga. Filtrando, solo tiene sentido ofrecer los de aqui que
+// esconden alguna prenda: uno sin prendas dejaria la rejilla vacia, y uno en
+// el que entran todas (una coleccion toda unisex) la dejaria igual. Si no
+// queda ninguno, la lista va vacia y el desplegable no se pinta.
 const opcionesGenero = generoFiltra
-  ? generosDe(productos).map(({ valor, etiqueta }) => ({ valor, etiqueta }))
+  ? generosQueFiltran(productos).map(({ valor, etiqueta }) => ({ valor, etiqueta }))
   : generosDe(CATALOGO)
 
 // Se ordena en el build, no en el navegador: el HTML sale ya en el orden que
