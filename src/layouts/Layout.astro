@@ -146,7 +146,12 @@ const enArchivo = ruta.startsWith('/marca/')
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     {!sinCanonica && <link rel="canonical" href={canonica.href} />}
-    {sinIndexar && <meta name="robots" content="noindex, follow" />}
+    {/* max-image-preview:large deja que Google muestre las fotos en grande en
+        los resultados, en Imagenes y en Discover; sin el, elige el. */}
+    <meta
+      name="robots"
+      content={sinIndexar ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
+    />
 
     {/* El PNG de 192 primero: es el que pide Google para el icono junto al
         resultado de busqueda, y lo exige multiplo de 48. El .ico queda para

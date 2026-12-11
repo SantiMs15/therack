@@ -54,6 +54,15 @@ const marcas = validarMarcas([
 const texto = llmsTxt({ productos, marcas, sitio: SITIO })
 
 describe('llmsTxt', () => {
+  it('separa las marcas con prendas de las que hoy no tienen', () => {
+    const [con, sin] = texto.split('## Archivo de marcas, sin prendas disponibles hoy')
+    expect(con).toContain('## Marcas con prendas disponibles')
+    expect(con).toContain('/marca/essentials/): Los básicos de Fear of God. Disponible hoy: hoodies.')
+    expect(con).not.toContain('/marca/lacoste/')
+    expect(sin).toContain('/marca/lacoste/')
+    expect(texto).not.toContain('/marca/salomon/')
+  })
+
   it('abre con el nombre como H1 y un resumen en cita, como pide llmstxt.org', () => {
     const [h1, vacia, resumen] = texto.split('\n')
     expect(h1).toBe('# The Rack store')

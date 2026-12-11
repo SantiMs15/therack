@@ -55,6 +55,32 @@ function pideNoIndexar(url) {
   }
 }
 
+/**
+ * Las fotos de una ficha, para que el sitemap se las cuente a Google Imagenes.
+ *
+ * Salen de los datos estructurados de la pagina ya generada: son las mismas
+ * URLs que ve el buscador en la ficha, sin otra lista que mantener. En una
+ * prenda de varios colores solo las del color de esa pagina.
+ */
+function fotosDe(url) {
+  if (!carpetaSalida || !url.includes('/producto/')) return []
+  const ruta = new URL(`.${new URL(url).pathname}index.html`, carpetaSalida)
+  let html
+  try {
+    html = readFileSync(fileURLToPath(ruta), 'utf8')
+  } catch {
+    return []
+  }
+  const fichas = [
+    ...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+  ].flatMap(([, json]) => {
+    const ficha = JSON.parse(json)
+    return [...(ficha.hasVariant ?? []), ficha]
+  })
+  const propia = fichas.find((f) => f.image && (f.offers?.url ?? f.url) === url)
+  return propia ? [propia.image].flat() : []
+}
+
 // Todo el catalogo -- portada, categorias y fichas -- se pinta desde este
 // archivo, asi que su fecha es la fecha en que cambio lo que se ve.
 const CATALOGO = ultimoCambio('src/data/productos.ts')
@@ -81,7 +107,12 @@ export default defineConfig({
       filter: (pagina) => !pideNoIndexar(pagina),
       serialize(entrada) {
         const fecha = entrada.url.endsWith('/tienda/') ? TIENDA : CATALOGO
-        return fecha ? { ...entrada, lastmod: fecha } : entrada
+        const fotos = fotosDe(entrada.url)
+        return {
+          ...entrada,
+          ...(fecha && { lastmod: fecha }),
+          ...(fotos.length > 0 && { img: fotos.map((foto) => ({ url: foto })) }),
+        }
       },
     }),
   ],

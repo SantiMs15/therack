@@ -19,7 +19,7 @@ import {
   type Marca,
   type Producto,
 } from '../data/schema'
-import { deMarca, enumerar, prendasDeCategoria } from './catalogo'
+import { deMarca, enumerar, prendasDeCategoria, tiposDe } from './catalogo'
 import { formatearPrecio, parrafos, resumir } from './formato'
 import { marcaBusquedaDe, nombreBusqueda } from './marcas'
 
@@ -64,7 +64,12 @@ function precioPrenda(producto: Producto): string {
 export function llmsTxt({ productos, marcas, sitio }: Entrada): string {
   const url = (ruta: string) => new URL(ruta, sitio).href
   const enVenta = productos.filter((p) => p.variantes.some((v) => v.disponible))
-  const indexables = marcas.filter((m) => m.ficha || deMarca(productos, m.slug).length > 0)
+  // Separadas: la propuesta de una marca habla de todo lo que hace, y un
+  // buscador con IA recomendaba aqui tenis que la tienda no tiene.
+  const conPrendas = marcas.filter((m) => deMarca(enVenta, m.slug).length > 0)
+  const sinPrendas = marcas.filter(
+    (m) => !conPrendas.includes(m) && (m.ficha || deMarca(productos, m.slug).length > 0)
+  )
 
   const envio =
     VENTA.envio.costo === 0
@@ -114,12 +119,27 @@ export function llmsTxt({ productos, marcas, sitio }: Entrada): string {
       )
     }),
     '',
-    '## Marcas',
+    '## Marcas con prendas disponibles',
     '',
-    ...indexables.map((marca) =>
-      enlace(nombreBusqueda(marca), url(`/marca/${marca.slug}/`), marca.ficha?.propuesta)
-    ),
+    ...conPrendas.map((marca) => {
+      const tipos = tiposDe(deMarca(enVenta, marca.slug)).map((t) => t.etiqueta.toLowerCase())
+      return enlace(
+        nombreBusqueda(marca),
+        url(`/marca/${marca.slug}/`),
+        [marca.ficha?.propuesta, `Disponible hoy: ${enumerar(tipos)}.`].filter(Boolean).join(' ')
+      )
+    }),
     '',
+    ...(sinPrendas.length
+      ? [
+          '## Archivo de marcas, sin prendas disponibles hoy',
+          '',
+          ...sinPrendas.map((marca) =>
+            enlace(nombreBusqueda(marca), url(`/marca/${marca.slug}/`), marca.ficha?.propuesta)
+          ),
+          '',
+        ]
+      : []),
     '## Optional',
     '',
     enlace('Instagram', INSTAGRAM_URL),
