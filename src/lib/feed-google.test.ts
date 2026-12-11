@@ -81,6 +81,13 @@ describe('itemsFeed', () => {
     expect(items({ tambienEn: ['mujer'] })[0]!['g:gender']).toBe('unisex')
   })
 
+  it('lo de hombre de una marca sin genero va como unisex; lo de mujer no cambia', () => {
+    expect(items({ marca: 'Nude Project' })[0]!['g:gender']).toBe('unisex')
+    expect(items({ marca: ['Aimé Leon Dore', 'New Balance'] })[0]!['g:gender']).toBe('unisex')
+    expect(items({ marca: 'Essentials', categoria: 'mujer' })[0]!['g:gender']).toBe('female')
+    expect(items({ marca: 'Lacoste' })[0]!['g:gender']).toBe('male')
+  })
+
   it('sin marca no declara brand', () => {
     expect(items({ marca: undefined })[0]!['g:brand']).toBeUndefined()
   })

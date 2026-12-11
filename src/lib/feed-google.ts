@@ -49,13 +49,29 @@ function precio(valor: number): string {
 }
 
 /**
+ * Marcas cuya ropa de hombre la llevan igual las mujeres. En el sitio siguen
+ * en el catalogo de hombre; a Google van como unisex para que no desaparezcan
+ * al filtrar por mujer.
+ */
+const MARCAS_UNISEX = new Set([
+  'Aimé Leon Dore',
+  'Diesel',
+  'Eme Studios',
+  'Essentials',
+  'Nude Project',
+  'Pleasures',
+])
+
+/**
  * male, female o unisex. Accesorios y calzado no tienen genero en el sitio:
  * van como unisex, y lo mismo una prenda que esta en los dos catalogos.
  */
 function generoGoogle(producto: Producto): 'male' | 'female' | 'unisex' {
   const generos = generosDeProducto(producto)
   if (generos.length !== 1) return 'unisex'
-  return generos[0] === 'hombre' ? 'male' : 'female'
+  if (generos[0] !== 'hombre') return 'female'
+  const [marca] = marcasDeProducto(producto)
+  return marca !== undefined && MARCAS_UNISEX.has(marca) ? 'unisex' : 'male'
 }
 
 /**
