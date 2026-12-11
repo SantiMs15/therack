@@ -117,10 +117,12 @@ describe('descripcionMarca', () => {
 })
 
 describe('preguntasMarca segun donde van las prendas', () => {
-  it('con la rejilla arriba dice "aquí arriba"; por defecto "aquí abajo"', () => {
+  it('con la rejilla arriba (la coleccion) no pregunta si hay; por defecto dice "aquí abajo"', () => {
     const tommy = marca('tommy-hilfiger')
     const prendas = deMarca(productos, tommy.slug)
-    expect(preguntasMarca(tommy, prendas, 'arriba')[1]!.respuesta).toMatch(/aquí arriba/)
+    const arriba = preguntasMarca(tommy, prendas, 'arriba')
+    expect(arriba.some((p) => p.pregunta.includes('disponible'))).toBe(false)
+    expect(arriba).toHaveLength(preguntasMarca(tommy, prendas).length - 1)
     expect(preguntasMarca(tommy, prendas)[1]!.respuesta).toMatch(/aquí abajo/)
   })
 })

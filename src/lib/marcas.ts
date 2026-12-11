@@ -188,8 +188,9 @@ export interface PreguntaMarca {
  * config y del catalogo, no de un texto escrito por marca, asi que no pueden
  * quedarse diciendo un plazo o un stock que ya cambio.
  *
- * La rejilla de prendas va debajo en la ficha de marca y arriba en la
- * coleccion, y la respuesta de disponibilidad dice donde mirar.
+ * La rejilla de prendas va debajo en la ficha de marca, y la respuesta de
+ * disponibilidad dice donde mirar. En la coleccion (rejilla arriba) esa
+ * pregunta no sale: las prendas ya estan en la misma pagina, encima.
  *
  * Tambien es texto de verdad en una pagina que era casi todo fotos: Semrush
  * la marcaba por tener poco texto frente al codigo.
@@ -220,6 +221,16 @@ export function preguntasMarca(
       ? `El envío es gratis a cualquier ciudad de Colombia, de Bogotá y Medellín a Cali o Barranquilla, y tarda de ${minimo} a ${maximo} días.`
       : `Enviamos a cualquier ciudad de Colombia, de Bogotá y Medellín a Cali o Barranquilla, y el pedido tarda de ${minimo} a ${maximo} días.`
 
+  const hay: PreguntaMarca = {
+    pregunta: `¿Hay ${nombre} disponible ahora?`,
+    respuesta: prendas.length
+      ? `Sí: ${cuantas} de ${enumerar(tipos)}${coleccion ? '' : ', aquí abajo'}. ` +
+        'Cada ficha dice los colores y las tallas que quedan.'
+      : `Ahora mismo no hay piezas de ${marca.nombre} en la tienda. ` +
+        `En Instagram (@${CONFIG.instagram}) anunciamos lo que va llegando.`,
+    enlace: prendas.length ? enlace : undefined,
+  }
+
   return [
     {
       pregunta: `¿Dónde comprar ${nombre} original en Colombia?`,
@@ -228,15 +239,7 @@ export function preguntasMarca(
         `Las prendas de ${marca.nombre} son originales y llegan nuevas y con etiquetas.`,
       enlace,
     },
-    {
-      pregunta: `¿Hay ${nombre} disponible ahora?`,
-      respuesta: prendas.length
-        ? `Sí: ${cuantas} de ${enumerar(tipos)}${coleccion ? '' : `, aquí ${rejilla}`}. ` +
-          'Cada ficha dice los colores y las tallas que quedan.'
-        : `Ahora mismo no hay piezas de ${marca.nombre} en la tienda. ` +
-          `En Instagram (@${CONFIG.instagram}) anunciamos lo que va llegando.`,
-      enlace: prendas.length ? enlace : undefined,
-    },
+    ...(rejilla === 'abajo' ? [hay] : []),
     {
       pregunta: '¿Cuánto tarda el envío?',
       respuesta: envio,
