@@ -72,9 +72,25 @@ const portada = marca.portada
         : `Fotografía de campaña de ${marca.nombre}`,
     }
 
-// La tarjeta para compartir: la portada recortada a 1200x630, la proporcion
-// que piden WhatsApp e Instagram.
-const tarjeta = await getImage({ src: portada.datos, width: 1200, height: 630, format: 'jpg' })
+// La foto para compartir y para el buscador: la de campaña si la marca la
+// tiene; si no, la portada de su primera prenda (la misma que abre la tarjeta
+// en el catalogo). La ciudad de reserva solo sirve de fondo en la pagina: como
+// miniatura en Google o en un chat no dice nada de la ropa.
+const primeraTarjeta = tarjetasEnOrden(prendas.length ? prendas : agotadas)[0]
+const fotoPrenda = primeraTarjeta
+  ? (primeraTarjeta.variante.imagenes.find((foto) => foto.portada) ?? primeraTarjeta.variante.imagenes[0]!)
+  : undefined
+const compartir =
+  marca.portada || !fotoPrenda
+    ? portada
+    : {
+        datos: resolverImagen(fotoPrenda.archivo),
+        alt: fotoPrenda.alt ?? `${primeraTarjeta!.producto.nombre} de ${marca.nombre}`,
+      }
+
+// La tarjeta para compartir recortada a 1200x630, la proporcion que piden
+// WhatsApp e Instagram.
+const tarjeta = await getImage({ src: compartir.datos, width: 1200, height: 630, format: 'jpg' })
 
 const galeria = galeriaDeMarca(
   marca,
@@ -99,7 +115,7 @@ const fichaJson = ficha
         nombre: marca.nombre,
         ficha,
         url: new URL(`/marca/${marca.slug}/`, Astro.site).href,
-        imagen: new URL(portada.datos.src, Astro.site).href,
+        imagen: new URL(compartir.datos.src, Astro.site).href,
         lugar: lugarDe(ficha),
         urls: tieneColeccion
           ? []
@@ -115,7 +131,7 @@ const fichaJson = ficha
   titulo={tituloMarca(marca)}
   descripcion={descripcionMarca(marca, prendas)}
   imagen={new URL(tarjeta.src, Astro.site).href}
-  imagenAlt={portada.alt}
+  imagenAlt={compartir.alt}
   imagenAncho={1200}
   imagenAlto={630}
   sinIndexar={sinIndexar}

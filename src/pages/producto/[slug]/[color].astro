@@ -191,7 +191,12 @@ const iPortada = Math.max(0, variante.imagenes.findIndex((foto) => foto.portada)
 //
 // Con mas de un color va como grupo, para que Google no vea dos prendas
 // casi iguales compitiendo entre si.
-const datosFicha = { producto, variante, url, imagenes: absolutas }
+// En la ficha estructurada la portada va primero, como en el feed de Merchant
+// y en la tarjeta de compartir: Google suele tomar la primera foto como la
+// miniatura del resultado, y tiene que ser la misma que abre la prenda en el
+// catalogo. La galeria de la pagina conserva su orden.
+const absolutasFicha = [absolutas[iPortada]!, ...absolutas.filter((_, i) => i !== iPortada)]
+const datosFicha = { producto, variante, url, imagenes: absolutasFicha }
 const fichaJson = serializar(
   producto.variantes.length > 1
     ? fichaGrupo({
