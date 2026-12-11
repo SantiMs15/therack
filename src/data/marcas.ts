@@ -57,7 +57,7 @@ const archivo: unknown[] = [
       texto: [
         'Teddy Santis creció en Queens y montó la marca sin venir de la moda: abrió una tienda en el Lower East Side y se puso a vestir a la gente que ya conocía. Esa es toda la historia, y se nota en la ropa.',
         'Con los años llegaron las colaboraciones que la volvieron conocida fuera de Nueva York: los New Balance 550 que rescató del archivo y los Porsche 911 restaurados con sus colores. Aimé Leon Dore y Porsche, un carro y una marca de ropa, contando la misma idea de lujo tranquilo.',
-        'La trajimos porque resuelve algo que en Colombia falta: prendas que se ven caras sin gritar el logo. Una camiseta de algodón grueso, un buzo de punto, una gorra con la M de Mets bordada pequeña. Se ponen un lunes.',
+        'La trajimos porque hace prendas que se ven caras sin gritar el logo. Una camiseta de algodón grueso, un buzo de punto, una gorra con la M de Mets bordada pequeña. Se ponen un lunes.',
       ],
     },
   },
@@ -191,13 +191,15 @@ const archivo: unknown[] = [
       fundacion: 2017,
       fundadores: ['Conra Martínez', 'Gabriel Morón'],
       propuesta:
-        'Streetwear de Elche fabricado entre España y Portugal. Cortes sin género y drops que se agotan.',
+        'Streetwear de Elche fabricado entre España y Portugal. Cortes amplios y sin género.',
       lema: 'streetwear español sin género',
       descripcionBuscador:
-        'Compra Eme Studios original en Colombia. Streetwear español de cortes amplios y drops que se agotan. Envío gratis a todo el país. Pide por WhatsApp.',
+        'Compra Eme Studios original en Colombia. Streetwear español de cortes amplios. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Conra Martínez y Gabriel Morón la montaron en Elche en 2017. No tenían tienda ni distribuidor: vendían por redes y sacaban algo nuevo cada dos semanas. La primera tienda física, en Madrid, llegó siete años después. Su lema, Always Grateful, va para la gente que les compró desde el principio.',
         'Se puede decir que abrió una tendencia, y hoy muchas marcas se miran en ella. La trajimos porque toma cortes que ya estaban encasillados para cierto público y los rejuvenece.',
+        'El estilo de Eme Studios es relajado y juvenil. Hace prendas amplias y cómodas, con un aire nostálgico que recuerda a la ropa universitaria, pero con cortes actuales. Son fáciles de combinar y no se sienten demasiado arregladas.',
+        'También es una marca cercana. Se nota que la hace gente joven para gente parecida, y eso le da un tono honesto y natural. Le queda bien a quien busca verse auténtico y estar cómodo, sin llamar mucho la atención.',
       ],
     },
   },
@@ -355,8 +357,8 @@ const archivo: unknown[] = [
       lema: 'hoodies y camisetas de Barcelona',
       texto: [
         'Nude Project es una marca de España. Bruno Casanovas y Álex Benlloch la empezaron en Barcelona en 2018, cuando todavía estaban en la universidad, vendiendo camisetas a sus amigos y por Instagram.',
-        'Su lema, by artists for artists, va en casi todas sus prendas, y la cereza se volvió su firma. En pocos años pasó de los drops por redes a tener tiendas en Madrid y Barcelona, y sus hoodies, que en España llaman sudaderas, se agotan en cada lanzamiento igual que sus camisetas y camisas.',
-        'La trajimos porque es streetwear europeo que todavía casi no se ve en Colombia: cortes oversize, telas gruesas y detalles bordados que se notan de cerca.',
+        'Su lema, by artists for artists, va en casi todas sus prendas, y la cereza se volvió su firma. En pocos años pasó de los drops por redes a tener tiendas en Madrid y Barcelona, y hoy hace hoodies, que en España llaman sudaderas, además de camisetas y camisas.',
+        'La trajimos por su streetwear europeo: cortes oversize, telas gruesas y detalles bordados que se notan de cerca.',
       ],
     },
   },
@@ -399,6 +401,23 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Pleasures',
+    ficha: {
+      pais: 'Estados Unidos',
+      ciudad: 'Los Ángeles',
+      fundacion: 2015,
+      fundadores: ['Alex James', 'Vlad Elkin'],
+      propuesta:
+        'Streetwear de Los Ángeles con raíz en el punk y el grunge: camisetas de corte amplio y gráficos grandes.',
+      lema: 'streetwear de Los Ángeles',
+      descripcionBuscador:
+        'Compra Pleasures original en Colombia: camisetas de Los Ángeles con raíz en el punk y el grunge. Envío gratis a todo el país. Pide por WhatsApp.',
+      texto: [
+        'Pleasures es una marca de Los Ángeles que Alex James y Vlad Elkin fundaron en 2015. Su estilo viene de la música con la que creció James, sobre todo el punk, el metal y el hardcore. Eso se nota en toda la ropa.',
+        'Sus estampados tienen un aire oscuro y nostálgico, cercano a los discos y los conciertos de los noventa. Son intensos, a veces incómodos, pero casi siempre con algo de ironía. Le dan a la prenda una actitud rebelde y cruda.',
+        'Los colores van por el mismo lado: negros, grises y tonos apagados, en algunos casos con un lavado que hace ver la tela gastada. El resultado es una ropa de carácter fuerte que aun así es fácil de combinar.',
+        'La trajimos porque tiene una identidad clara. Le queda bien a quien le gusta el rock, y también a quien solo busca una camiseta negra con más carácter que una básica.',
+      ],
+    },
   },
 
   {

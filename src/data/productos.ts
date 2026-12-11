@@ -33,8 +33,8 @@ const catalogo: unknown[] = [
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Lacoste Classic Printed Crew Neck original en algodón, corte clásico y estampado Classic Logo al frente.\n\n' +
-      'Es un buzo Lacoste de cuello redondo para el día a día. El verde oscuro combina con jean azul, con negro y con beige, y el estampado al frente basta: no necesita más. En Bogotá se lleva solo en las mañanas frías o encima de una camiseta blanca cuando cae la tarde.\n\n' +
-      'Lacoste nació en París en 1933 con el polo de piqué que René Lacoste usaba en la cancha, y el cocodrilo sigue siendo su firma. Este buzo Lacoste para hombre es original.',
+      'Tipo de prenda: buzo para hombre. Marca: Lacoste. Modelo: Classic Printed Crew Neck. Material: algodón. Color: verde oscuro. Corte: clásico. Cuello: redondo. Manga: larga. Estado: prenda original, nueva y con etiquetas. Cocodrilo grande al centro del pecho, con contorno blanco. Palabra Lacoste en tamaño mayor y palabra Paris debajo. Banda ajustada en cintura y puños.\n\n' +
+      'Estampado frontal de cocodrilo verde con boca roja. Texto Lacoste Paris en letras blancas. Espalda lisa. Cuello redondo, puños y cintura en verde oscuro, con ajuste. Cocodrilo pequeño en la manga izquierda, cerca del puño. Corte recto. Manga larga. Etiqueta interior blanca de marca. Contraste de blanco y verde claro sobre verde oscuro. Dibujo con escamas y dientes visibles. Bajo ajustado a la cadera. Manga sin estampado. Sin capucha, cremallera ni bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Verde',
@@ -66,8 +66,8 @@ const catalogo: unknown[] = [
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Tommy Hilfiger de algodón, cuello alto acanalado con cremallera hasta el pecho y bandera bordada en el costado.\n\n' +
-      'El buzo medio cierre es de las prendas más reconocibles de Tommy Hilfiger. Abierto, deja ver el cuello de una camisa o de una camiseta; cerrado, abriga el cuello en las noches de Bogotá. Funciona con chino, con jean y hasta con pantalón de sudadera.\n\n' +
-      'Lo tenemos en beige, el más fácil de combinar, y en borgoña, un color con más carácter para la temporada fría. Es un suéter Tommy Hilfiger original para hombre, un modelo de la marca que en Colombia casi no se consigue.',
+      'Tipo de prenda: buzo de medio cierre para hombre. Marca: Tommy Hilfiger. Modelo: Classic Quarter-Zip Sweater. Material: algodón. Color: beige o borgoña. Corte: recto. Cuello: alto. Manga: larga. Estado: prenda original, nueva y con etiquetas. Superficie uniforme. Cuello con uso abierto o cerrado. Bandera en rojo, blanco y azul. Sin estampado ni texto en el frente.\n\n' +
+      'Tejido liso en cuerpo y mangas. Cuello, puños y cintura acanalados, con ajuste. Cremallera metálica hasta la mitad del pecho. Bandera bordada pequeña en el pecho. Cinta a rayas en la parte trasera del cuello. Costura triangular en la espalda. Corte recto. Manga larga, más angosta hacia el puño. Cierre con tirador metálico. Cuello doblable hacia afuera con cremallera abierta. Color uniforme en cuerpo, mangas y cuello. Espalda sin estampado. Sin bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Beige',
@@ -121,8 +121,8 @@ const catalogo: unknown[] = [
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Tommy Hilfiger de punto texturizado en algodón, cuello alto con cremallera hasta el pecho y bandera bordada en el costado.\n\n' +
-      'Frente al modelo clásico, este buzo Tommy Hilfiger tiene un punto con más relieve, que se nota sobre todo en los hombros y las mangas y le da cara de suéter de invierno. El azul marino es el color de la casa, el mismo de la bandera.\n\n' +
-      'Va sobre una camisa oxford o una camiseta blanca, con chino beige o jean. Buzo Tommy Hilfiger para hombre, original.',
+      'Tipo de prenda: buzo de medio cierre para hombre. Marca: Tommy Hilfiger. Modelo: Quarter-Zip Sweater. Material: algodón. Color: azul marino. Corte: recto. Cuello: alto. Manga: larga. Estado: prenda original, nueva y con etiquetas. Relieve más visible en hombros y mangas. Bandera en rojo, blanco y azul. Sin estampado ni texto en el frente. Un solo color en toda la prenda.\n\n' +
+      'Cuello alto, puños y cintura en tejido liso y firme. Cuerpo y mangas en acanalado fino. Cremallera metálica hasta la mitad del pecho. Bandera bordada pequeña en el pecho. Costura triangular en la espalda, bajo el cuello. Corte recto. Manga larga, más angosta hacia el puño. Espalda lisa. Cuello doblable hacia afuera con cremallera abierta. Puños largos y cintura ancha. Sin bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Azul marino',
@@ -157,7 +157,8 @@ const catalogo: unknown[] = [
     descripcion:
       'Chaqueta Tommy Hilfiger resistente al agua, cuello alto con la capucha guardada dentro, cremallera con tapeta, bolsillos laterales, bajo y puños elásticos, Hilfiger bordado en rojo en el pecho y la bandera en la manga.\n\n' +
       'Es una chaqueta Tommy Hilfiger para hombre hecha para el clima de Bogotá: resiste la llovizna y, cuando el aguacero llega sin avisar, la capucha sale del cuello en un momento. Guardada, la chaqueta se ve limpia, con el cuello alto cerrado y nada colgando.\n\n' +
-      'El azul marino con los detalles en rojo son los colores de la marca. Se lleva con jean, con chino o con sudadera, y encima de un buzo cuando el frío aprieta.',
+      'El azul marino con los detalles en rojo son los colores de la marca. Se lleva con jean, con chino o con sudadera, y encima de un buzo cuando el frío aprieta.\n\n' +
+      'Manga larga. Cierre frontal completo. Puño con broche metálico. Palabra Hilfiger en rojo también en la parte trasera del cuello. Espalda lisa con una costura horizontal.',
     variantes: [
       {
         color: 'Azul marino',
@@ -194,8 +195,8 @@ const catalogo: unknown[] = [
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Hoodie Essentials de Fear of God en tejido fleece de algodón, corte oversize, capucha forrada y el logo Essentials Fear of God en el pecho y en la espalda.\n\n' +
-      'El hoodie Essentials es la prenda que hizo conocida a Fear of God fuera de Los Ángeles: tela de peso y un corte amplio que se ve buscado, no descuidado. El negro es el más versátil de la línea, y el logo grande en blanco de la espalda es su único contraste.\n\n' +
-      'Si buscas Fear of God Essentials en Colombia, este es original. Va con pantalón de sudadera, jean ancho o cargo. Viene amplio a propósito: si lo quieres menos holgado, considera una talla menos de la que usas.',
+      'Tipo de prenda: hoodie con capucha. Marca: Fear of God Essentials. Modelo: Fleece Hoodie II. Material: fleece de algodón. Color: negro. Corte: oversize. Cuello: con capucha. Manga: larga. Estado: prenda original, nueva y con etiquetas. Logo pequeño al lado izquierdo del pecho. Logo grande en la espalda. Palabra Essentials en tamaño mayor y Fear of God debajo. Talla amplia: para un ajuste menos holgado, elegir una talla menos.\n\n' +
+      'Hombro caído. Manga larga ancha, recogida en el puño. Capucha sin cordones. Frente liso, sin bolsillo canguro. Bolsillos en costuras laterales. Etiqueta negra en la parte trasera de la capucha. Cintura ajustada. Cuerpo ancho. Color negro con letras blancas. Tela gruesa, con caída firme. Etiqueta interior oscura. Sin cremallera ni estampados adicionales. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Negro',
@@ -232,7 +233,8 @@ const catalogo: unknown[] = [
     descripcion:
       'Camiseta Aimé Leon Dore en algodón color crudo, cuello redondo acanalado y corte recto. Lleva el escudo Unisphere de Queens estampado en verde: pequeño sobre el pecho y en grande en la espalda, con la firma Aimé Leon Dore y la leyenda Queens, New York · The World’s Borough.\n\n' +
       'El Unisphere es el globo de acero que se levantó en Flushing Meadows, Queens, para la Feria Mundial de 1964. Teddy Santis, el fundador de Aimé Leon Dore, creció en ese barrio, y por eso la espalda dice Queens, New York · The World’s Borough.\n\n' +
-      'Es una camiseta Aimé Leon Dore original para llevar sola con jean o chino, o debajo de una camisa abierta. El color crudo, que la marca llama Pristine, deja que el verde del estampado mande.',
+      'Es una camiseta Aimé Leon Dore original para llevar sola con jean o chino, o debajo de una camisa abierta. El color crudo, que la marca llama Pristine, deja que el verde del estampado mande.\n\n' +
+      'Manga corta recta. Cuerpo de largo medio. Bajo recto. Dibujo de globo con árboles y torres, en un solo color verde. Firma de marca en letra cursiva. Frente liso, salvo logo pequeño al lado izquierdo del pecho.',
     variantes: [
       {
         color: 'Pristine (crudo)',
@@ -269,9 +271,9 @@ const catalogo: unknown[] = [
       { talla: 'L', gtin: '840415539654' },
     ],
     descripcion:
-      'Camiseta Pleasures en algodón, cuello redondo acanalado y corte holgado. Cruza el pecho el logo Pleasures en letra gótica arqueada, aplicado en cuero sintético negro y tachonado con remaches plateados. En negro con lavado desgastado.\n\n' +
-      'Es la camiseta con más ruido del catálogo. El lavado desgastado le da cara de camiseta vieja de concierto, y el logo tachonado la acerca al punk y al metal, referencias de siempre de Pleasures. Se lleva sola, con jean ancho o pantalón negro, y una chaqueta de cuero o de jean si hace frío.\n\n' +
-      'Pleasures es una marca de Los Ángeles que casi no se ve en Colombia; la trajimos por prendas como esta.',
+      'Camiseta Pleasures negra en algodón, cuello redondo acanalado y corte holgado. Logo Pleasures en letra gótica arqueada en el pecho, aplicado en cuero sintético negro y tachonado con remaches plateados. Lavado desgastado.\n\n' +
+      'Tipo de prenda: camiseta. Marca: Pleasures. Modelo: Twitch Studded Crewneck. Material: algodón. Color: negro con lavado desgastado. Corte: holgado. Cuello: redondo. Manga: corta. Estado: prenda original, nueva y con etiquetas. Letras altas y angostas, con terminación en punta. Remaches plateados en fila a lo largo de cada letra. Logo en forma de arco, de lado a lado del pecho. Contraste de metal sobre negro.\n\n' +
+      'Manga corta ancha, con largo casi hasta el codo. Hombro caído. Cuerpo recto y holgado. Bajo recto con costura visible. Acabado lavado, con tono negro grisáceo cerca de cada costura. Logo aplicado a todo el ancho del pecho. Etiqueta interior de marca en color rojo. Parte inferior del frente lisa. Cuello ajustado. Contorno de cada letra recortado y aplicado sobre la tela. Mangas sin dibujos ni texto. Sin botones, cremallera ni bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Negro',
@@ -301,9 +303,9 @@ const catalogo: unknown[] = [
       { talla: 'L', gtin: '840415528887' },
     ],
     descripcion:
-      'Camiseta Pleasures negra en algodón grueso, cuello redondo acanalado, hombro caído y corte amplio. Al frente, en el pecho, dos querubines pequeños sobre el logo PLEASURES en gris; en la espalda, los mismos querubines en grande, bordados, uno de ellos fumando, sobre el logo PLEASURES.\n\n' +
-      'Los querubines son los del cuadro de Rafael que todo el mundo ha visto en postales, pero Pleasures les pone un cigarrillo y los cuelga sobre su logo. Esa mezcla de arte clásico con humor irreverente es muy de la marca.\n\n' +
-      'Pleasures es una marca de Los Ángeles que casi no se ve en Colombia. Esta camiseta va con jean ancho, cargo o pantalón negro, y unos tenis gruesos.',
+      'Camiseta Pleasures negra en algodón grueso, cuello redondo acanalado, hombro caído y corte amplio. Dos angelitos pequeños en el pecho sobre el logo PLEASURES en gris. Mismo dibujo en grande en la espalda, bordado.\n\n' +
+      'Tipo de prenda: camiseta. Marca: Pleasures. Modelo: Dynamic Short-Sleeve Crewneck. Material: algodón grueso. Color: negro. Corte: amplio. Cuello: redondo. Manga: corta. Estado: prenda original, nueva y con etiquetas. Dos angelitos en la espalda, uno con cigarrillo. Mismo dibujo en tamaño pequeño en el pecho. Palabra Pleasures en letra alta y angosta. Manga sin dibujos.\n\n' +
+      'Manga corta muy ancha, con largo hasta el codo. Cuerpo cuadrado. Bajo recto. Dibujo trasero en tonos piel, café y dorado. Letras grises debajo del dibujo. Frente liso, con logo pequeño al lado izquierdo del pecho. Color negro. Etiqueta interior de marca en color rojo. Cuello ajustado. Contraste de color solo en pecho y espalda. Parte inferior lisa. Sin botones, cremallera ni bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Negro',
@@ -311,11 +313,11 @@ const catalogo: unknown[] = [
         imagenes: [
           {
             archivo: 'pleasures-dynamic-short-sleeve-crewneck-negro-frente.jpg',
-            alt: 'Camiseta Pleasures negra, vista frontal de la prenda sola con dos querubines pequeños sobre el logo PLEASURES en gris en el pecho',
+            alt: 'Camiseta Pleasures negra, vista frontal de la prenda sola con dos angelitos pequeños sobre el logo PLEASURES en gris en el pecho',
           },
           {
             archivo: 'pleasures-dynamic-short-sleeve-crewneck-negro-espalda.jpg',
-            alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con dos querubines grandes bordados, uno fumando, sobre el logo PLEASURES en gris',
+            alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con dos angelitos grandes bordados, uno fumando, sobre el logo PLEASURES en gris',
           },
         ],
         disponible: true,
@@ -337,9 +339,9 @@ const catalogo: unknown[] = [
       { talla: 'M', gtin: '840415555265' },
     ],
     descripcion:
-      'Camiseta Pleasures negra en algodón pesado, cuello redondo acanalado, hombro caído y corte amplio. Al frente, el logo PLEASURES pequeño en letra gótica blanca, en arco sobre el pecho; en la espalda, el mismo logo en grande, de hombro a hombro, bajando por las mangas.\n\n' +
-      'La letra gótica viene del metal y del tatuaje, dos referencias que Pleasures usa desde que empezó. Por delante la camiseta se ve sobria; el golpe está atrás, con el logo que abraza los hombros.\n\n' +
-      'Pleasures es una marca de Los Ángeles que casi no se ve en Colombia. Esta camiseta va con jean ancho, cargo o pantalón negro, y unos tenis gruesos o botas.',
+      'Camiseta Pleasures negra en algodón pesado, cuello redondo acanalado, hombro caído y corte amplio. Logo PLEASURES pequeño en letra gótica blanca, en arco sobre el pecho. Mismo logo en grande en la espalda, de hombro a hombro.\n\n' +
+      'Tipo de prenda: camiseta. Marca: Pleasures. Modelo: Neural Heavyweight Shirt. Material: algodón pesado. Color: negro. Corte: amplio. Cuello: redondo. Manga: corta. Estado: prenda original, nueva y con etiquetas. Letra gótica blanca en frente y espalda. Logo trasero de hombro a hombro, con primera y última letra sobre cada manga. Logo delantero en tamaño reducido.\n\n' +
+      'Manga corta ancha, con largo casi hasta el codo. Cuerpo cuadrado, de largo corto. Bajo recto. Tela de peso alto, con caída firme. Letras blancas sobre fondo negro. Logo frontal pequeño y arqueado, al lado izquierdo del pecho. Espalda lisa debajo del logo. Etiqueta interior de marca en color rojo. Cuello ajustado. Parte inferior del frente sin dibujos. Sin botones, cremallera ni bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Negro',
@@ -371,8 +373,8 @@ const catalogo: unknown[] = [
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Tommy Hilfiger de punto trenzado en algodón, cuello alto con cremallera hasta el pecho, cinta tricolor en el cuello y bandera bordada en el costado.\n\n' +
-      'El punto trenzado es el de los suéteres de pescador y de los clubes de la costa este de Estados Unidos, y aquí llega con el cuello medio cierre de Tommy Hilfiger. Es un suéter Tommy Hilfiger para cuando baja la temperatura.\n\n' +
-      'En negro se ve más formal que en los colores claros: con camisa blanca debajo y jean, como en la foto, sirve para la oficina y para salir de noche.',
+      'Tipo de prenda: buzo de medio cierre para hombre. Marca: Tommy Hilfiger. Modelo: Cable Knit Quarter-Zip Sweater. Material: algodón en punto trenzado. Color: negro. Corte: recto. Cuello: alto. Manga: larga. Estado: prenda original, nueva y con etiquetas. Relieve trenzado de arriba abajo. Bandera en rojo, blanco y azul. Cinta tricolor en la parte trasera del cuello. Sin estampado ni texto en el frente.\n\n' +
+      'Trenzas delgadas en sentido vertical, en frente, espalda y mangas. Cuello alto, puños y cintura en acanalado fino, con ajuste. Cremallera hasta la mitad del pecho. Bandera bordada pequeña en el pecho. Corte recto. Manga larga. Color negro. Puños largos. Sin bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Negro',
@@ -415,7 +417,8 @@ const catalogo: unknown[] = [
     descripcion:
       'Buzo de punto grueso Eme Studios en azul marino, cuello redondo acanalado y franja crema en pecho y mangas con EME tejido en burdeos al frente y STUDIOS en la espalda.\n\n' +
       'Eme Studios es una marca de Elche, en España, que creció con drops por redes antes de tener tienda propia. Este buzo tiene el aire de los suéteres universitarios de antes: una franja de otro color y letras tejidas, no estampadas, que se notan al tacto.\n\n' +
-      'El azul marino con crema y burdeos combina con jean claro, con pantalón beige o con negro. La marca diseña con cortes sin género, así que lo llevan igual hombres y mujeres.',
+      'El azul marino con crema y burdeos combina con jean claro, con pantalón beige o con negro. La marca diseña con cortes sin género, así que lo llevan igual hombres y mujeres.\n\n' +
+      'Franja horizontal crema en frente, espalda y mangas. Letras inclinadas en burdeos. Cuello, puños y cintura acanalados en azul marino. Hombro caído. Manga larga ancha, recogida en el puño. Cuerpo corto y ancho. Sin cremallera ni bolsillos.',
     variantes: [
       {
         color: 'Azul marino',
@@ -453,8 +456,8 @@ const catalogo: unknown[] = [
     ],
     descripcion:
       'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.\n\n' +
-      'La cereza es la firma de Nude Project, la marca de Barcelona que empezó vendiendo camisetas por Instagram. En este hoodie va bordada en el bolsillo, tono sobre tono, y el arco de la espalda tiene un borde deshilachado que solo se ve de cerca.\n\n' +
-      'Es un hoodie Nude Project original de corte oversize, lo que en España llaman sudadera. El marfil, un blanco roto, va con negro, con gris o con jean.',
+      'Tipo de prenda: hoodie con capucha. Marca: Nude Project. Modelo: Marble Hoodie. Material: algodón afelpado. Color: marfil. Corte: oversize. Cuello: con capucha. Manga: larga. Estado: prenda original, nueva y con etiquetas. Frente sin texto. Nombre de marca en arco en la espalda, de lado a lado. Borde deshilachado en cada letra. Bordado y aplicación del mismo tono de la tela.\n\n' +
+      'Capucha amplia con ojales metálicos y cordones del mismo color. Hombro caído. Manga larga ancha, recogida en el puño. Cintura ajustada y acanalada. Cuerpo ancho, de largo corto. Bolsillo canguro frontal grande. Cereza bordada en la esquina superior del bolsillo. Etiqueta interior negra. Color marfil en toda la prenda. Capucha con costura central. Puños acanalados. Sin cremallera. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Marfil',
@@ -488,8 +491,8 @@ const catalogo: unknown[] = [
     ],
     descripcion:
       'Buzo de punto acanalado grueso Nude Project, cuello redondo y puños con ojal para el pulgar. Al frente, NUDE PROJECT y "by artists for artists" bordados en negro con una cereza roja; en la espalda, parche de la marca bajo el cuello.\n\n' +
-      'By artists for artists es el lema de Nude Project y aparece en casi todas sus prendas; aquí va bordado junto a la cereza roja, la firma de la marca. El punto acanalado grueso lo vuelve un buzo de abrigo, y el ojal del puño deja meter el pulgar para que la manga no se suba.\n\n' +
-      'Es una pieza de Nude Project que todavía casi no se ve en Colombia. El marfil se lleva con jean oscuro, pantalón negro o cargo.',
+      'Tipo de prenda: buzo de punto. Marca: Nude Project. Modelo: Wavy Knit Sweater. Material: punto acanalado grueso. Color: marfil. Corte: oversize. Cuello: redondo. Manga: larga. Estado: prenda original, nueva y con etiquetas. Nombre de marca en letras negras al centro del pecho. Frase by artists for artists debajo. Cereza roja bordada. Ojal para el pulgar en cada puño.\n\n' +
+      'Cuerpo corto y ancho. Hombro caído. Manga larga y amplia. Acanalado vertical en toda la prenda. Cuello redondo, puños y cintura con mayor ajuste. Recuadro pequeño con nombre de marca en la espalda, bajo el cuello. Etiqueta interior café. Color marfil, con bordado negro y rojo. Sin botones ni bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Marfil',
@@ -523,8 +526,8 @@ const catalogo: unknown[] = [
     ],
     descripcion:
       'Camiseta negra Nude Project de corte oversize en algodón grueso y cuello redondo. Al frente, el logo Nude Project con una cereza roja bordado en pequeño; en la espalda, cuatro cerezas en rojo, naranja, amarillo y rosa con efecto desgastado bajo NUDE PROJECT en blanco.\n\n' +
-      'Por delante es una camiseta negra casi lisa. La gracia está en la espalda: cuatro cerezas de colores con un desgastado que las hace ver como un estampado de años. La cereza es la firma de Nude Project, la marca que Bruno Casanovas y Álex Benlloch empezaron en Barcelona en 2018.\n\n' +
-      'Camiseta Nude Project original de corte oversize, amplia de hombros y de cuerpo. Va con jean ancho, cargo o shorts.',
+      'Tipo de prenda: camiseta. Marca: Nude Project. Modelo: Soho Tee. Material: algodón grueso. Color: negro. Corte: oversize. Cuello: redondo. Manga: corta. Estado: prenda original, nueva y con etiquetas. Cerezas en rojo, naranja, amarillo y rosa. Trazos irregulares, con efecto desgastado. Nombre de marca en blanco. Logo bordado al centro del pecho, con una cereza roja pequeña.\n\n' +
+      'Manga corta ancha, con largo casi hasta el codo. Cuerpo cuadrado, de largo corto. Cuello redondo acanalado. Bajo recto. Cuatro cerezas dibujadas a trazos en la espalda, cada una con borde de otro color. Nombre de marca al centro del dibujo. Frente liso con logo pequeño. Etiqueta interior blanca. Sin botones ni bolsillos. Disponible en Colombia, con envío gratis a todo el país.',
     variantes: [
       {
         color: 'Negro',
@@ -618,7 +621,8 @@ const catalogo: unknown[] = [
     descripcion:
       'Buzo Diesel de algodón, cuello redondo, hombro caído y corte amplio. Al frente, el logo DIESEL en blanco difuminado como pintura en aerosol que escurre hacia abajo, con la etiqueta roja de la marca en el pecho y en el cuello; la espalda va lisa en negro.\n\n' +
       'El logo Diesel es la firma de la marca desde los noventa, y aquí aparece corrido, como si lo hubieran pintado a mano y la pintura se hubiera chorreado. La etiqueta roja en el pecho es la misma que Diesel cose en sus jeans.\n\n' +
-      'Buzo Diesel original para hombre, de algodón grueso para las tardes frías de Bogotá. Va con jean oscuro, pantalón negro o cargo, y unos tenis blancos.',
+      'Buzo Diesel original para hombre, de algodón grueso para las tardes frías de Bogotá. Va con jean oscuro, pantalón negro o cargo, y unos tenis blancos.\n\n' +
+      'Cuello, puños y cintura acanalados. Manga larga ancha, recogida en el puño. Cuerpo cuadrado. Letras en blanco con borde difuso, desde el pecho hasta la cintura. Etiqueta roja pequeña al lado izquierdo del pecho. Fondo negro. Espalda sin dibujos. Sin capucha ni bolsillos.',
     variantes: [
       {
         color: 'Multicolor',
@@ -650,7 +654,8 @@ const catalogo: unknown[] = [
     descripcion:
       'Buzo Diesel de algodón, cuello redondo acanalado, hombro caído y corte amplio. Al frente, el logo Oval D grande en afelpado con efecto desgastado, como si se hubiera cuarteado con los años; etiqueta roja Diesel en el cuello y espalda lisa.\n\n' +
       'El Oval D es el logo histórico de Diesel, que Glenn Martens recuperó al tomar la dirección creativa en 2020. Aquí va en afelpado, una textura suave y en relieve, y con partes que parecen caídas a propósito, para que el buzo se vea usado desde el primer día.\n\n' +
-      'Viene en dos colores: negro lavado con el logo en blanco, y blanco con el logo en negro. Buzo Diesel original para hombre, de algodón grueso para el frío de Bogotá. Va con jean claro u oscuro, pantalón cargo o sudadera, y tenis blancos o negros.',
+      'Viene en dos colores: negro lavado con el logo en blanco, y blanco con el logo en negro. Buzo Diesel original para hombre, de algodón grueso para el frío de Bogotá. Va con jean claro u oscuro, pantalón cargo o sudadera, y tenis blancos o negros.\n\n' +
+      'Manga larga ancha. Cuello, puños y cintura acanalados, del mismo color del cuerpo. Logo ovalado a todo el ancho del pecho. Sin capucha ni bolsillos.',
     variantes: [
       {
         color: 'Negro',
