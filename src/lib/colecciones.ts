@@ -63,3 +63,11 @@ export function descripcionColeccion(marca: Marca, prendas: readonly Producto[])
 export function rutaColeccion(slug: string): string {
   return `/coleccion/${slug}/`
 }
+
+/**
+ * "1 prenda" / "3 prendas". Un solo sitio para la ficha de marca y la
+ * coleccion: el conteo es de tarjetas y los dos textos tienen que coincidir.
+ */
+export function textoPrendas(n: number): string {
+  return `${n} ${n === 1 ? 'prenda' : 'prendas'}`
+}

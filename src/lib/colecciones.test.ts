@@ -6,6 +6,7 @@ import {
   descripcionColeccion,
   marcasConColeccion,
   rutaColeccion,
+  textoPrendas,
   tituloColeccion,
 } from './colecciones'
 import { nombreBusqueda } from './marcas'
@@ -74,5 +75,12 @@ describe('descripcionColeccion', () => {
 describe('rutaColeccion', () => {
   it('es /coleccion/<slug>/', () => {
     expect(rutaColeccion('nude-project')).toBe('/coleccion/nude-project/')
+  })
+})
+
+describe('textoPrendas', () => {
+  it('va en singular con una y en plural con las demas', () => {
+    expect(textoPrendas(1)).toBe('1 prenda')
+    expect(textoPrendas(3)).toBe('3 prendas')
   })
 })

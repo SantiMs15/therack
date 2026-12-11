@@ -8,7 +8,7 @@ import { marcas } from '../../data/marcas'
 import { productos } from '../../data/productos'
 import { agotados as AGOTADOS } from '../../data/agotados'
 import { deMarca, enumerar, tarjetasEnOrden } from '../../lib/catalogo'
-import { marcasConColeccion, rutaColeccion } from '../../lib/colecciones'
+import { marcasConColeccion, rutaColeccion, textoPrendas } from '../../lib/colecciones'
 import { fichaMarca, fichaMigas, serializar, type Miga } from '../../lib/datos-estructurados'
 import { resolverImagen, resolverImagenMarca, urlLogo } from '../../lib/imagenes-productos'
 import {
@@ -44,8 +44,7 @@ const agotadas = deMarca(AGOTADOS, marca.slug)
 // Con coleccion, la ficha lleva a ella. El conteo es de tarjetas (colores),
 // el mismo que dice la pagina de la coleccion, para que no se contradigan.
 const tieneColeccion = marcasConColeccion(marcas, productos).some((m) => m.slug === marca.slug)
-const nTarjetas = tarjetasEnOrden(prendas).length
-const textoColeccion = `Ver la colección (${nTarjetas} ${nTarjetas === 1 ? 'prenda' : 'prendas'})`
+const textoColeccion = `Ver la colección (${textoPrendas(tarjetasEnOrden(prendas).length)})`
 
 if (!Astro.site) {
   throw new Error('Astro.site no esta definido: revisa el campo `site` en astro.config.mjs')
@@ -161,12 +160,14 @@ const fichaJson = ficha
                 <span>{enumerar(ficha.fundadores)}</span>
               </p>
               <p class="marca__propuesta">{ficha.propuesta}</p>
-              {tieneColeccion && (
-                <a class="marca__coleccion" href={rutaColeccion(marca.slug)}>{textoColeccion}</a>
-              )}
             </>
           ) : (
             <p class="marca__pendiente">La ficha de {marca.nombre} todavía se está escribiendo.</p>
+          )}
+          {/* Fuera del ternario: una marca con stock pero sin ficha tambien
+              tiene coleccion, y su pagina de historia tiene que llevar a ella. */}
+          {tieneColeccion && (
+            <a class="marca__coleccion" href={rutaColeccion(marca.slug)}>{textoColeccion}</a>
           )}
         </div>
 

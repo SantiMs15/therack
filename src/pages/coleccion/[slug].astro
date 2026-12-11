@@ -14,6 +14,7 @@ import {
   descripcionColeccion,
   marcasConColeccion,
   rutaColeccion,
+  textoPrendas,
   tituloColeccion,
 } from '../../lib/colecciones'
 import { VENTA } from '../../config'
@@ -47,7 +48,7 @@ if (!Astro.site) {
 // Se cuentan tarjetas, no productos: cada color es una tarjeta en la rejilla,
 // y el numero tiene que ser el que se ve debajo.
 const tarjetas = tarjetasEnOrden(prendas)
-const cuantas = `${tarjetas.length} ${tarjetas.length === 1 ? 'prenda' : 'prendas'}`
+const cuantas = textoPrendas(tarjetas.length)
 const datos = [cuantas, 'Original con etiquetas', ...(VENTA.envio.costo === 0 ? ['Envío gratis'] : [])]
 
 const h1 = `${marca.nombre} en Colombia`
