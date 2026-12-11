@@ -138,7 +138,9 @@ const archivo: unknown[] = [
       fundadores: ['Renzo Rosso'],
       propuesta:
         'El denim italiano que se atrevió a ser irreverente: jeans, tenis, bolsos y camisetas Diesel originales con el logo Oval D.',
-      lema: 'jeans, tenis y bolsos',
+      lema: 'el denim italiano irreverente',
+      descripcionBuscador:
+        'Compra Diesel original en Colombia. Buzos de la marca italiana, con su aire irreverente. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Diesel es una marca de Italia. Renzo Rosso la fundó en 1978 en Molvena, un pueblo del Véneto, con una idea sencilla: hacer jeans que no se parecieran a los de nadie más.',
         'En los noventa se hizo famosa por sus campañas provocadoras con el lema For Successful Living, el mismo que hoy aparece estampado en sus prendas. Desde 2020 la dirige Glenn Martens, que recuperó el logo Oval D y lo llevó a todo: camisetas, pantalones, bolsos Diesel para mujer y tenis Diesel para hombre.',
@@ -277,7 +279,9 @@ const archivo: unknown[] = [
       fundadores: ['René Lacoste', 'André Gillier'],
       propuesta:
         'El polo de piqué que nació en las canchas de tenis en 1933, con el cocodrilo en el pecho. También buzos, gorras y tenis Lacoste.',
-      lema: 'polos, tenis y gorras',
+      lema: 'el clásico francés del cocodrilo',
+      descripcionBuscador:
+        'Compra Lacoste original en Colombia. El clásico francés del cocodrilo, ahora en buzos. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Lacoste es una marca francesa. Nació en 1933, cuando el tenista René Lacoste se asoció con André Gillier, dueño de una fábrica de punto, para hacer la camisa que él mismo usaba en la cancha: un polo de piqué de algodón, de manga corta, más fresco que las camisas de la época.',
         'El cocodrilo viene de un apodo. La prensa de Estados Unidos empezó a llamar así a René Lacoste por una apuesta sobre una maleta de piel de cocodrilo, y él se lo hizo bordar en la chaqueta. Cuando salió el polo, el cocodrilo fue al pecho, y fue de los primeros logos que se vieron por fuera de una prenda. Hoy va también en buzos, gorras y tenis Lacoste para hombre y mujer.',
