@@ -190,6 +190,7 @@ const catalogo: unknown[] = [
     nombre: 'Fleece Hoodie II',
     marca: 'Essentials',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'hoodie',
     precio: 458000,
     tallas: [...TALLAS_HOMBRE],
@@ -227,6 +228,7 @@ const catalogo: unknown[] = [
     nombre: 'Unisphere Tee',
     marca: 'Aimé Leon Dore',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'camiseta',
     precio: 382000,
     tallas: [...TALLAS_HOMBRE],
@@ -264,6 +266,7 @@ const catalogo: unknown[] = [
     nombre: 'Twitch Studded Crewneck T-Shirt',
     marca: 'Pleasures',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'camiseta',
     precio: 217000,
     tallas: [
@@ -296,6 +299,7 @@ const catalogo: unknown[] = [
     nombre: 'Dynamic Short-Sleeve Crewneck',
     marca: 'Pleasures',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'camiseta',
     precio: 290000,
     tallas: [
@@ -332,6 +336,7 @@ const catalogo: unknown[] = [
     nombre: 'Neural Heavyweight Shirt',
     marca: 'Pleasures',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'camiseta',
     precio: 249000,
     tallas: [
@@ -404,6 +409,7 @@ const catalogo: unknown[] = [
     nombre: 'Thrill Navy Master Knit Sweater',
     marca: 'Eme Studios',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'buzo',
     precio: 396000,
     tallas: [
@@ -444,6 +450,7 @@ const catalogo: unknown[] = [
     nombre: 'Marble Hoodie',
     marca: 'Nude Project',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'hoodie',
     precio: 612000,
     tallas: [
@@ -484,6 +491,7 @@ const catalogo: unknown[] = [
     nombre: 'Wavy Knit Sweater',
     marca: 'Nude Project',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'buzo',
     precio: 719000,
     tallas: [
@@ -518,6 +526,7 @@ const catalogo: unknown[] = [
     nombre: 'Soho Tee',
     marca: 'Nude Project',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'camiseta',
     precio: 396000,
     tallas: [
@@ -553,6 +562,7 @@ const catalogo: unknown[] = [
     nombre: 'Yankees Washed Logo Tee',
     marca: 'Aimé Leon Dore',
     categoria: 'hombre',
+    tambienEn: ['mujer'],
     tipo: 'camiseta',
     precio: 466000,
     tallas: [...TALLAS_HOMBRE],
