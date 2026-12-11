@@ -31,7 +31,7 @@ Quien ya conoce la marca y busca "nude project colombia" quiere ver la oferta y 
 
 **`/coleccion/<slug>/`** — solo se genera para marcas con al menos una prenda en stock.
 
-- Migas: Inicio › Marcas › <Marca>.
+- Migas: Inicio › <Marca>. La coleccion cuelga de la tienda, no del archivo de marcas (dos objetivos distintos).
 - H1 "<Marca> en Colombia"; línea "N prendas · Original con etiquetas · Envío gratis".
 - Filtros y orden del catálogo (`FiltrosProductos`): tipo, género, orden. Sin desplegable de marca.
 - Rejilla de prendas en stock; debajo "Agotadas por ahora".

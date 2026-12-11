@@ -71,9 +71,11 @@ const compartir = marca.portada
     }
 const tarjeta = await getImage({ src: compartir.datos, width: 1200, height: 630, format: 'jpg' })
 
+// La coleccion cuelga de la tienda, no del archivo de marcas: el archivo es
+// para conocer la marca y la coleccion es para comprarla. Es el mismo camino
+// que ya marcan las fichas de producto (Inicio > ... > Marca).
 const migas: Miga[] = [
   { nombre: 'Inicio', ruta: '/' },
-  { nombre: 'Archivo de marcas', ruta: '/marca/' },
   { nombre: marca.nombre },
 ]
 const migasJson = serializar(fichaMigas(migas, Astro.site))
