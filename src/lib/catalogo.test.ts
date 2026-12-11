@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest'
 import { validarCatalogo, type Producto } from '../data/schema'
-import { descripcionDeCategoria, enRebaja, enumerar, generosDe, marcasDe, tiposDe } from './catalogo'
+import {
+  descripcionDeCategoria,
+  enRebaja,
+  enumerar,
+  generosDe,
+  marcasDe,
+  tarjetasEnOrden,
+  tiposDe,
+} from './catalogo'
 
 /**
  * Productos de mentira, pero pasados por el mismo validador que el catalogo
@@ -62,12 +70,31 @@ describe('generosDe', () => {
     expect(generosDe([producto({ categoria: 'mujer' })])).toHaveLength(1)
   })
 
+  it('una prenda unisex aporta tambien los generos de `tambienEn`', () => {
+    const catalogo = [producto({ slug: 'a', categoria: 'hombre', tambienEn: ['mujer'] })]
+    expect(generosDe(catalogo).map((opcion) => opcion.valor)).toEqual(['mujer', 'hombre'])
+  })
+
   it('calzado y accesorios no aportan genero', () => {
     const catalogo = [
       producto({ slug: 'a', categoria: 'calzado' }),
       producto({ slug: 'b', categoria: 'accesorios' }),
     ]
     expect(generosDe(catalogo)).toEqual([])
+  })
+})
+
+describe('tarjetasEnOrden', () => {
+  it('cada tarjeta lleva todos los generos de su prenda, `tambienEn` incluido', () => {
+    const [unisex] = tarjetasEnOrden([
+      producto({ slug: 'a', categoria: 'hombre', tambienEn: ['mujer'] }),
+    ])
+    expect(unisex!.generos).toEqual(['hombre', 'mujer'])
+  })
+
+  it('calzado sin `tambienEn` no lleva ningun genero', () => {
+    const [zapato] = tarjetasEnOrden([producto({ slug: 'a', categoria: 'calzado' })])
+    expect(zapato!.generos).toEqual([])
   })
 })
 

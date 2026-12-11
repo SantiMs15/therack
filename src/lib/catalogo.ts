@@ -33,7 +33,8 @@ export interface Tarjeta {
   precio: number
   destacado: boolean
   arriba: boolean
-  genero: Genero | null
+  /** Su categoria y sus `tambienEn`: una unisex sale al filtrar por los dos. */
+  generos: Genero[]
   tipo: Tipo
   /** La primera marca, que es con la que la prenda entra en el reparto. */
   marca: string | null
@@ -68,7 +69,7 @@ export function tarjetasEnOrden(productos: readonly Producto[]): Tarjeta[] {
       precio: precioDe(tarjeta.producto, tarjeta.variante),
       destacado: tarjeta.producto.destacado,
       arriba: tarjeta.producto.arriba ?? false,
-      genero: generoDe(tarjeta.producto.categoria),
+      generos: generosDeProducto(tarjeta.producto),
       tipo: tarjeta.producto.tipo,
       marcas: marcasDeProducto(tarjeta.producto).map(slugMarca),
     }))
@@ -100,20 +101,25 @@ export function marcasDe(productos: readonly Producto[]): Opcion[] {
 /**
  * Los generos presentes en un catalogo, cada uno con su pagina.
  *
- * El genero NO se filtra en el navegador: cada uno tiene una pagina de
- * verdad, con su titulo y su descripcion, y mandar alli es mejor que esconder
- * tarjetas en la portada. El valor del genero coincide con el slug de su
- * categoria ('mujer', 'hombre'), asi que el enlace sale del propio valor.
+ * En la portada, el catalogo y la pagina de marca el genero NO se filtra en
+ * el navegador: cada uno tiene una pagina de verdad, con su titulo y su
+ * descripcion, y mandar alli es mejor que esconder tarjetas. Ahi se le pasa
+ * el catalogo ENTERO, no el de la pagina: en /catalogo/hombre solo hay un
+ * genero presente, y aun asi el desplegable tiene que poder llevar a mujer.
+ * El valor del genero coincide con el slug de su categoria ('mujer',
+ * 'hombre'), asi que el enlace sale del propio valor.
  *
- * Se le pasa el catalogo ENTERO, no el de la pagina: en /catalogo/hombre solo
- * hay un genero presente, y aun asi el desplegable tiene que poder llevar a
- * mujer.
+ * La coleccion de una marca es la excepcion: navegar a /catalogo/mujer
+ * perderia la marca, asi que alli el genero filtra en el navegador, se le
+ * pasan las prendas de la pagina y la rejilla ignora el href.
+ *
+ * Un genero cuenta si alguna prenda es de el por categoria o por `tambienEn`:
+ * es el mismo criterio con que /catalogo/<genero> decide quien entra.
  */
 export function generosDe(productos: readonly Producto[]): Opcion[] {
   const presentes = new Set<Genero>()
   for (const producto of productos) {
-    const genero = generoDe(producto.categoria)
-    if (genero) presentes.add(genero)
+    for (const genero of generosDeProducto(producto)) presentes.add(genero)
   }
   // Se recorre GENEROS y no el Set para que el orden sea siempre el declarado
   // en el schema, no el de aparicion en el catalogo.

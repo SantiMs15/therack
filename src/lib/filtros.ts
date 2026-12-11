@@ -20,13 +20,17 @@ import type { Genero, Tipo } from '../data/schema'
  * Lo minimo que necesita una tarjeta para poder filtrarse. Igual que con el
  * orden, el script lo reconstruye leyendo atributos `data-` del <li>.
  *
- * `genero` puede faltar: calzado y accesorios no lo tienen. `marcas` es una
- * lista porque una colaboracion es de las dos marcas: la prenda de Aimé Leon
- * Dore × New Balance tiene que salir al filtrar por cualquiera de ellas. Vacia
- * si la prenda no es de marca conocida.
+ * `generos` es una lista por lo mismo que `marcas`: una prenda unisex
+ * (categoria hombre, `tambienEn` mujer) sale en /catalogo/mujer, y donde el
+ * genero filtra en el navegador -- la coleccion de una marca -- tiene que
+ * salir igual al elegir Mujer. Vacia en calzado y accesorios sin genero.
+ *
+ * `marcas` es una lista porque una colaboracion es de las dos marcas: la
+ * prenda de Aimé Leon Dore × New Balance tiene que salir al filtrar por
+ * cualquiera de ellas. Vacia si la prenda no es de marca conocida.
  */
 export interface Filtrable {
-  genero: Genero | null
+  generos: Genero[]
   tipo: Tipo
   marcas: string[]
 }
@@ -42,7 +46,7 @@ export interface Filtros {
 export const SIN_FILTROS: Filtros = { genero: null, tipo: null, marca: null }
 
 export function pasa(tarjeta: Filtrable, filtros: Filtros): boolean {
-  if (filtros.genero && tarjeta.genero !== filtros.genero) return false
+  if (filtros.genero && !tarjeta.generos.includes(filtros.genero)) return false
   if (filtros.tipo && tarjeta.tipo !== filtros.tipo) return false
   if (filtros.marca && !tarjeta.marcas.includes(filtros.marca)) return false
   return true
@@ -73,7 +77,8 @@ export interface Opcion {
   /**
    * Pagina propia de la opcion, si la tiene. El genero la tiene
    * (/catalogo/mujer/) y por eso navega en vez de esconder tarjetas; el tipo
-   * de prenda no, y se queda filtrando en el navegador.
+   * de prenda no, y se queda filtrando en el navegador. En la coleccion de
+   * una marca el genero va sin href: navegar perderia la marca.
    */
   href?: string
 }

@@ -17,6 +17,10 @@
  * unico camino del sitio a esas paginas, asi que tiene que ser un enlace de
  * verdad y no un boton: un buscador no ejecuta el filtro para descubrirlas.
  *
+ * Salvo en la coleccion de una marca (`generoNavega` en false): alli ir a
+ * /catalogo/mujer perderia la marca, asi que el genero filtra como la prenda.
+ * Las paginas de genero siguen enlazadas desde la portada y el catalogo.
+ *
  * Los desplegables de prenda y de marca solo se pintan si tienen mas de una
  * opcion que ofrecer: uno con una sola entrada solo puede mentir sobre lo
  * que hace.
@@ -30,7 +34,10 @@ import type { Opcion } from '../lib/filtros'
 import Desplegable from './Desplegable.astro'
 
 interface Props {
-  /** Los del catalogo ENTERO, con su href: el desplegable navega. */
+  /**
+   * Navegando, los del catalogo ENTERO con su href. Filtrando, los de las
+   * prendas de esta pagina.
+   */
   generos: Opcion[]
   tipos: Opcion[]
   /** Las marcas de las prendas de ESTA pagina: son las que se pueden elegir. */
@@ -43,9 +50,22 @@ interface Props {
   marcasValidas: string[]
   /** Genero de la pagina actual, o null en la portada. */
   generoActivo?: string | null
+  /**
+   * Si el genero lleva a su pagina (true) o esconde tarjetas aqui (false).
+   * Es `hrefTodos` lo que hace navegar al desplegable, asi que solo se le
+   * pasa cuando toca.
+   */
+  generoNavega?: boolean
 }
 
-const { generos, tipos, marcas, marcasValidas, generoActivo = null } = Astro.props
+const {
+  generos,
+  tipos,
+  marcas,
+  marcasValidas,
+  generoActivo = null,
+  generoNavega = true,
+} = Astro.props
 
 // Un desplegable con una sola opcion solo puede mentir sobre lo que hace: no
 // se pinta. Y sin ningun desplegable no hay panel que abrir.
@@ -88,7 +108,7 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
               etiqueta="Género"
               opciones={generos}
               todos="Todos"
-              hrefTodos="/"
+              hrefTodos={generoNavega ? '/' : undefined}
               activo={generoActivo}
             />
           )}
@@ -594,7 +614,7 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
     const barra = raiz.querySelector<HTMLElement>('[data-orden-barra]')
     const botonesOrden = [...raiz.querySelectorAll<HTMLButtonElement>('[data-orden]')]
     // Todos abren y cierran. Pero solo los marcados como filtro llevan
-    // estado: el de genero navega, y de lo elegido se encarga el servidor.
+    // estado: el de genero, cuando navega, deja lo elegido al servidor.
     const desplegables = [...raiz.querySelectorAll<HTMLElement>('[data-desplegable]')]
     const desplegablesFiltro = [
       ...raiz.querySelectorAll<HTMLElement>('[data-desplegable-filtro]'),
@@ -615,7 +635,9 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
           destacado: li.dataset.destacado === '1',
           indice: Number(li.dataset.indice),
           turno: Number(li.dataset.turno),
-          genero: (li.dataset.genero as Genero | undefined) ?? null,
+          // Una unisex lleva sus generos separados por espacios, como las
+          // marcas de una colaboracion.
+          generos: (li.dataset.genero ?? '').split(' ').filter(Boolean) as Genero[],
           tipo: li.dataset.tipo as Tipo,
           // Una colaboracion lleva sus marcas separadas por espacios.
           marcas: (li.dataset.marca ?? '').split(' ').filter(Boolean),
@@ -625,14 +647,15 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
       // --- Estado ---
       const estado = {
         orden: ORDEN_POR_DEFECTO as Orden,
+        genero: null as Genero | null,
         tipo: null as Tipo | null,
         marca: null as string | null,
       }
 
-      // El genero nunca se filtra aqui: cada uno tiene su pagina y el
-      // desplegable lleva a ella. En esta rejilla siempre pasan todos.
+      // Donde el genero navega, estado.genero nunca deja de ser null: su
+      // desplegable son enlaces y no tiene botones que lo cambien.
       const filtros = (): Filtros => ({
-        genero: null,
+        genero: estado.genero,
         tipo: estado.tipo,
         marca: estado.marca,
       })
@@ -718,7 +741,7 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
         }
 
         for (const desplegable of desplegablesFiltro) {
-          const clave = desplegable.dataset.desplegable as 'tipo' | 'marca'
+          const clave = desplegable.dataset.desplegable as 'genero' | 'tipo' | 'marca'
           const elegido = estado[clave] ?? ''
           const valor = desplegable.querySelector<HTMLElement>('[data-desplegable-valor]')
           let etiquetaElegida = ''
@@ -746,9 +769,9 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
         const url = new URL(location.href)
         const parametros: [string, string | null][] = [
           ['orden', estado.orden === ORDEN_POR_DEFECTO ? null : estado.orden],
-          // Siempre null: ya no se filtra por genero. Se mantiene en la lista
-          // para que un ?genero= de un enlace viejo se borre de la URL.
-          ['genero', null],
+          // Null salvo donde el genero filtra. Alli donde navega, sigue en la
+          // lista para que un ?genero= de un enlace viejo se borre de la URL.
+          ['genero', estado.genero],
           ['tipo', estado.tipo],
           ['marca', estado.marca],
         ]
@@ -810,9 +833,10 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
 
       for (const desplegable of desplegables) {
         const boton = desplegable.querySelector<HTMLButtonElement>('[data-desplegable-boton]')
-        // Solo los de prenda y marca tienen opciones con [data-valor]: en el de
-        // genero son enlaces, y el bucle de abajo no encuentra ninguna.
-        const clave = desplegable.dataset.desplegable as 'tipo' | 'marca'
+        // Solo los que filtran tienen opciones con [data-valor]: en el de
+        // genero que navega son enlaces, y el bucle de abajo no encuentra
+        // ninguna.
+        const clave = desplegable.dataset.desplegable as 'genero' | 'tipo' | 'marca'
 
         boton?.addEventListener('click', () => {
           const abierto = desplegable.dataset.estado === 'abierto'
@@ -923,10 +947,16 @@ const hayPanel = generos.length > 1 || tipos.length > 1 || marcas.length > 1
       // pintado, sin fundido, porque no hay nada anterior de lo que venir.
       const url = new URL(location.href)
       const pedidoOrden = url.searchParams.get('orden')
+      const pedidoGenero = url.searchParams.get('genero')
       const pedidoTipo = url.searchParams.get('tipo')
       const pedidoMarca = url.searchParams.get('marca')
 
       if (esOrden(pedidoOrden)) estado.orden = pedidoOrden
+      // validos('genero') sale vacio donde el genero navega (sus opciones son
+      // enlaces sin data-valor), asi que alli un ?genero= se descarta.
+      if (pedidoGenero && validos('genero').has(pedidoGenero)) {
+        estado.genero = pedidoGenero as Genero
+      }
       if (pedidoTipo && validos('tipo').has(pedidoTipo)) estado.tipo = pedidoTipo as Tipo
       if (pedidoMarca && marcasValidas.has(pedidoMarca)) estado.marca = pedidoMarca
 

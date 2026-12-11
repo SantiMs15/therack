@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { SIN_FILTROS, hayFiltros, pasa, slugMarca, type Filtrable } from './filtros'
 
-const hoodieLacosteHombre: Filtrable = { genero: 'hombre', tipo: 'hoodie', marcas: ['lacoste'] }
-const camisetaTommyMujer: Filtrable = { genero: 'mujer', tipo: 'camiseta', marcas: ['tommy-hilfiger'] }
-const zapatoSinMarca: Filtrable = { genero: null, tipo: 'sweater', marcas: [] }
+const hoodieLacosteHombre: Filtrable = { generos: ['hombre'], tipo: 'hoodie', marcas: ['lacoste'] }
+const camisetaTommyMujer: Filtrable = { generos: ['mujer'], tipo: 'camiseta', marcas: ['tommy-hilfiger'] }
+const zapatoSinMarca: Filtrable = { generos: [], tipo: 'sweater', marcas: [] }
+// Unisex: categoria hombre y `tambienEn` mujer, como Nude Project.
+const camisetaUnisex: Filtrable = { generos: ['hombre', 'mujer'], tipo: 'camiseta', marcas: ['nude-project'] }
 
 describe('pasa', () => {
   it('sin filtros pasa todo', () => {
@@ -35,6 +37,11 @@ describe('pasa', () => {
     expect(pasa(hoodieLacosteHombre, filtros)).toBe(true)
     // Cumple genero y tipo, pero no la marca: no pasa.
     expect(pasa({ ...hoodieLacosteHombre, marcas: ['essentials'] }, filtros)).toBe(false)
+  })
+
+  it('una prenda unisex pasa con cualquiera de sus generos', () => {
+    expect(pasa(camisetaUnisex, { ...SIN_FILTROS, genero: 'mujer' })).toBe(true)
+    expect(pasa(camisetaUnisex, { ...SIN_FILTROS, genero: 'hombre' })).toBe(true)
   })
 
   it('una prenda sin genero cae fuera de cualquier filtro de genero', () => {
