@@ -57,6 +57,12 @@
   # Prenda de muestra de agosto, que nunca se vendio: Google la tenia y daba 404.
   RewriteRule ^producto/blazer-lino-negro(/.*)?$ /catalogo/hombre/ [R=301,L]
 
+  # Retiradas el 2026-10-13, antes de que existiera agotados.ts: el build ya no
+  # las genera, pero el FTP no borra y seguian en el hosting con "InStock" en
+  # la ficha estructurada. No vuelven: a la pagina de su marca.
+  RewriteRule ^(producto|tarjeta)/tommy-hilfiger-unhooded-mix-media-puffer-jacket(/.*)?$ /marca/tommy-hilfiger/ [R=301,L]
+  RewriteRule ^(producto|tarjeta)/karl-lagerfeld-(short-sleeve-logo-rashguard|crewneck-t-shirt|bomber-jacket-sherpa-collar)(/.*)?$ /marca/karl-lagerfeld/ [R=301,L]
+
   # Las prendas que salen de la hoja de inventario NO se redirigen: siguen
   # publicadas como agotadas (src/data/agotados.ts), para que Merchant las
   # vea sin stock y la URL no pierda lo ganado. Solo una prenda que no vaya a

@@ -26,6 +26,7 @@ const catalogo: unknown[] = [
   {
     slug: 'lacoste-classic-printed-crew-neck',
     nombre: 'Classic Printed Crew Neck',
+    tituloBuscador: 'Buzo Lacoste hombre con logo estampado',
     marca: 'Lacoste',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -59,6 +60,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-classic-quarter-zip-sweater',
     nombre: 'Classic Quarter-Zip Sweater',
+    tituloBuscador: 'Buzo Tommy Hilfiger hombre de medio cierre',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -114,6 +116,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-quarter-zip-sweater',
     nombre: 'Quarter-Zip Sweater',
+    tituloBuscador: 'Suéter Tommy Hilfiger hombre medio cierre',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -147,6 +150,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-hooded-regatta-jacket',
     nombre: 'Water-Resistant Hooded Regatta Jacket',
+    tituloBuscador: 'Chaqueta Tommy Hilfiger Regatta con capucha',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'chaqueta',
@@ -371,6 +375,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-cable-knit-quarter-zip-sweater',
     nombre: 'Cable Knit Quarter-Zip Sweater',
+    tituloBuscador: 'Suéter Tommy Hilfiger trenzado medio cierre',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -623,6 +628,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-cotton-sweatshirt-with-graphic-print',
     nombre: 'Cotton sweatshirt with graphic print',
+    tituloBuscador: 'Buzo Diesel hombre con logo en aerosol',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -656,6 +662,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-sweatshirt-with-distressed-flocked-logo',
     nombre: 'Sweatshirt with Distressed Flocked Logo',
+    tituloBuscador: 'Buzo Diesel hombre logo Oval D desgastado',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'buzo',

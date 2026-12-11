@@ -26,6 +26,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-fleece-logo-zip-sweater',
     nombre: 'Fleece Logo Zip Sweater',
+    tituloBuscador: 'Buzo Karl Lagerfeld hombre de medio cierre',
     marca: 'Karl Lagerfeld',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -58,6 +59,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-floating-chest-karl-graphic-tee',
     nombre: 'Floating Chest Karl Graphic Tee',
+    tituloBuscador: 'Camiseta Karl Lagerfeld hombre figura Karl',
     marca: 'Karl Lagerfeld',
     categoria: 'hombre',
     tipo: 'camiseta',
@@ -124,6 +126,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-fleece-karl-armor-hoodie',
     nombre: 'Fleece Karl Armor Hoodie',
+    tituloBuscador: 'Hoodie Karl Lagerfeld Karl con armadura',
     marca: 'Karl Lagerfeld',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -156,6 +159,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-adele-small-bucket-handbag',
     nombre: 'Adele Small Bucket Handbag',
+    tituloBuscador: 'Bolso Karl Lagerfeld Adele tipo bucket',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -195,6 +199,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-maybelle-crossbody',
     nombre: 'Maybelle Crossbody',
+    tituloBuscador: 'Bolso cruzado Karl Lagerfeld Maybelle',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -226,6 +231,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-maybelle-small-crossbody-handbag',
     nombre: 'Maybelle Small Crossbody Handbag',
+    tituloBuscador: 'Bolso cruzado Karl Lagerfeld Maybelle pequeño',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -257,6 +263,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-khloe-logo-backpack',
     nombre: 'Khloe Logo Backpack',
+    tituloBuscador: 'Morral Karl Lagerfeld Khloe con logo',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -296,6 +303,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-khloe-monogram-backpack',
     nombre: 'Khloe Monogram Backpack',
+    tituloBuscador: 'Morral Karl Lagerfeld Khloe monograma',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -335,6 +343,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-logo-zip-up-polo-top',
     nombre: 'Logo Zip Up Polo Top',
+    tituloBuscador: 'Polo Karl Lagerfeld mujer con cremallera',
     marca: 'Karl Lagerfeld',
     categoria: 'mujer',
     tipo: 'polo',
@@ -369,6 +378,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-choupette-crewneck-sweatshirt',
     nombre: 'Choupette Crewneck Sweatshirt',
+    tituloBuscador: 'Buzo Karl Lagerfeld mujer gata Choupette',
     marca: 'Karl Lagerfeld',
     categoria: 'mujer',
     tipo: 'buzo',
@@ -404,6 +414,7 @@ const catalogo: unknown[] = [
   {
     slug: 'lacoste-intarsia-wool-sweater',
     nombre: 'Intarsia Branded Wool Sweater',
+    tituloBuscador: 'Suéter Lacoste de lana con logo',
     marca: 'Lacoste',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -434,6 +445,7 @@ const catalogo: unknown[] = [
   {
     slug: 'lacoste-multi-print-fleece-hoodie',
     nombre: 'Multi Print Fleece Hoodie',
+    tituloBuscador: 'Sudadera Lacoste con capucha estampada',
     marca: 'Lacoste',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -486,6 +498,7 @@ const catalogo: unknown[] = [
   {
     slug: 'lacoste-striped-cable-knit-polo',
     nombre: 'Striped Cable Knit Polo',
+    tituloBuscador: 'Polo Lacoste mujer de punto a rayas',
     marca: 'Lacoste',
     categoria: 'mujer',
     tipo: 'polo',
@@ -530,6 +543,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-crewneck-favorite-t-shirt',
     nombre: 'Crewneck Favorite T-Shirt',
+    tituloBuscador: 'Camiseta Tommy Hilfiger mujer cuello redondo',
     marca: 'Tommy Hilfiger',
     categoria: 'mujer',
     tipo: 'camiseta',
@@ -750,6 +764,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-back-flag-logo-pullover-hoodie',
     nombre: 'Back Flag Logo Pullover Hoodie',
+    tituloBuscador: 'Hoodie Tommy Hilfiger bandera en la espalda',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -783,6 +798,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-zip-shoulder-hoodie',
     nombre: 'Zip Shoulder Hoodie',
+    tituloBuscador: 'Hoodie Diesel con cremalleras en hombros',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -847,6 +863,7 @@ const catalogo: unknown[] = [
   {
     slug: 'adidas-szn-french-terry-loose-pants',
     nombre: 'SZN French Terry Loose Pants',
+    tituloBuscador: 'Pantalón Adidas mujer de sudadera holgado',
     marca: 'Adidas',
     // Corte unisex: va en el catalogo de mujer y sale tambien en el de hombre.
     categoria: 'mujer',
@@ -879,6 +896,7 @@ const catalogo: unknown[] = [
   {
     slug: 'adidas-adilenium-season-5-cargo-pants',
     nombre: 'Adilenium Season 5 Cargo Pants',
+    tituloBuscador: 'Pantalón cargo Adidas Originals Adilenium',
     marca: 'Adidas',
     categoria: 'hombre',
     tipo: 'pantalon',
@@ -914,6 +932,7 @@ const catalogo: unknown[] = [
   {
     slug: 'adidas-adicolor-spacer-oversized-hoodie',
     nombre: 'Adicolor Spacer Oversized Hoodie',
+    tituloBuscador: 'Hoodie Adidas Originals Adicolor oversize',
     marca: 'Adidas',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -948,6 +967,7 @@ const catalogo: unknown[] = [
   {
     slug: 'nike-flyfree-shield-101',
     nombre: 'Flyfree Shield 101',
+    tituloBuscador: 'Gafas de sol Nike Flyfree Shield',
     marca: 'Nike',
     // Accesorio sin genero: sale tambien en los catalogos de mujer y hombre.
     categoria: 'accesorios',
@@ -982,6 +1002,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-oval-d-sleeve-sweatshirt',
     nombre: 'Oval D Sleeve Sweatshirt',
+    tituloBuscador: 'Buzo Diesel hombre logo Oval D en la manga',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -1016,6 +1037,7 @@ const catalogo: unknown[] = [
   {
     slug: 'ralph-lauren-loopback-fleece-hoodie',
     nombre: 'Loopback Fleece Hoodie',
+    tituloBuscador: 'Buzo con capucha Polo Ralph Lauren',
     marca: 'Ralph Lauren',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -1046,6 +1068,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-ginn-crewneck-sweatshirt',
     nombre: 'Ginn Crewneck Sweatshirt',
+    tituloBuscador: 'Buzo Diesel hombre Industry Denim Division',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'buzo',
@@ -1080,6 +1103,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-mixed-media-puffer-jacket',
     nombre: 'Men\'s Mixed-Media Puffer Jacket',
+    tituloBuscador: 'Chaqueta Tommy Hilfiger hombre acolchada',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'chaqueta',

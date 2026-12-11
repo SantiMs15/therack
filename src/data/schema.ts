@@ -260,6 +260,14 @@ export const ProductoSchema = z.strictObject({
    * no entra sola, y una a precio normal puede estar.
    */
   editorsPick: z.boolean().optional(),
+  /**
+   * El titulo para el buscador escrito a mano, sin el color: lo anade la
+   * ficha (" · Beige"). Solo en marcas worldwide y prendas de general release,
+   * donde se busca "buzo tommy hilfiger hombre" y no "Classic Quarter-Zip
+   * Sweater". En marcas nicho NO: ahi el nombre original del modelo es el que
+   * respalda que la prenda es original, y el que escribe quien ya la vio.
+   */
+  tituloBuscador: z.string().min(1).max(45, 'tituloBuscador: maximo 45, que con el color no pase de 60').optional(),
 })
 
 export type Producto = z.infer<typeof ProductoSchema>

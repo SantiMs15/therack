@@ -51,9 +51,9 @@ const archivo: unknown[] = [
       fundadores: ['Teddy Santis'],
       propuesta:
         'El Nueva York de los noventa hecho ropa de todos los días: camisetas, buzos y gorras de Aimé Leon Dore.',
-      lema: 'Nueva York hecho ropa',
+      lema: 'camisetas y buzos de Nueva York',
       descripcionBuscador:
-        'Compra Aimé Leon Dore original en Colombia: camisetas de la marca de Nueva York. Envío gratis a todo el país. Pide por WhatsApp.',
+        'Compra Aimé Leon Dore original en Colombia: camisetas, buzos y la colaboración con New Balance. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Teddy Santis creció en Queens y montó la marca sin venir de la moda: abrió una tienda en el Lower East Side y se puso a vestir a la gente que ya conocía. Esa es toda la historia, y se nota en la ropa.',
         'Con los años llegaron las colaboraciones que la volvieron conocida fuera de Nueva York: los New Balance 550 que rescató del archivo y los Porsche 911 restaurados con sus colores. Aimé Leon Dore y Porsche, un carro y una marca de ropa, contando la misma idea de lujo tranquilo.',
@@ -120,7 +120,7 @@ const archivo: unknown[] = [
       fundadores: ['Calvin Klein', 'Barry Schwartz'],
       propuesta:
         'Minimalismo de Nueva York, original: el boxer Calvin Klein con el nombre en el elástico, tenis, gorras y básicos sin adornos.',
-      lema: 'boxer, tenis y gorras',
+      lema: 'ropa original de Nueva York',
       texto: [
         'Calvin Klein es una marca de Estados Unidos. El diseñador Calvin Klein la fundó en Nueva York en 1968 con Barry Schwartz, su amigo de infancia, y empezaron haciendo abrigos.',
         'Su sello es el minimalismo: líneas limpias, pocos colores y nada que sobre. En los ochenta puso su nombre en el elástico de la ropa interior, y el boxer Calvin Klein se volvió la prenda más reconocible de la marca, junto a sus jeans. Hoy ese mismo logo va en camisas, chaquetas, gorras y tenis Calvin Klein para hombre y mujer.',
@@ -196,9 +196,9 @@ const archivo: unknown[] = [
       fundadores: ['Conra Martínez', 'Gabriel Morón'],
       propuesta:
         'Streetwear de Elche fabricado entre España y Portugal. Cortes amplios y sin género.',
-      lema: 'streetwear español',
+      lema: 'buzos de punto y streetwear español',
       descripcionBuscador:
-        'Compra Eme Studios original en Colombia. Streetwear español de cortes amplios. Envío gratis a todo el país. Pide por WhatsApp.',
+        'Compra Eme Studios (Emestudios) original en Colombia: buzos de punto y streetwear español de cortes amplios. Envío gratis a todo el país.',
       texto: [
         'Conra Martínez y Gabriel Morón la montaron en Elche en 2017. No tenían tienda ni distribuidor: vendían por redes y sacaban algo nuevo cada dos semanas. La primera tienda física, en Madrid, llegó siete años después. Su lema, Always Grateful, va para la gente que les compró desde el principio.',
         'Se puede decir que abrió una tendencia, y hoy muchas marcas se miran en ella. La trajimos porque toma cortes que ya estaban encasillados para cierto público y los rejuvenece.',
@@ -256,8 +256,8 @@ const archivo: unknown[] = [
       fundacion: 1984,
       fundadores: ['Karl Lagerfeld'],
       propuesta:
-        'Bolsos, tenis y camisetas Karl Lagerfeld originales, con la silueta de Karl y sus gafas oscuras: París en blanco y negro.',
-      lema: 'bolsos y tenis de París',
+        'Camisetas, buzos y bolsos Karl Lagerfeld originales, con la silueta de Karl y sus gafas oscuras: París en blanco y negro.',
+      lema: 'camisetas y buzos de París',
       texto: [
         'Karl Lagerfeld es una marca francesa, nacida en París en 1984 con el nombre del diseñador que la creó.',
         'Su logo es fácil de reconocer: la silueta de Karl, con la coleta blanca y las gafas oscuras, y a veces a su lado Choupette, la gata que se volvió casi tan famosa como él. La paleta casi no sale del blanco y el negro, y con esa identidad hace bolsos, tenis, camisetas y accesorios, sobre todo para mujer.',
