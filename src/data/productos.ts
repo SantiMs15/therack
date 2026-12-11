@@ -307,7 +307,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'camiseta',
-    precio: 290000,
+    precio: 293000,
     tallas: [
       { talla: 'M', gtin: '840415528870' },
       { talla: 'L', gtin: '840415528887' },
@@ -347,7 +347,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'camiseta',
-    precio: 249000,
+    precio: 252000,
     tallas: [
       { talla: 'S', gtin: '840415555258' },
       { talla: 'M', gtin: '840415555265' },
@@ -464,7 +464,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'hoodie',
-    precio: 612000,
+    precio: 619000,
     tallas: [
       { talla: 'XS', gtin: '8435780895720' },
       { talla: 'S', gtin: '8435780895737' },
@@ -504,7 +504,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'buzo',
-    precio: 719000,
+    precio: 728000,
     tallas: [
       { talla: 'L', gtin: '8447679019001' },
     ],
@@ -539,7 +539,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'camiseta',
-    precio: 396000,
+    precio: 401000,
     tallas: [
       { talla: 'XS', gtin: '8447679037975' },
       { talla: 'S', gtin: '8447679037982' },
@@ -575,7 +575,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'camiseta',
-    precio: 466000,
+    precio: 474000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Camiseta Aimé Leon Dore en algodón grueso con lavado envejecido, corte amplio y cuello redondo acanalado. Al frente, el logo NY de los New York Yankees tono sobre tono en el pecho; en la espalda, NEW YORK en arco, un ramo de rosas y la firma Aimé Leon Dore, todo en el mismo tono.\n\n' +
@@ -638,7 +638,7 @@ const catalogo: unknown[] = [
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'buzo',
-    precio: 549000,
+    precio: 555000,
     tallas: ['L', 'XL'],
     descripcion:
       'Buzo Diesel de algodón, cuello redondo, hombro caído y corte amplio. Al frente, el logo DIESEL en blanco difuminado como pintura en aerosol que escurre hacia abajo, con la etiqueta roja de la marca en el pecho y en el cuello; la espalda va lisa en negro.\n\n' +
@@ -672,7 +672,7 @@ const catalogo: unknown[] = [
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'buzo',
-    precio: 672000,
+    precio: 680000,
     tallas: ['XS', 'S', 'M', 'L'],
     descripcion:
       'Buzo Diesel de algodón, cuello redondo acanalado, hombro caído y corte amplio. Al frente, el logo Oval D grande en afelpado con efecto desgastado, como si se hubiera cuarteado con los años; etiqueta roja Diesel en el cuello y espalda lisa.\n\n' +
