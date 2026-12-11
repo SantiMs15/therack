@@ -92,6 +92,57 @@ describe('itemsFeed', () => {
   })
 })
 
+describe('gtin', () => {
+  // 4006381333931 es el EAN-13 de ejemplo; 4006381333930 tiene mal el control.
+  const EAN = '4006381333931'
+
+  it('la talla con gtin lo declara y deja de decir que no tiene identificador', () => {
+    const [s, m] = items({ tallas: [{ talla: 'S', gtin: EAN }, 'M'] })
+    expect(s!['g:gtin']).toBe(EAN)
+    expect(s!['g:identifier_exists']).toBeUndefined()
+    expect(s!['g:availability']).toBe('in_stock')
+    expect(m!['g:gtin']).toBeUndefined()
+    expect(m!['g:identifier_exists']).toBe('no')
+  })
+
+  it('rechaza un codigo con el digito de control mal o de largo invalido', () => {
+    for (const gtin of ['4006381333930', '12345', '400638133393A']) {
+      expect(() => items({ tallas: [{ talla: 'S', gtin }] })).toThrow(/gtin/)
+    }
+  })
+
+  it('acepta un UPC de 12 digitos', () => {
+    expect(items({ tallas: [{ talla: 'S', gtin: '036000291452' }] })[0]!['g:gtin']).toBe('036000291452')
+  })
+
+  it('rechaza el mismo codigo en dos tallas', () => {
+    expect(() =>
+      items({ tallas: [{ talla: 'S', gtin: EAN }, { talla: 'M', gtin: EAN }] })
+    ).toThrow(/gtin/)
+  })
+
+  it('rechaza un codigo de la prenda que heredarian dos colores', () => {
+    const color = (slug: string) => ({ color: slug, slug, imagenes: ['a.jpg'], disponible: true })
+    expect(() =>
+      items({ tallas: [{ talla: 'S', gtin: EAN }], variantes: [color('negro'), color('verde')] })
+    ).toThrow(/gtin/)
+  })
+})
+
+describe('mpn', () => {
+  const conMpn = [{ color: 'Negro', slug: 'negro', imagenes: ['a.jpg'], disponible: true, mpn: '78J8297-FAP' }]
+
+  it('marca y referencia identifican la prenda: no se niega el identificador', () => {
+    const [s] = items({ variantes: conMpn })
+    expect(s!['g:mpn']).toBe('78J8297-FAP')
+    expect(s!['g:identifier_exists']).toBeUndefined()
+  })
+
+  it('la referencia sin marca no basta', () => {
+    expect(items({ variantes: conMpn, marca: undefined })[0]!['g:identifier_exists']).toBe('no')
+  })
+})
+
 describe('idDe', () => {
   it('un slug largo no hace chocar las tallas: siguen siendo distintas y caben en 50', () => {
     const [p] = catalogo({ slug: 'karl-lagerfeld-floating-chest-karl-graphic-tee' })

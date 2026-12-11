@@ -68,6 +68,21 @@ describe('fichaProducto', () => {
     expect(a.sku).not.toBe(b.sku)
   })
 
+  it('declara el gtin solo si la ficha vende una unica talla', () => {
+    const una = { talla: 'S', gtin: '4006381333931' }
+    expect((ficha(catalogo({ tallas: [una] })) as any).gtin).toBe('4006381333931')
+    expect(ficha(catalogo({ tallas: [una, 'M'] }))).not.toHaveProperty('gtin')
+    expect(ficha(catalogo())).not.toHaveProperty('gtin')
+  })
+
+  it('declara la referencia del fabricante cuando la hay', () => {
+    const p = catalogo({
+      variantes: [{ color: 'Negro', slug: 'negro', imagenes: ['x.jpg'], disponible: true, mpn: 'A1' }],
+    })
+    expect((ficha(p) as any).mpn).toBe('A1')
+    expect(ficha(catalogo())).not.toHaveProperty('mpn')
+  })
+
   it('declara la marca cuando la hay', () => {
     expect((ficha(catalogo()) as any).brand)
       .toEqual({ '@type': 'Brand', name: 'Tommy Hilfiger' })

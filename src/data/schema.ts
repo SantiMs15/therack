@@ -139,20 +139,42 @@ export type Imagen = z.infer<typeof ImagenSchema>
  * cliente miraba y no a una ficha generica donde tenga que volver a elegir.
  */
 /**
+ * El codigo de barras (UPC o EAN) de la etiqueta: 8, 12, 13 o 14 digitos, el
+ * ultimo de control. Se comprueba porque un digito mal copiado acaba siendo
+ * otro producto para Google. Va entre comillas: como numero perderia los
+ * ceros de la izquierda.
+ */
+function gtinValido(codigo: string): boolean {
+  if (!/^(\d{8}|\d{12,14})$/.test(codigo)) return false
+  const suma = [...codigo]
+    .reverse()
+    .reduce((total, digito, i) => total + Number(digito) * (i % 2 ? 3 : 1), 0)
+  return suma % 10 === 0
+}
+
+export const GtinSchema = z
+  .string()
+  .refine(gtinValido, 'gtin: no es un codigo de barras valido, revisa los digitos')
+
+/**
  * Una talla. Se acepta el nombre suelto, que se da por disponible, o un
  * objeto que declara `disponible: false`: la talla agotada sigue apareciendo
  * en la ficha, tachada, porque el rango que cubre la prenda es informacion
  * util aunque hoy falte una talla intermedia.
+ *
+ * `gtin` es el codigo de barras de esa talla EN ESE COLOR: cada combinacion
+ * trae el suyo. En una prenda de varios colores va en `variante.tallas`.
  */
 export const TallaSchema = z
   .union([
     z.string().min(1),
     z.strictObject({
       talla: z.string().min(1, 'talla: no puede estar vacia'),
-      disponible: z.boolean(),
+      disponible: z.boolean().default(true),
+      gtin: GtinSchema.optional(),
     }),
   ])
-  .transform((valor) =>
+  .transform((valor): { talla: string; disponible: boolean; gtin?: string } =>
     typeof valor === 'string' ? { talla: valor, disponible: true } : valor
   )
 
@@ -168,6 +190,12 @@ export const VarianteSchema = z.strictObject({
   slug: z.string().regex(SLUG, 'variante.slug: solo minusculas, numeros y guiones'),
   imagenes: z.array(ImagenSchema).min(1, 'imagenes: al menos una'),
   disponible: z.boolean(),
+  /**
+   * La referencia del fabricante para este color (MPN). Identifica la prenda
+   * ante Google cuando no se tiene el codigo de barras. Nunca la de la tienda
+   * que la vende: tiene que ser la de la marca.
+   */
+  mpn: z.string().min(1, 'variante.mpn: no puede estar vacia si se declara').optional(),
   tallas: z.array(TallaSchema).min(1, 'variante.tallas: al menos una si se declara').optional(),
   /**
    * Opcionales y, si se declaran, MANDAN sobre los de la prenda: el mismo
@@ -252,6 +280,21 @@ export function validarCatalogo(datos: unknown[]): Producto[] {
     }
     return resultado.data
   })
+
+  // Un mismo codigo en dos tallas o dos colores es un error de copia: Google
+  // los tomaria por el mismo articulo.
+  const duenoGtin = new Map<string, string>()
+  for (const producto of productos) {
+    for (const v of producto.variantes) {
+      for (const { talla, gtin } of tallasDe(producto, v)) {
+        if (!gtin) continue
+        const aqui = `${producto.slug} / ${v.slug} / ${talla}`
+        const antes = duenoGtin.get(gtin)
+        if (antes) throw new Error(`gtin ${gtin} repetido: ${antes} y ${aqui}`)
+        duenoGtin.set(gtin, aqui)
+      }
+    }
+  }
 
   for (const producto of productos) {
     for (const v of producto.variantes) {

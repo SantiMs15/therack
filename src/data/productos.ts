@@ -39,6 +39,7 @@ const catalogo: unknown[] = [
       {
         color: 'Verde',
         slug: 'verde',
+        mpn: 'SH5636-51',
         imagenes: [
           {
             archivo: 'lacoste-classic-printed-crew-neck-verde-frente.jpg',
@@ -71,6 +72,7 @@ const catalogo: unknown[] = [
       {
         color: 'Beige',
         slug: 'beige',
+        mpn: '78J9329-AFA',
         imagenes: [
           {
             archivo: 'tommy-hilfiger-classic-quarter-zip-sweater-beige-frente.jpg',
@@ -90,6 +92,7 @@ const catalogo: unknown[] = [
       {
         color: 'Borgoña',
         slug: 'borgona',
+        mpn: '78J9329-VLP',
         // Mismo precio que el beige: lo hereda de la prenda.
         tallas: ['M'],
         imagenes: [
@@ -124,6 +127,7 @@ const catalogo: unknown[] = [
       {
         color: 'Azul marino',
         slug: 'azul-marino',
+        mpn: 'MW39501-DW5',
         imagenes: [
           {
             archivo: 'tommy-hilfiger-quarter-zip-sweater-azul-marino-frente.jpg',
@@ -158,6 +162,7 @@ const catalogo: unknown[] = [
       {
         color: 'Azul marino',
         slug: 'azul-marino',
+        mpn: '78J8297-FAP',
         imagenes: [
           {
             archivo: 'tommy-hilfiger-hooded-regatta-jacket-azul-marino-frente.jpg',
@@ -195,6 +200,7 @@ const catalogo: unknown[] = [
       {
         color: 'Negro',
         slug: 'negro',
+        mpn: '192HO246250F',
         imagenes: [
           {
             archivo: 'essentials-fleece-hoodie-ii-negro-frente.jpg',
@@ -258,7 +264,10 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'camiseta',
     precio: 217000,
-    tallas: ['M', 'L'],
+    tallas: [
+      { talla: 'M', gtin: '840415539661' },
+      { talla: 'L', gtin: '840415539654' },
+    ],
     descripcion:
       'Camiseta Pleasures en algodón, cuello redondo acanalado y corte holgado. Cruza el pecho el logo Pleasures en letra gótica arqueada, aplicado en cuero sintético negro y tachonado con remaches plateados. En negro con lavado desgastado.\n\n' +
       'Es la camiseta con más ruido del catálogo. El lavado desgastado le da cara de camiseta vieja de concierto, y el logo tachonado la acerca al punk y al metal, referencias de siempre de Pleasures. Se lleva sola, con jean ancho o pantalón negro, y una chaqueta de cuero o de jean si hace frío.\n\n' +
@@ -287,7 +296,10 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'camiseta',
     precio: 290000,
-    tallas: ['M', 'L'],
+    tallas: [
+      { talla: 'M', gtin: '840415528870' },
+      { talla: 'L', gtin: '840415528887' },
+    ],
     descripcion:
       'Camiseta Pleasures negra en algodón grueso, cuello redondo acanalado, hombro caído y corte amplio. Al frente, en el pecho, dos querubines pequeños sobre el logo PLEASURES en gris; en la espalda, los mismos querubines en grande, bordados, uno de ellos fumando, sobre el logo PLEASURES.\n\n' +
       'Los querubines son los del cuadro de Rafael que todo el mundo ha visto en postales, pero Pleasures les pone un cigarrillo y los cuelga sobre su logo. Esa mezcla de arte clásico con humor irreverente es muy de la marca.\n\n' +
@@ -320,7 +332,10 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'camiseta',
     precio: 249000,
-    tallas: ['S', 'M'],
+    tallas: [
+      { talla: 'S', gtin: '840415555258' },
+      { talla: 'M', gtin: '840415555265' },
+    ],
     descripcion:
       'Camiseta Pleasures negra en algodón pesado, cuello redondo acanalado, hombro caído y corte amplio. Al frente, el logo PLEASURES pequeño en letra gótica blanca, en arco sobre el pecho; en la espalda, el mismo logo en grande, de hombro a hombro, bajando por las mangas.\n\n' +
       'La letra gótica viene del metal y del tatuaje, dos referencias que Pleasures usa desde que empezó. Por delante la camiseta se ve sobria; el golpe está atrás, con el logo que abraza los hombros.\n\n' +
@@ -362,6 +377,7 @@ const catalogo: unknown[] = [
       {
         color: 'Negro',
         slug: 'negro',
+        mpn: 'XM05669-BDS',
         imagenes: [
           {
             archivo: 'tommy-hilfiger-cable-knit-quarter-zip-sweater-negro-frente.jpg',
@@ -388,7 +404,14 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'buzo',
     precio: 396000,
-    tallas: [...TALLAS_HOMBRE],
+    tallas: [
+      { talla: 'XS', gtin: '8435674680906' },
+      { talla: 'S', gtin: '8435674680913' },
+      { talla: 'M', gtin: '8435674680920' },
+      { talla: 'L', gtin: '8435674680937' },
+      { talla: 'XL', gtin: '8435674680944' },
+      { talla: 'XXL', gtin: '8435674680951' },
+    ],
     descripcion:
       'Buzo de punto grueso Eme Studios en azul marino, cuello redondo acanalado y franja crema en pecho y mangas con EME tejido en burdeos al frente y STUDIOS en la espalda.\n\n' +
       'Eme Studios es una marca de Elche, en España, que creció con drops por redes antes de tener tienda propia. Este buzo tiene el aire de los suéteres universitarios de antes: una franja de otro color y letras tejidas, no estampadas, que se notan al tacto.\n\n' +
@@ -420,7 +443,14 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'hoodie',
     precio: 612000,
-    tallas: [...TALLAS_HOMBRE],
+    tallas: [
+      { talla: 'XS', gtin: '8435780895720' },
+      { talla: 'S', gtin: '8435780895737' },
+      { talla: 'M', gtin: '8435780895744' },
+      { talla: 'L', gtin: '8435780895751' },
+      { talla: 'XL', gtin: '8435780895768' },
+      { talla: 'XXL', gtin: '8435780895775' },
+    ],
     descripcion:
       'Hoodie oversize Nude Project en algodón afelpado, capucha con cordones y bolsillo canguro con cereza bordada tono sobre tono. En la espalda, NudeProject® en arco aplicado tono sobre tono con borde deshilachado.\n\n' +
       'La cereza es la firma de Nude Project, la marca de Barcelona que empezó vendiendo camisetas por Instagram. En este hoodie va bordada en el bolsillo, tono sobre tono, y el arco de la espalda tiene un borde deshilachado que solo se ve de cerca.\n\n' +
@@ -453,7 +483,9 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'buzo',
     precio: 719000,
-    tallas: ['L'],
+    tallas: [
+      { talla: 'L', gtin: '8447679019001' },
+    ],
     descripcion:
       'Buzo de punto acanalado grueso Nude Project, cuello redondo y puños con ojal para el pulgar. Al frente, NUDE PROJECT y "by artists for artists" bordados en negro con una cereza roja; en la espalda, parche de la marca bajo el cuello.\n\n' +
       'By artists for artists es el lema de Nude Project y aparece en casi todas sus prendas; aquí va bordado junto a la cereza roja, la firma de la marca. El punto acanalado grueso lo vuelve un buzo de abrigo, y el ojal del puño deja meter el pulgar para que la manga no se suba.\n\n' +
@@ -485,7 +517,10 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'camiseta',
     precio: 396000,
-    tallas: ['XS', 'S'],
+    tallas: [
+      { talla: 'XS', gtin: '8447679037975' },
+      { talla: 'S', gtin: '8447679037982' },
+    ],
     descripcion:
       'Camiseta negra Nude Project de corte oversize en algodón grueso y cuello redondo. Al frente, el logo Nude Project con una cereza roja bordado en pequeño; en la espalda, cuatro cerezas en rojo, naranja, amarillo y rosa con efecto desgastado bajo NUDE PROJECT en blanco.\n\n' +
       'Por delante es una camiseta negra casi lisa. La gracia está en la espalda: cuatro cerezas de colores con un desgastado que las hace ver como un estampado de años. La cereza es la firma de Nude Project, la marca que Bruno Casanovas y Álex Benlloch empezaron en Barcelona en 2018.\n\n' +
@@ -620,6 +655,7 @@ const catalogo: unknown[] = [
       {
         color: 'Negro',
         slug: 'negro',
+        mpn: 'A130510DQAK9XX',
         tallas: ['XS', 'S', 'M'],
         imagenes: [
           {
@@ -636,6 +672,7 @@ const catalogo: unknown[] = [
       {
         color: 'Blanco',
         slug: 'blanco',
+        mpn: 'A130510DQAK141A',
         tallas: ['XS', 'M', 'L'],
         imagenes: [
           {

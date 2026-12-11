@@ -103,7 +103,7 @@ export function itemsFeed({ productos, sitio, imagenesDe }: OpcionesFeed): ItemF
       const anterior = precioAnteriorDe(producto, variante)
       const titulo = [nombreMarca(producto), producto.nombre].filter(Boolean).join(' ')
 
-      return tallasDe(producto, variante).map(({ talla, disponible }) => {
+      return tallasDe(producto, variante).map(({ talla, disponible, gtin }) => {
         const item: ItemFeed = {
           'g:id': idDe(producto, variante, talla),
           'g:item_group_id': producto.slug,
@@ -121,9 +121,12 @@ export function itemsFeed({ productos, sitio, imagenesDe }: OpcionesFeed): ItemF
           'g:gender': generoGoogle(producto),
           'g:age_group': 'adult',
           'g:product_type': `${ETIQUETAS_CATEGORIA[producto.categoria]} > ${ETIQUETAS_TIPO[producto.tipo]}`,
-          // No hay GTIN ni referencia del fabricante para estas piezas.
-          'g:identifier_exists': 'no',
         }
+        // "no" es negar que la prenda tenga identificador: solo se sostiene sin
+        // codigo de barras y sin la pareja marca + referencia.
+        if (gtin) item['g:gtin'] = gtin
+        if (variante.mpn) item['g:mpn'] = variante.mpn
+        if (!gtin && !(variante.mpn && marca.length > 0)) item['g:identifier_exists'] = 'no'
         if (imagenes.length > 1) item['g:additional_image_link'] = imagenes.slice(1, 11)
         if (anterior !== undefined) item['g:sale_price'] = precio(actual)
         if (marca.length > 0) item['g:brand'] = marca[0]!

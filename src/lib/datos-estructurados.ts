@@ -13,6 +13,7 @@ import {
   marcasDeProducto,
   precioAnteriorDe,
   precioDe,
+  tallasDe,
   tallasDisponibles,
   type FichaMarca,
   type Producto,
@@ -88,6 +89,10 @@ function productoVariante({ producto, variante, url, imagenes }: DatosFicha) {
   // ninguna talla pedible: por fuera es lo mismo, no se puede comprar.
   const tallas = tallasDisponibles(producto, variante)
   const hayStock = variante.disponible && tallas.length > 0
+  // El codigo de barras es de UNA talla, y este Product las junta todas: solo
+  // se sostiene si hay una sola. El resto va en el feed, que separa por talla.
+  const todas = tallasDe(producto, variante)
+  const gtin = todas.length === 1 ? todas[0]!.gtin : undefined
 
   return {
     '@type': 'Product',
@@ -100,6 +105,8 @@ function productoVariante({ producto, variante, url, imagenes }: DatosFicha) {
     // internos, asi que sirve el par slug+color: identifica una pieza
     // concreta, es unico por construccion y no cambia con el tiempo.
     sku: `${producto.slug}-${variante.slug}`,
+    ...(gtin ? { gtin } : {}),
+    ...(variante.mpn ? { mpn: variante.mpn } : {}),
     ...marcaSchema(producto),
     offers: {
       '@type': 'Offer',
