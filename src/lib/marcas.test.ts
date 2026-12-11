@@ -2,7 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { marcas } from '../data/marcas'
 import { productos } from '../data/productos'
 import { deMarca } from './catalogo'
-import { marcaBusquedaDe, nombreBusqueda, preguntasMarca, tituloPiezas } from './marcas'
+import {
+  descripcionMarca,
+  lugarDe,
+  marcaBusquedaDe,
+  nombreBusqueda,
+  preguntasMarca,
+  tituloMarca,
+  tituloPiezas,
+} from './marcas'
 
 const marca = (slug: string) => {
   const encontrada = marcas.find((m) => m.slug === slug)
@@ -57,5 +65,59 @@ describe('preguntasMarca', () => {
     const salomon = marca('salomon')
     const [, hay] = preguntasMarca(salomon, [])
     expect(hay!.respuesta).toMatch(/^Ahora mismo no hay piezas de Salomon/)
+  })
+})
+
+describe('tituloMarca', () => {
+  it('con ficha, la primera variante informativa que cabe en 60', () => {
+    expect(tituloMarca(marca('nude-project'))).toBe(
+      'Nude Project: historia y por qué la trajimos a Colombia'
+    )
+    expect(tituloMarca(marca('essentials'))).toBe(
+      'Fear of God Essentials: historia y por qué la trajimos'
+    )
+  })
+
+  it('sin ficha, el archivo de marcas', () => {
+    const sinFicha = { nombre: 'Marca Nueva', slug: 'marca-nueva' } as ReturnType<typeof marca>
+    expect(tituloMarca(sinFicha)).toBe('Marca Nueva: archivo de marcas')
+  })
+
+  it('nunca pasa de 60 caracteres', () => {
+    for (const m of marcas) expect(tituloMarca(m).length).toBeLessThanOrEqual(60)
+  })
+})
+
+describe('descripcionMarca', () => {
+  it('con ficha es informativa: parte de la propuesta y no vende', () => {
+    const nude = marca('nude-project')
+    const d = descripcionMarca(nude, deMarca(productos, nude.slug))
+    expect(d.startsWith(nude.ficha!.propuesta)).toBe(true)
+    expect(d).not.toMatch(/Compra/)
+    expect(d).not.toBe(nude.ficha!.descripcionBuscador)
+    expect(d.length).toBeLessThanOrEqual(155)
+    if (d.length > nude.ficha!.propuesta.length) {
+      expect(d).toContain(`Origen: ${lugarDe(nude.ficha!)}, ${nude.ficha!.fundacion}.`)
+    }
+  })
+
+  it('sin ficha ni prendas, la frase del archivo', () => {
+    const sinFicha = { nombre: 'Marca Nueva', slug: 'marca-nueva' } as ReturnType<typeof marca>
+    expect(descripcionMarca(sinFicha, [])).toMatch(/^Marca Nueva en el archivo de marcas de /)
+  })
+
+  it('ninguna marca pasa de 155', () => {
+    for (const m of marcas) {
+      expect(descripcionMarca(m, deMarca(productos, m.slug)).length).toBeLessThanOrEqual(155)
+    }
+  })
+})
+
+describe('preguntasMarca segun donde van las prendas', () => {
+  it('con la rejilla arriba dice "aquí arriba"; por defecto "aquí abajo"', () => {
+    const tommy = marca('tommy-hilfiger')
+    const prendas = deMarca(productos, tommy.slug)
+    expect(preguntasMarca(tommy, prendas, 'arriba')[1]!.respuesta).toMatch(/aquí arriba/)
+    expect(preguntasMarca(tommy, prendas)[1]!.respuesta).toMatch(/aquí abajo/)
   })
 })

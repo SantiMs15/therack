@@ -14,10 +14,12 @@ import { resumir } from './formato'
 
 /**
  * Lo que mide como mucho una meta description antes de que el buscador la
- * corte. Las de las marcas se acercan: una propuesta larga mas los tipos de
- * prenda llenan casi todo el espacio.
+ * corte. La propuesta de una marca mas su origen llenan casi todo el espacio.
  */
-const LIMITE_DESCRIPCION = 155
+export const LIMITE_DESCRIPCION = 155
+
+/** Lo que mide como mucho un titulo, sin el nombre de la tienda. */
+const LIMITE_TITULO = 60
 
 /** "Elche, España", o el pais a secas si la ficha no cuenta la ciudad. */
 export function lugarDe(ficha: FichaMarca): string {
@@ -25,54 +27,50 @@ export function lugarDe(ficha: FichaMarca): string {
 }
 
 /**
- * El titulo de la pagina de una marca, sin el nombre de la tienda: lo anade
- * el layout si cabe.
+ * El titulo de la ficha de una marca (/marca/<slug>/), sin el nombre de la
+ * tienda: lo anade el layout si cabe.
  *
- * Con el nombre con que se busca ("Polo Ralph Lauren") y "en Colombia", que
- * es la otra mitad de la busqueda: quien escribe "eme studios" quiere saber
- * si se consigue aqui. El lema remata lo que es la marca para quien no la
- * conoce.
+ * Es la pagina informativa: quien busca "<marca> historia" o "que es <marca>".
+ * La busqueda de compra ("<marca> en Colombia") la atiende la pagina de
+ * coleccion, y dos paginas con el mismo titulo se canibalizan. Con el nombre
+ * con que se busca; de las variantes se queda la mas completa que cabe en 60.
+ * Sin ficha no hay historia que anunciar y el titulo se queda en el archivo.
  */
 export function tituloMarca(marca: Marca): string {
-  const nombre = marca.ficha?.nombreBusqueda ?? marca.nombre
-  const lema = marca.ficha?.lema
-  return `${nombre} en Colombia${lema ? `: ${lema}` : ''}`
+  if (!marca.ficha) return `${marca.nombre}: archivo de marcas`
+  const nombre = nombreBusqueda(marca)
+  const opciones = [
+    `${nombre}: historia y por qué la trajimos a Colombia`,
+    `${nombre}: historia y por qué la trajimos`,
+    `${nombre}: historia de la marca`,
+  ]
+  return opciones.find((o) => o.length <= LIMITE_TITULO) ?? opciones[opciones.length - 1]!
 }
 
 /**
- * La meta description de la pagina de una marca.
+ * La meta description de la ficha de una marca (/marca/<slug>/).
  *
- * Se arma con lo que hay: la propuesta si hay ficha, los tipos de prenda si
- * hay prendas, y al final las condiciones de envio -- la larga si cabe, la
- * corta si no, ninguna si ni la corta cabe. Antes que cortar una frase a la
- * mitad se prefiere no decir el envio, que ya se lee en cada ficha.
- *
- * Una marca sin ficha ni prendas no tiene nada que contar todavia, y lo dice.
+ * Informativa, sin "Compra": la meta de compra es la de la coleccion
+ * (descripcionBuscador, en colecciones.ts). Con ficha parte de la propuesta y
+ * anade el origen si cabe; antes que cortar una frase se prefiere no
+ * anadirlo. Sin ficha, los tipos de prenda si hay, y una marca sin ficha ni
+ * prendas no tiene nada que contar todavia, y lo dice.
  */
 export function descripcionMarca(marca: Marca, prendas: readonly Producto[]): string {
   const tipos = tiposDe(prendas).map((t) => t.etiqueta.toLowerCase())
-  if (!marca.ficha && tipos.length === 0) {
-    return `${marca.nombre} en el archivo de marcas de ${CONFIG.nombre}.`
+  const { ficha } = marca
+
+  if (ficha) {
+    const origen = ` Origen: ${lugarDe(ficha)}, ${ficha.fundacion}.`
+    const conOrigen = ficha.propuesta + origen
+    return conOrigen.length <= LIMITE_DESCRIPCION
+      ? conOrigen
+      : resumir(ficha.propuesta, LIMITE_DESCRIPCION)
   }
 
-  if (marca.ficha?.descripcionBuscador && prendas.length > 0) return marca.ficha.descripcionBuscador
-
-  const nombre = marca.ficha?.nombreBusqueda ?? marca.nombre
-  const inicio = [`${nombre} en Colombia.`, marca.ficha?.propuesta].filter(Boolean).join(' ')
-  const tiposTexto = tipos.length ? ` ${capitalizar(enumerar(tipos))}.` : ''
-  const largo = ` Envío gratis a toda Colombia en ${VENTA.entrega.minimo} a ${VENTA.entrega.maximo} días.`
-  const corto = ' Envío gratis a toda Colombia.'
-
-  // De la mas completa a la mas escueta: se queda la primera que cabe. Lo
-  // ultimo en caer es la propuesta, que es lo que distingue a la marca.
-  const opciones = [
-    inicio + tiposTexto + largo,
-    inicio + tiposTexto + corto,
-    inicio + corto,
-    inicio + tiposTexto,
-    inicio,
-  ]
-  return opciones.find((o) => o.length <= LIMITE_DESCRIPCION) ?? resumir(inicio, LIMITE_DESCRIPCION)
+  const archivo = `en el archivo de marcas de ${CONFIG.nombre}.`
+  if (tipos.length === 0) return `${marca.nombre} ${archivo}`
+  return resumir(`${marca.nombre}: ${enumerar(tipos)} ${archivo}`, LIMITE_DESCRIPCION)
 }
 
 /** Una foto de la galeria, ya resuelta. */
@@ -176,10 +174,17 @@ export interface PreguntaMarca {
  * config y del catalogo, no de un texto escrito por marca, asi que no pueden
  * quedarse diciendo un plazo o un stock que ya cambio.
  *
+ * La rejilla de prendas va debajo en la ficha de marca y arriba en la
+ * coleccion, y la respuesta de disponibilidad dice donde mirar.
+ *
  * Tambien es texto de verdad en una pagina que era casi todo fotos: Semrush
  * la marcaba por tener poco texto frente al codigo.
  */
-export function preguntasMarca(marca: Marca, prendas: readonly Producto[]): PreguntaMarca[] {
+export function preguntasMarca(
+  marca: Marca,
+  prendas: readonly Producto[],
+  rejilla: 'arriba' | 'abajo' = 'abajo'
+): PreguntaMarca[] {
   const nombre = nombreBusqueda(marca)
   const tipos = tiposDe(prendas).map((t) => t.etiqueta.toLowerCase())
   const { minimo, maximo } = VENTA.entrega
@@ -198,7 +203,7 @@ export function preguntasMarca(marca: Marca, prendas: readonly Producto[]): Preg
     {
       pregunta: `¿Hay ${nombre} disponible ahora?`,
       respuesta: prendas.length
-        ? `Sí: ${prendas.length} ${prendas.length === 1 ? 'pieza' : 'piezas'} de ${enumerar(tipos)}, aquí abajo. ` +
+        ? `Sí: ${prendas.length} ${prendas.length === 1 ? 'pieza' : 'piezas'} de ${enumerar(tipos)}, aquí ${rejilla}. ` +
           'Cada ficha dice los colores y las tallas que quedan.'
         : `Ahora mismo no hay piezas de ${marca.nombre} en la tienda. ` +
           `En Instagram (@${CONFIG.instagram}) anunciamos lo que va llegando.`,

@@ -10,10 +10,7 @@ import { VENTA } from '../config'
 import { enumerar, tiposDe } from './catalogo'
 import { slugMarca } from './filtros'
 import { resumir } from './formato'
-import { nombreBusqueda } from './marcas'
-
-/** Lo que mide como mucho una meta description antes de que la corten. */
-const LIMITE_DESCRIPCION = 155
+import { LIMITE_DESCRIPCION, nombreBusqueda } from './marcas'
 
 /**
  * Las marcas que tienen coleccion: las que tienen al menos una prenda en

@@ -408,8 +408,9 @@ export const FichaMarcaSchema = z.strictObject({
   /** Remate del titulo para el buscador: "Lacoste en Colombia: <lema>". */
   lema: z.string().min(1).optional(),
   /**
-   * La meta description escrita a mano, para las marcas que ya salen en Google.
-   * Habla de comprar, asi que solo se usa mientras haya prendas.
+   * La meta description de la pagina de coleccion (/coleccion/<slug>/),
+   * escrita a mano para las marcas que ya salen en Google. Habla de comprar:
+   * la ficha informativa (/marca/<slug>/) no la usa, parte de la propuesta.
    */
   descripcionBuscador: z.string().min(1).max(155).optional(),
   /** Los parrafos de "Por que trajimos <marca> a Colombia". */
