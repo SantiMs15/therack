@@ -326,6 +326,9 @@ const catalogo: unknown[] = [
           {
             archivo: 'pleasures-dynamic-short-sleeve-crewneck-negro-espalda.jpg',
             alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con dos angelitos grandes bordados, uno fumando, sobre el logo PLEASURES en gris',
+            // En el catalogo va la espalda: el estampado grande de atras es lo
+            // que distingue la camiseta; el frente lleva solo un logo pequeno.
+            portada: true,
           },
         ],
         disponible: true,
@@ -363,6 +366,9 @@ const catalogo: unknown[] = [
           {
             archivo: 'pleasures-neural-heavyweight-shirt-negro-espalda.jpg',
             alt: 'Camiseta Pleasures negra, vista de espalda de la prenda sola con el logo PLEASURES grande en letra gótica blanca de hombro a hombro, bajando por las mangas',
+            // En el catalogo va la espalda: el estampado grande de atras es lo
+            // que distingue la camiseta; el frente lleva solo un logo pequeno.
+            portada: true,
           },
         ],
         disponible: true,
