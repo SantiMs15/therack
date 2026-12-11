@@ -199,7 +199,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-maybelle-crossbody',
     nombre: 'Maybelle Crossbody',
-    tituloBuscador: 'Bolso cruzado Karl Lagerfeld Maybelle',
+    tituloBuscador: 'Bolso Karl Lagerfeld Maybelle cruzado',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -231,7 +231,7 @@ const catalogo: unknown[] = [
   {
     slug: 'karl-lagerfeld-maybelle-small-crossbody-handbag',
     nombre: 'Maybelle Small Crossbody Handbag',
-    tituloBuscador: 'Bolso cruzado Karl Lagerfeld Maybelle pequeño',
+    tituloBuscador: 'Bolso Karl Lagerfeld Maybelle pequeño',
     marca: 'Karl Lagerfeld',
     categoria: 'accesorios',
     tambienEn: ['mujer'],
@@ -445,7 +445,7 @@ const catalogo: unknown[] = [
   {
     slug: 'lacoste-multi-print-fleece-hoodie',
     nombre: 'Multi Print Fleece Hoodie',
-    tituloBuscador: 'Sudadera Lacoste con capucha estampada',
+    tituloBuscador: 'Buzo Lacoste con capota estampado',
     marca: 'Lacoste',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -764,7 +764,7 @@ const catalogo: unknown[] = [
   {
     slug: 'tommy-hilfiger-back-flag-logo-pullover-hoodie',
     nombre: 'Back Flag Logo Pullover Hoodie',
-    tituloBuscador: 'Hoodie Tommy Hilfiger bandera en la espalda',
+    tituloBuscador: 'Buzo Tommy Hilfiger con capota y bandera',
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -798,7 +798,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-zip-shoulder-hoodie',
     nombre: 'Zip Shoulder Hoodie',
-    tituloBuscador: 'Hoodie Diesel con cremalleras en hombros',
+    tituloBuscador: 'Buzo Diesel con capota y cremalleras',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -829,6 +829,7 @@ const catalogo: unknown[] = [
   {
     slug: 'diesel-successful-living-hoodie',
     nombre: 'Successful Living Hoodie',
+    tituloBuscador: 'Buzo Diesel con capota Successful Living',
     marca: 'Diesel',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -896,7 +897,7 @@ const catalogo: unknown[] = [
   {
     slug: 'adidas-adilenium-season-5-cargo-pants',
     nombre: 'Adilenium Season 5 Cargo Pants',
-    tituloBuscador: 'Pantalón cargo Adidas Originals Adilenium',
+    tituloBuscador: 'Pantalón Adidas cargo Adilenium hombre',
     marca: 'Adidas',
     categoria: 'hombre',
     tipo: 'pantalon',
@@ -932,7 +933,7 @@ const catalogo: unknown[] = [
   {
     slug: 'adidas-adicolor-spacer-oversized-hoodie',
     nombre: 'Adicolor Spacer Oversized Hoodie',
-    tituloBuscador: 'Hoodie Adidas Originals Adicolor oversize',
+    tituloBuscador: 'Buzo Adidas hombre con capota oversize',
     marca: 'Adidas',
     categoria: 'hombre',
     tipo: 'hoodie',
@@ -967,7 +968,7 @@ const catalogo: unknown[] = [
   {
     slug: 'nike-flyfree-shield-101',
     nombre: 'Flyfree Shield 101',
-    tituloBuscador: 'Gafas de sol Nike Flyfree Shield',
+    tituloBuscador: 'Gafas Nike Flyfree Shield deportivas',
     marca: 'Nike',
     // Accesorio sin genero: sale tambien en los catalogos de mujer y hombre.
     categoria: 'accesorios',
@@ -1037,7 +1038,7 @@ const catalogo: unknown[] = [
   {
     slug: 'ralph-lauren-loopback-fleece-hoodie',
     nombre: 'Loopback Fleece Hoodie',
-    tituloBuscador: 'Buzo con capucha Polo Ralph Lauren',
+    tituloBuscador: 'Buzo Polo Ralph Lauren con capota',
     marca: 'Ralph Lauren',
     categoria: 'hombre',
     tipo: 'hoodie',
