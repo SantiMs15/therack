@@ -1,0 +1,236 @@
+---
+import { getImage } from 'astro:assets'
+import Layout from '../../layouts/Layout.astro'
+import Migas from '../../components/Migas.astro'
+import RejillaProductos from '../../components/RejillaProductos.astro'
+import { marcas } from '../../data/marcas'
+import { productos } from '../../data/productos'
+import { agotados as AGOTADOS } from '../../data/agotados'
+import { deMarca, tarjetasEnOrden } from '../../lib/catalogo'
+import { fichaCategoria, fichaMigas, serializar, type Miga } from '../../lib/datos-estructurados'
+import { resolverImagen, resolverImagenMarca } from '../../lib/imagenes-productos'
+import { comprobarMarcas, preguntasMarca } from '../../lib/marcas'
+import {
+  descripcionColeccion,
+  marcasConColeccion,
+  rutaColeccion,
+  tituloColeccion,
+} from '../../lib/colecciones'
+import { VENTA } from '../../config'
+
+/**
+ * Solo las marcas con al menos una prenda en stock. Sin stock no hay nada que
+ * comprar: la pagina no se genera, pide un 404 y no entra en el sitemap. La
+ * marca se queda con su pagina de historia en /marca/<slug>/.
+ */
+export function getStaticPaths() {
+  // La misma comprobacion que la pagina de marca: una prenda de una marca
+  // fuera del archivo tiene que parar el build antes de publicarse.
+  comprobarMarcas(productos, marcas)
+  return marcasConColeccion(marcas, productos).map((marca) => ({
+    params: { slug: marca.slug },
+    props: { marca },
+  }))
+}
+
+const { marca } = Astro.props
+const { ficha } = marca
+const prendas = deMarca(productos, marca.slug)
+// Aparte y al final, sin filtros: las agotadas no se pueden pedir hoy, asi
+// que no entran ni en el conteo, ni en el ItemList, ni en las preguntas.
+const agotadas = deMarca(AGOTADOS, marca.slug)
+
+if (!Astro.site) {
+  throw new Error('Astro.site no esta definido: revisa el campo `site` en astro.config.mjs')
+}
+
+// Se cuentan tarjetas, no productos: cada color es una tarjeta en la rejilla,
+// y el numero tiene que ser el que se ve debajo.
+const tarjetas = tarjetasEnOrden(prendas)
+const cuantas = `${tarjetas.length} ${tarjetas.length === 1 ? 'prenda' : 'prendas'}`
+const datos = [cuantas, 'Original con etiquetas', ...(VENTA.envio.costo === 0 ? ['Envío gratis'] : [])]
+
+const h1 = `${marca.nombre} en Colombia`
+const descripcion = descripcionColeccion(marca, prendas)
+const canonical = new URL(rutaColeccion(marca.slug), Astro.site).href
+
+/**
+ * La tarjeta para compartir: la portada de la marca si tiene, y si no la foto
+ * con que abre la rejilla, que es lo primero que ve quien entra. Mismo recorte
+ * 1200x630 que la ficha de marca.
+ */
+const primera = tarjetas[0].variante
+const fotoPrimera =
+  primera.imagenes.find((imagen) => imagen.portada) ?? primera.imagenes[0]
+const compartir = marca.portada
+  ? { datos: resolverImagenMarca(marca.portada.archivo), alt: marca.portada.alt }
+  : {
+      datos: resolverImagen(fotoPrimera.archivo),
+      alt: fotoPrimera.alt ?? `${marca.nombre} ${tarjetas[0].producto.nombre} ${primera.color}`,
+    }
+const tarjeta = await getImage({ src: compartir.datos, width: 1200, height: 630, format: 'jpg' })
+
+const migas: Miga[] = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Archivo de marcas', ruta: '/marca/' },
+  { nombre: marca.nombre },
+]
+const migasJson = serializar(fichaMigas(migas, Astro.site))
+
+// Nombre y descripcion salen de las mismas variables que el <h1> y la meta, y
+// las URLs del mismo orden que la rejilla: lo que se declara es lo que se ve.
+const listadoJson = serializar(
+  fichaCategoria({
+    nombre: h1,
+    descripcion,
+    url: canonical,
+    urls: tarjetas.map(
+      ({ producto, variante }) =>
+        new URL(`/producto/${producto.slug}/${variante.slug}/`, Astro.site).href
+    ),
+  })
+)
+---
+<Layout
+  titulo={tituloColeccion(marca)}
+  descripcion={descripcion}
+  imagen={new URL(tarjeta.src, Astro.site).href}
+  imagenAlt={compartir.alt}
+  imagenAncho={1200}
+  imagenAlto={630}
+>
+  <script type="application/ld+json" is:inline set:html={migasJson}></script>
+  <script type="application/ld+json" is:inline set:html={listadoJson}></script>
+
+  <div class="contenedor coleccion-pagina">
+    <Migas migas={migas} />
+
+    {/* Cabecera corta y sin portada: esta pagina es para comprar, y las
+        prendas tienen que verse sin bajar. La foto grande se queda en la
+        pagina de historia. */}
+    <header class="coleccion__cabecera">
+      <h1 class="coleccion__titulo">{h1}</h1>
+      <p class="coleccion__datos">
+        {datos.map((dato, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">·</span>}
+            <span>{dato}</span>
+          </>
+        ))}
+      </p>
+    </header>
+
+    <RejillaProductos productos={prendas} ordenable generoFiltra marcaPagina={marca.nombre} />
+
+    {agotadas.length > 0 && (
+      <section class="marca__piezas">
+        <h2>Agotadas por ahora</h2>
+        <RejillaProductos productos={agotadas} marcaPagina={marca.nombre} />
+      </section>
+    )}
+
+    {/* Unas lineas de la marca y el paso a su historia: quien llega
+        buscando la marca puede querer saber por que la trajimos. */}
+    <section class="coleccion__marca">
+      {ficha && <p class="coleccion__propuesta">{ficha.propuesta}</p>}
+      <a class="coleccion__historia" href={`/marca/${marca.slug}/`}>
+        Conoce la historia de {marca.nombre}
+      </a>
+    </section>
+
+    <section class="marca__preguntas" aria-labelledby="preguntas-titulo">
+      <h2 id="preguntas-titulo">Preguntas sobre {marca.nombre}</h2>
+      {preguntasMarca(marca, prendas, 'arriba').map(({ pregunta, respuesta }) => (
+        <div class="marca__pregunta">
+          <h3>{pregunta}</h3>
+          <p>{respuesta}</p>
+        </div>
+      ))}
+      <p class="marca__preguntas-mas">
+        Más detalles en <a href="/tienda/">envíos y pagos</a> y en la{' '}
+        <a href="/devoluciones/">política de devoluciones</a>.
+      </p>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* El mismo aire que el catalogo, para que la barra de filtros arranque
+     casi a la misma altura y la rejilla quede en la primera pantalla. */
+  .coleccion-pagina { padding-block: var(--espacio-2) var(--espacio-4); }
+
+  /* --- Cabecera --- */
+  .coleccion__cabecera { margin-block: var(--espacio-1) var(--espacio-2); }
+  .coleccion__titulo {
+    margin: 0;
+    font-family: var(--fuente-titular);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  /* Como los datos de la ficha de marca: pequenos y en la sans, se leen de
+     pasada. */
+  .coleccion__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5ch;
+    margin-block: var(--espacio-1) 0;
+    color: var(--texto-suave);
+    font-family: var(--fuente-marca);
+    font-size: 0.8125rem;
+  }
+
+  /* --- Agotadas --- */
+  .marca__piezas { margin-block-start: var(--espacio-4); }
+  .marca__piezas h2 {
+    margin-block-end: var(--espacio-2);
+    padding-block-end: var(--espacio-2);
+    border-block-end: 1px solid var(--linea);
+  }
+
+  /* --- Marca --- */
+  .coleccion__marca {
+    max-width: 62ch;
+    margin-block-start: var(--espacio-4);
+    padding-block-start: var(--espacio-2);
+    border-block-start: 1px solid var(--linea);
+  }
+  .coleccion__propuesta {
+    max-width: 34ch;
+    margin: 0 0 var(--espacio-2);
+    font-family: var(--fuente-titular);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .coleccion__historia {
+    color: inherit;
+    font-family: var(--fuente-marca);
+  }
+
+  /* --- Preguntas --- */
+  /* Las mismas reglas que en la pagina de marca: los estilos de Astro son
+     por componente y no se heredan de alli. */
+  .marca__preguntas {
+    max-width: 62ch;
+    margin-block-start: var(--espacio-4);
+    font-family: var(--fuente-marca);
+  }
+  .marca__preguntas h2 {
+    margin-block-end: var(--espacio-2);
+    padding-block-end: var(--espacio-2);
+    border-block-end: 1px solid var(--linea);
+  }
+  .marca__pregunta + .marca__pregunta { margin-block-start: var(--espacio-2); }
+  .marca__pregunta h3 {
+    margin: 0 0 0.25em;
+    font-family: var(--fuente-titular);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.25;
+  }
+  .marca__pregunta p { margin: 0; }
+  .marca__preguntas-mas {
+    margin-block-start: var(--espacio-3);
+    color: var(--texto-suave);
+  }
+  .marca__preguntas-mas a { color: inherit; }
+</style>
