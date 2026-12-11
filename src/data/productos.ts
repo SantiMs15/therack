@@ -30,7 +30,7 @@ const catalogo: unknown[] = [
     marca: 'Lacoste',
     categoria: 'hombre',
     tipo: 'buzo',
-    precio: 320000,
+    precio: 444000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Lacoste Classic Printed Crew Neck original en algodón, corte clásico y estampado Classic Logo al frente.\n\n' +
@@ -64,7 +64,7 @@ const catalogo: unknown[] = [
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'buzo',
-    precio: 345000,
+    precio: 451000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Tommy Hilfiger de algodón, cuello alto acanalado con cremallera hasta el pecho y bandera bordada en el costado.\n\n' +
@@ -95,7 +95,9 @@ const catalogo: unknown[] = [
         color: 'Borgoña',
         slug: 'borgona',
         mpn: '78J9329-VLP',
-        // Mismo precio que el beige: lo hereda de la prenda.
+        // Su propio precio: la hoja lo calcula con su costo, unos centavos
+        // de dolar por encima del beige.
+        precio: 452000,
         tallas: ['M'],
         imagenes: [
           {
@@ -120,7 +122,7 @@ const catalogo: unknown[] = [
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'buzo',
-    precio: 435000,
+    precio: 533000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Tommy Hilfiger de punto texturizado en algodón, cuello alto con cremallera hasta el pecho y bandera bordada en el costado.\n\n' +
@@ -155,7 +157,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tipo: 'chaqueta',
     // En Sale: el precio de la hoja es el rebajado.
-    precio: 435000,
+    precio: 543000,
     precioAnterior: 680000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
@@ -196,7 +198,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'hoodie',
-    precio: 458000,
+    precio: 583000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Hoodie Essentials de Fear of God en tejido fleece de algodón, corte oversize, capucha forrada y el logo Essentials Fear of God en el pecho y en la espalda.\n\n' +
@@ -234,7 +236,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'camiseta',
-    precio: 382000,
+    precio: 438000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Camiseta Aimé Leon Dore en algodón color crudo, cuello redondo acanalado y corte recto. Lleva el escudo Unisphere de Queens estampado en verde: pequeño sobre el pecho y en grande en la espalda, con la firma Aimé Leon Dore y la leyenda Queens, New York · The World’s Borough.\n\n' +
@@ -385,7 +387,7 @@ const catalogo: unknown[] = [
     marca: 'Tommy Hilfiger',
     categoria: 'hombre',
     tipo: 'buzo',
-    precio: 365000,
+    precio: 480000,
     tallas: [...TALLAS_HOMBRE],
     descripcion:
       'Buzo Tommy Hilfiger de punto trenzado en algodón, cuello alto con cremallera hasta el pecho, cinta tricolor en el cuello y bandera bordada en el costado.\n\n' +
