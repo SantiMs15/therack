@@ -274,7 +274,7 @@ const catalogo: unknown[] = [
     categoria: 'hombre',
     tambienEn: ['mujer'],
     tipo: 'camiseta',
-    precio: 217000,
+    precio: 257000,
     tallas: [
       { talla: 'M', gtin: '840415539661' },
       { talla: 'L', gtin: '840415539654' },
