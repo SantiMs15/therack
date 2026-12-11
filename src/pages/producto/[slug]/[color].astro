@@ -27,6 +27,7 @@ import {
 import { deMarca } from '../../../lib/catalogo'
 import { slugMarca } from '../../../lib/filtros'
 import { marcaBusquedaDe } from '../../../lib/marcas'
+import { marcasConColeccion, rutaColeccion } from '../../../lib/colecciones'
 import { marcas } from '../../../data/marcas'
 import { resolverImagen } from '../../../lib/imagenes-productos'
 import { parrafos, resumir } from '../../../lib/formato'
@@ -208,11 +209,14 @@ const fichaJson = serializar(
  */
 const tarjeta = new URL(`/tarjeta/${producto.slug}/${variante.slug}.jpg`, Astro.site).href
 
-// Las marcas de la prenda, cada una con su pagina.
-const marcasConPagina = marcasDeProducto(producto).map((nombre) => ({
-  nombre,
-  ruta: `/marca/${slugMarca(nombre)}/`,
-}))
+// Las marcas de la prenda, cada una con su pagina: la coleccion si tiene
+// prendas en stock (es donde se compra, y da el "mas de esta marca"), la
+// ficha de historia si no. Migas y enlace visible salen de esta misma lista.
+const conColeccion = new Set(marcasConColeccion(marcas, productos).map((m) => m.slug))
+const marcasConPagina = marcasDeProducto(producto).map((nombre) => {
+  const slug = slugMarca(nombre)
+  return { nombre, ruta: conColeccion.has(slug) ? rutaColeccion(slug) : `/marca/${slug}/` }
+})
 
 /**
  * El camino hasta esta ficha.

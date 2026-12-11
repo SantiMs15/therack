@@ -8,6 +8,7 @@ import { marcas } from '../../data/marcas'
 import { productos } from '../../data/productos'
 import { agotados as AGOTADOS } from '../../data/agotados'
 import { deMarca, enumerar, tarjetasEnOrden } from '../../lib/catalogo'
+import { marcasConColeccion, rutaColeccion } from '../../lib/colecciones'
 import { fichaMarca, fichaMigas, serializar, type Miga } from '../../lib/datos-estructurados'
 import { resolverImagen, resolverImagenMarca, urlLogo } from '../../lib/imagenes-productos'
 import {
@@ -39,6 +40,12 @@ const prendas = deMarca(productos, marca.slug)
 // Las que pueden volver: al final, aparte, y fuera del ItemList y de las
 // preguntas, que hablan de lo que se puede pedir hoy.
 const agotadas = deMarca(AGOTADOS, marca.slug)
+
+// Con coleccion, la ficha lleva a ella. El conteo es de tarjetas (colores),
+// el mismo que dice la pagina de la coleccion, para que no se contradigan.
+const tieneColeccion = marcasConColeccion(marcas, productos).some((m) => m.slug === marca.slug)
+const nTarjetas = tarjetasEnOrden(prendas).length
+const textoColeccion = `Ver la colección (${nTarjetas} ${nTarjetas === 1 ? 'prenda' : 'prendas'})`
 
 if (!Astro.site) {
   throw new Error('Astro.site no esta definido: revisa el campo `site` en astro.config.mjs')
@@ -154,6 +161,9 @@ const fichaJson = ficha
                 <span>{enumerar(ficha.fundadores)}</span>
               </p>
               <p class="marca__propuesta">{ficha.propuesta}</p>
+              {tieneColeccion && (
+                <a class="marca__coleccion" href={rutaColeccion(marca.slug)}>{textoColeccion}</a>
+              )}
             </>
           ) : (
             <p class="marca__pendiente">La ficha de {marca.nombre} todavía se está escribiendo.</p>
@@ -300,6 +310,17 @@ const fichaJson = ficha
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
     line-height: 1.15;
   }
+  .marca__coleccion {
+    display: inline-block;
+    margin-block-start: var(--espacio-2);
+    padding: 0.75em 1.5em;
+    background: var(--texto);
+    color: var(--fondo);
+    font-family: var(--fuente-marca);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .marca__coleccion:hover { opacity: 0.85; }
   .marca__texto {
     max-width: 62ch;
     margin-block: var(--espacio-3);

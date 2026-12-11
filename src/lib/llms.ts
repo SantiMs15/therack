@@ -21,6 +21,7 @@ import {
 } from '../data/schema'
 import { deMarca, enumerar, prendasDeCategoria, tiposDe } from './catalogo'
 import { formatearPrecio, parrafos, resumir } from './formato'
+import { rutaColeccion } from './colecciones'
 import { marcaBusquedaDe, nombreBusqueda } from './marcas'
 
 interface Entrada {
@@ -123,9 +124,11 @@ export function llmsTxt({ productos, marcas, sitio }: Entrada): string {
     '',
     ...conPrendas.map((marca) => {
       const tipos = tiposDe(deMarca(enVenta, marca.slug)).map((t) => t.etiqueta.toLowerCase())
+      // A la coleccion, no a la historia: es la pagina donde se compra, y
+      // estas marcas tienen prendas. El archivo de abajo si va a /marca/.
       return enlace(
         nombreBusqueda(marca),
-        url(`/marca/${marca.slug}/`),
+        url(rutaColeccion(marca.slug)),
         [marca.ficha?.propuesta, `Disponible hoy: ${enumerar(tipos)}.`].filter(Boolean).join(' ')
       )
     }),

@@ -57,7 +57,8 @@ describe('llmsTxt', () => {
   it('separa las marcas con prendas de las que hoy no tienen', () => {
     const [con, sin] = texto.split('## Archivo de marcas, sin prendas disponibles hoy')
     expect(con).toContain('## Marcas con prendas disponibles')
-    expect(con).toContain('/marca/essentials/): Los básicos de Fear of God. Disponible hoy: hoodies.')
+    expect(con).toContain('/coleccion/essentials/): Los básicos de Fear of God. Disponible hoy: hoodies.')
+    expect(con).not.toContain('/marca/essentials/')
     expect(con).not.toContain('/marca/lacoste/')
     expect(sin).toContain('/marca/lacoste/')
     expect(texto).not.toContain('/marca/salomon/')
@@ -79,7 +80,7 @@ describe('llmsTxt', () => {
   })
 
   it('enlaza solo las marcas con pagina indexable', () => {
-    expect(texto).toContain(`- [Fear of God Essentials](${SITIO}/marca/essentials/): Los básicos de Fear of God.`)
+    expect(texto).toContain(`- [Fear of God Essentials](${SITIO}/coleccion/essentials/): Los básicos de Fear of God.`)
     expect(texto).toContain(`- [Lacoste](${SITIO}/marca/lacoste/)`)
     expect(texto).not.toContain('/marca/salomon/')
   })
