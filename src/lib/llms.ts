@@ -75,7 +75,7 @@ export function llmsTxt({ productos, marcas, sitio }: Entrada): string {
     `# ${CONFIG.nombre}`,
     '',
     `> Tienda online de ropa de marca original en Colombia, con base en ${CONFIG.ciudad}. ` +
-      'Trae ropa de marcas extranjeras: nueva, con etiquetas y comprada en tiendas oficiales. ' +
+      'Trae ropa de marcas extranjeras: original, nueva y con etiquetas. ' +
       envio,
     '',
     '## Cómo se compra',

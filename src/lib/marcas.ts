@@ -193,7 +193,7 @@ export function preguntasMarca(marca: Marca, prendas: readonly Producto[]): Preg
       pregunta: `¿Dónde comprar ${nombre} original en Colombia?`,
       respuesta:
         `En ${CONFIG.nombre}, online y con envío a todo el país. ` +
-        `Las prendas de ${marca.nombre} llegan nuevas, con etiquetas y compradas en tiendas oficiales.`,
+        `Las prendas de ${marca.nombre} son originales y llegan nuevas y con etiquetas.`,
     },
     {
       pregunta: `¿Hay ${nombre} disponible ahora?`,

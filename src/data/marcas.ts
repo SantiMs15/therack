@@ -194,7 +194,7 @@ const archivo: unknown[] = [
       fundadores: ['Conra Martínez', 'Gabriel Morón'],
       propuesta:
         'Streetwear de Elche fabricado entre España y Portugal. Cortes amplios y sin género.',
-      lema: 'streetwear español sin género',
+      lema: 'streetwear español',
       descripcionBuscador:
         'Compra Eme Studios original en Colombia. Streetwear español de cortes amplios. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
