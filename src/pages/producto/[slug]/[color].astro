@@ -4,6 +4,7 @@ import Layout from '../../../layouts/Layout.astro'
 import BotonWhatsApp from '../../../components/BotonWhatsApp.astro'
 import Migas from '../../../components/Migas.astro'
 import Precio from '../../../components/Precio.astro'
+import RejillaProductos from '../../../components/RejillaProductos.astro'
 import { productos } from '../../../data/productos'
 import { agotados } from '../../../data/agotados'
 import {
@@ -23,6 +24,7 @@ import {
   serializar,
   type Miga,
 } from '../../../lib/datos-estructurados'
+import { deMarca } from '../../../lib/catalogo'
 import { slugMarca } from '../../../lib/filtros'
 import { marcaBusquedaDe } from '../../../lib/marcas'
 import { marcas } from '../../../data/marcas'
@@ -233,6 +235,11 @@ const migas: Miga[] = [
   { nombre: producto.nombre },
 ]
 const migasJson = serializar(fichaMigas(migas, Astro.site))
+// En una agotada, lo que si se puede pedir de la misma marca: quien llega desde
+// el buscador no se queda sin salida.
+const disponiblesMarca = variante.disponible
+  ? []
+  : [...new Set(marcasConPagina.flatMap((m) => deMarca(productos, slugMarca(m.nombre))))]
 const enRebaja = precioAnteriorDe(producto, variante) !== undefined
 ---
 <Layout
@@ -381,7 +388,16 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
           )}
         </>
       ) : (
-        <p class="agotado-aviso">Agotado</p>
+        <>
+          <p class="agotado-aviso">Agotado</p>
+          <p class="secundario">
+            {disponiblesMarca.length > 0 ? (
+              <a href="#disponibles">Ver lo disponible de {marca}</a>
+            ) : (
+              <a href={`/catalogo/${producto.categoria}/`}>Ver prendas disponibles</a>
+            )}
+          </p>
+        </>
       )}
 
       {masDescripcion.length > 0 && (
@@ -392,6 +408,13 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
       </div>
     </div>
   </div>
+
+  {disponiblesMarca.length > 0 && (
+    <section id="disponibles" class="contenedor disponibles">
+      <h2>Disponible de {marca}</h2>
+      <RejillaProductos productos={disponiblesMarca} />
+    </section>
+  )}
 
   {/* <dialog> nativo: aporta modal, foco atrapado, inerte el resto de la
       pagina y cierre con Escape sin escribir nada de eso a mano. */}
@@ -857,6 +880,7 @@ const enRebaja = precioAnteriorDe(producto, variante) !== undefined
   .secundario { font-size: 0.875rem; color: var(--texto-suave); margin-top: var(--espacio-2); }
   .secundario a { text-decoration: underline; }
   .venta-final { color: var(--burdeos); }
+  .disponibles { padding-block: var(--espacio-3) var(--espacio-4); }
   .agotado-aviso {
     margin-top: var(--espacio-3);
     font-size: 0.8125rem;

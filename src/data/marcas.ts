@@ -52,6 +52,8 @@ const archivo: unknown[] = [
       propuesta:
         'El Nueva York de los noventa hecho ropa de todos los días: camisetas, buzos y gorras de Aimé Leon Dore.',
       lema: 'Nueva York hecho ropa',
+      descripcionBuscador:
+        'Compra Aimé Leon Dore original en Colombia: camisetas de la marca de Nueva York. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Teddy Santis creció en Queens y montó la marca sin venir de la moda: abrió una tienda en el Lower East Side y se puso a vestir a la gente que ya conocía. Esa es toda la historia, y se nota en la ropa.',
         'Con los años llegaron las colaboraciones que la volvieron conocida fuera de Nueva York: los New Balance 550 que rescató del archivo y los Porsche 911 restaurados con sus colores. Aimé Leon Dore y Porsche, un carro y una marca de ropa, contando la misma idea de lujo tranquilo.',
@@ -190,7 +192,9 @@ const archivo: unknown[] = [
       fundadores: ['Conra Martínez', 'Gabriel Morón'],
       propuesta:
         'Streetwear de Elche fabricado entre España y Portugal. Cortes sin género y drops que se agotan.',
-      lema: 'streetwear de Elche',
+      lema: 'streetwear español sin género',
+      descripcionBuscador:
+        'Compra Eme Studios original en Colombia. Streetwear español de cortes amplios y drops que se agotan. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Conra Martínez y Gabriel Morón la montaron en Elche en 2017. No tenían tienda ni distribuidor: vendían por redes y sacaban algo nuevo cada dos semanas. La primera tienda física, en Madrid, llegó siete años después. Su lema, Always Grateful, va para la gente que les compró desde el principio.',
         'Se puede decir que abrió una tendencia, y hoy muchas marcas se miran en ella. La trajimos porque toma cortes que ya estaban encasillados para cierto público y los rejuvenece.',
@@ -208,7 +212,9 @@ const archivo: unknown[] = [
       fundadores: ['Jerry Lorenzo'],
       propuesta:
         'La línea de básicos de Fear of God: hoodies Essentials, camisetas y ropa oversize con el logo en el pecho.',
-      lema: 'hoodies oversize',
+      lema: 'hoodies minimalistas',
+      descripcionBuscador:
+        'Compra Fear of God Essentials original en Colombia. Hoodies oversize de tela pesada. Envío gratis a todo el país. Pide por WhatsApp.',
       texto: [
         'Essentials es la línea de básicos de Fear of God, la marca que Jerry Lorenzo fundó en Los Ángeles en 2013. Lorenzo no venía de la moda: trabajó en el béisbol y en la promoción de eventos antes de sacar su primera colección.',
         'Fear of God se hizo un nombre con prendas amplias, colores tierra y precios de lujo, y más tarde con su línea deportiva junto a Adidas. En 2018 sacó Essentials para llevar esa misma silueta a la ropa de todos los días: hoodies, camisetas y pantalones de sudadera con el logo en el pecho, a un precio más alcanzable.',

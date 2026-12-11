@@ -54,6 +54,9 @@
   RewriteRule ^producto/twitch-studded-crewneck-t-shirt(/.*)?$ /producto/pleasures-twitch-studded-crewneck-t-shirt$1 [R=301,L]
   RewriteRule ^producto/pinstripe-night-sky-knit-sweater(/.*)?$ /producto/eme-studios-pinstripe-night-sky-knit-sweater$1 [R=301,L]
 
+  # Prenda de muestra de agosto, que nunca se vendio: Google la tenia y daba 404.
+  RewriteRule ^producto/blazer-lino-negro(/.*)?$ /catalogo/hombre/ [R=301,L]
+
   # Las prendas que salen de la hoja de inventario NO se redirigen: siguen
   # publicadas como agotadas (src/data/agotados.ts), para que Merchant las
   # vea sin stock y la URL no pierda lo ganado. Solo una prenda que no vaya a

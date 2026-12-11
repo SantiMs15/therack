@@ -55,6 +55,8 @@ export function descripcionMarca(marca: Marca, prendas: readonly Producto[]): st
     return `${marca.nombre} en el archivo de marcas de ${CONFIG.nombre}.`
   }
 
+  if (marca.ficha?.descripcionBuscador && prendas.length > 0) return marca.ficha.descripcionBuscador
+
   const nombre = marca.ficha?.nombreBusqueda ?? marca.nombre
   const inicio = [`${nombre} en Colombia.`, marca.ficha?.propuesta].filter(Boolean).join(' ')
   const tiposTexto = tipos.length ? ` ${capitalizar(enumerar(tipos))}.` : ''
