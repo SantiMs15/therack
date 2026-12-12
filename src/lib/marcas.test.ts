@@ -127,6 +127,19 @@ describe('preguntasMarca segun donde van las prendas', () => {
   })
 })
 
+describe('preguntasMarca con prendas sin colores disponibles', () => {
+  it('si ningun color se puede pedir, responde que ahora no hay y no enlaza', () => {
+    const nude = marca('nude-project')
+    const agotadas = deMarca(productos, nude.slug).map((p) => ({
+      ...p,
+      variantes: p.variantes.map((v) => ({ ...v, disponible: false })),
+    }))
+    const [, hay] = preguntasMarca(nude, agotadas, 'abajo', { ruta: rutaColeccion(nude.slug) })
+    expect(hay!.respuesta).toMatch(/Ahora mismo no hay/)
+    expect(hay!.enlace).toBeUndefined()
+  })
+})
+
 describe('preguntasMarca con coleccion', () => {
   const nude = marca('nude-project')
   const prendas = deMarca(productos, nude.slug)

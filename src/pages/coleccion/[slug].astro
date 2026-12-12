@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets'
 import Layout from '../../layouts/Layout.astro'
 import Migas from '../../components/Migas.astro'
+import PreguntasMarca from '../../components/PreguntasMarca.astro'
 import RejillaProductos from '../../components/RejillaProductos.astro'
 import { marcas } from '../../data/marcas'
 import { productos } from '../../data/productos'
@@ -9,7 +10,7 @@ import { agotados as AGOTADOS } from '../../data/agotados'
 import { deMarca, tarjetasEnOrden } from '../../lib/catalogo'
 import { fichaCategoria, fichaMigas, serializar, type Miga } from '../../lib/datos-estructurados'
 import { resolverImagen, resolverImagenMarca } from '../../lib/imagenes-productos'
-import { comprobarMarcas, preguntasMarca } from '../../lib/marcas'
+import { comprobarMarcas } from '../../lib/marcas'
 import {
   descripcionColeccion,
   marcasConColeccion,
@@ -145,19 +146,7 @@ const listadoJson = serializar(
       </section>
     )}
 
-    <section class="marca__preguntas" aria-labelledby="preguntas-titulo">
-      <h2 id="preguntas-titulo">Preguntas sobre {marca.nombre}</h2>
-      {preguntasMarca(marca, prendas, 'arriba').map(({ pregunta, respuesta }) => (
-        <div class="marca__pregunta">
-          <h3>{pregunta}</h3>
-          <p>{respuesta}</p>
-        </div>
-      ))}
-      <p class="marca__preguntas-mas">
-        Más detalles en <a href="/tienda/">envíos y pagos</a> y en la{' '}
-        <a href="/devoluciones/">política de devoluciones</a>.
-      </p>
-    </section>
+    <PreguntasMarca marca={marca} prendas={prendas} rejilla="arriba" />
   </div>
 </Layout>
 
@@ -213,31 +202,4 @@ const listadoJson = serializar(
     color: inherit;
     font-family: var(--fuente-marca);
   }
-
-  /* --- Preguntas --- */
-  /* Las mismas reglas que en la pagina de marca: los estilos de Astro son
-     por componente y no se heredan de alli. */
-  .marca__preguntas {
-    max-width: 62ch;
-    margin-block-start: var(--espacio-4);
-    font-family: var(--fuente-marca);
-  }
-  .marca__preguntas h2 {
-    margin-block-end: var(--espacio-2);
-    padding-block-end: var(--espacio-2);
-    border-block-end: 1px solid var(--linea);
-  }
-  .marca__pregunta + .marca__pregunta { margin-block-start: var(--espacio-2); }
-  .marca__pregunta h3 {
-    margin: 0 0 0.25em;
-    font-family: var(--fuente-titular);
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-    line-height: 1.25;
-  }
-  .marca__pregunta p { margin: 0; }
-  .marca__preguntas-mas {
-    margin-block-start: var(--espacio-3);
-    color: var(--texto-suave);
-  }
-  .marca__preguntas-mas a { color: inherit; }
 </style>

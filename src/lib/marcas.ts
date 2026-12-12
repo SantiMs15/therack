@@ -8,7 +8,7 @@
 import type { ImageMetadata } from 'astro'
 import { marcasDeProducto, type FichaMarca, type Marca, type Producto } from '../data/schema'
 import { CONFIG, VENTA } from '../config'
-import { capitalizar, enumerar, tarjetasEnOrden, tiposDe } from './catalogo'
+import { capitalizar, enumerar, seVende, tarjetasEnOrden, tiposDe } from './catalogo'
 import { slugMarca } from './filtros'
 import { resumir } from './formato'
 
@@ -202,6 +202,10 @@ export interface PreguntaMarca {
  *
  * El conteo es de tarjetas (colores), el mismo que la cabecera de la
  * coleccion: en la misma pagina no pueden salir dos numeros.
+ *
+ * Si hay o no se decide con lo que se puede pedir (seVende, la misma regla
+ * que decide si una marca tiene coleccion): una marca cuyas prendas tienen
+ * todos los colores agotados responde que ahora no hay.
  */
 export function preguntasMarca(
   marca: Marca,
@@ -210,6 +214,7 @@ export function preguntasMarca(
   coleccion?: { ruta: string }
 ): PreguntaMarca[] {
   const nombre = nombreBusqueda(marca)
+  const hayEnVenta = prendas.some(seVende)
   const cuantas = textoPrendas(tarjetasEnOrden(prendas).length)
   const enlace = coleccion
     ? { texto: `Ver la colección de ${nombre}`, ruta: coleccion.ruta }
@@ -223,12 +228,12 @@ export function preguntasMarca(
 
   const hay: PreguntaMarca = {
     pregunta: `¿Hay ${nombre} disponible ahora?`,
-    respuesta: prendas.length
+    respuesta: hayEnVenta
       ? `Sí: ${cuantas} de ${enumerar(tipos)}${coleccion ? '' : ', aquí abajo'}. ` +
         'Cada ficha dice los colores y las tallas que quedan.'
       : `Ahora mismo no hay piezas de ${marca.nombre} en la tienda. ` +
         `En Instagram (@${CONFIG.instagram}) anunciamos lo que va llegando.`,
-    enlace: prendas.length ? enlace : undefined,
+    enlace: hayEnVenta ? enlace : undefined,
   }
 
   return [

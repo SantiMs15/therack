@@ -1,0 +1,73 @@
+---
+/**
+ * Las preguntas de compra de una marca: donde comprarla, si hay, cuanto tarda
+ * el envio, como se paga y si se puede devolver. Las respuestas las arma
+ * `preguntasMarca` (lib/marcas.ts) desde la config y el catalogo.
+ *
+ * Sale en dos paginas: la ficha de marca (rejilla abajo, y con `coleccion`
+ * las respuestas de compra enlazan a ella) y la coleccion (rejilla arriba,
+ * sin enlaces, para no enlazarse a si misma). Un solo componente para que el
+ * marcado y los estilos no se separen entre las dos.
+ */
+import type { Marca, Producto } from '../data/schema'
+import { preguntasMarca } from '../lib/marcas'
+
+interface Props {
+  marca: Marca
+  prendas: readonly Producto[]
+  rejilla: 'arriba' | 'abajo'
+  coleccion?: { ruta: string }
+}
+
+const { marca, prendas, rejilla, coleccion } = Astro.props
+const preguntas = preguntasMarca(marca, prendas, rejilla, coleccion)
+---
+
+<section class="preguntas" aria-labelledby="preguntas-titulo">
+  <h2 id="preguntas-titulo">Preguntas sobre {marca.nombre}</h2>
+  {preguntas.map(({ pregunta, respuesta, enlace }) => (
+    <div class="pregunta">
+      <h3>{pregunta}</h3>
+      <p>
+        {respuesta}
+        {enlace && (
+          <>
+            {' '}
+            <a href={enlace.ruta}>{enlace.texto}</a>.
+          </>
+        )}
+      </p>
+    </div>
+  ))}
+  <p class="preguntas__mas">
+    Más detalles en <a href="/tienda/">envíos y pagos</a> y en la{' '}
+    <a href="/devoluciones/">política de devoluciones</a>.
+  </p>
+</section>
+
+<style>
+  .preguntas {
+    max-width: 62ch;
+    margin-block-start: var(--espacio-4);
+    font-family: var(--fuente-marca);
+  }
+  .preguntas h2 {
+    margin-block-end: var(--espacio-2);
+    padding-block-end: var(--espacio-2);
+    border-block-end: 1px solid var(--linea);
+  }
+  .pregunta + .pregunta { margin-block-start: var(--espacio-2); }
+  .pregunta h3 {
+    margin: 0 0 0.25em;
+    font-family: var(--fuente-titular);
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.25;
+  }
+  .pregunta p { margin: 0; }
+  .pregunta a { color: inherit; }
+  .preguntas__mas {
+    margin-block-start: var(--espacio-3);
+    color: var(--texto-suave);
+  }
+  .preguntas__mas a { color: inherit; }
+</style>
