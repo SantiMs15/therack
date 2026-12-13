@@ -183,6 +183,13 @@ describe('feedGoogle', () => {
     expect(xml).toContain('<g:price>0.00 COP</g:price>')
     expect(xml).toContain('<g:country>CO</g:country>')
   })
+
+  it('reparte el plazo en preparacion y transporte, que suman 10 a 15 dias', () => {
+    expect(xml).toContain('<g:min_handling_time>0</g:min_handling_time>')
+    expect(xml).toContain('<g:max_handling_time>1</g:max_handling_time>')
+    expect(xml).toContain('<g:min_transit_time>10</g:min_transit_time>')
+    expect(xml).toContain('<g:max_transit_time>14</g:max_transit_time>')
+  })
 })
 
 describe('escaparXml', () => {

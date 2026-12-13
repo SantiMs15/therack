@@ -19,7 +19,7 @@ import {
   type Producto,
   type Variante,
 } from '../data/schema'
-import { CONFIG, INSTAGRAM_URL, VENTA } from '../config'
+import { CONFIG, INSTAGRAM_URL, TRANSPORTE, VENTA } from '../config'
 
 export interface DatosFicha {
   producto: Producto
@@ -128,15 +128,20 @@ function productoVariante({ producto, variante, url, imagenes }: DatosFicha) {
           '@type': 'DefinedRegion',
           addressCountry: VENTA.pais,
         },
-        // Todo el plazo va en transitTime y no repartido con handlingTime:
-        // Google suma los dos para dar el total, y de los 10-15 dias solo se
-        // sabe el total, no cuanto es preparar y cuanto es transporte.
+        // Google suma handlingTime + transitTime para dar el total, asi que
+        // el transporte es lo que queda tras la preparacion (ver TRANSPORTE).
         deliveryTime: {
           '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: VENTA.preparacion.minimo,
+            maxValue: VENTA.preparacion.maximo,
+            unitCode: 'DAY',
+          },
           transitTime: {
             '@type': 'QuantitativeValue',
-            minValue: VENTA.entrega.minimo,
-            maxValue: VENTA.entrega.maximo,
+            minValue: TRANSPORTE.minimo,
+            maxValue: TRANSPORTE.maximo,
             unitCode: 'DAY',
           },
         },

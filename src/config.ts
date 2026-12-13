@@ -47,6 +47,12 @@ export const VENTA = {
   /** Dias que tarda en llegar, de minimo a maximo. */
   entrega: { minimo: 10, maximo: 15 },
   /**
+   * Parte del plazo de entrega que es preparar el pedido antes de despacharlo.
+   * Google pide handlingTime y suma preparacion + transporte, asi que el
+   * transporte es lo que queda: el total sigue siendo `entrega`.
+   */
+  preparacion: { minimo: 0, maximo: 1 },
+  /**
    * Devolucion con reembolso del dinero, en dias calendario desde que llega
    * la prenda. No aplica a lo rebajado: ahi la venta es final.
    */
@@ -66,6 +72,15 @@ export const VENTA = {
     texto: 'Transferencia bancaria',
     schema: 'http://purl.org/goodrelations/v1#ByBankTransferInAdvance',
   },
+} as const
+
+/**
+ * Dias de transporte: el plazo total menos la preparacion, extremo con
+ * extremo, para que preparacion + transporte den justo `VENTA.entrega`.
+ */
+export const TRANSPORTE = {
+  minimo: VENTA.entrega.minimo - VENTA.preparacion.minimo,
+  maximo: VENTA.entrega.maximo - VENTA.preparacion.maximo,
 } as const
 
 /**

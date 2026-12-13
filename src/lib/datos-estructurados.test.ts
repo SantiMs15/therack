@@ -163,11 +163,15 @@ describe('fichaProducto', () => {
       expect(d.refundType).toBe('https://schema.org/FullRefund')
     })
 
-    it('declara el plazo de entrega completo en transitTime', () => {
-      const t = o().shippingDetails.deliveryTime.transitTime
-      expect(t.minValue).toBe(VENTA.entrega.minimo)
-      expect(t.maxValue).toBe(VENTA.entrega.maximo)
+    it('reparte el plazo en handlingTime y transitTime sin cambiar el total', () => {
+      const { handlingTime: h, transitTime: t } = o().shippingDetails.deliveryTime
+      expect(h.unitCode).toBe('DAY')
       expect(t.unitCode).toBe('DAY')
+      expect(h.minValue).toBe(VENTA.preparacion.minimo)
+      expect(h.maxValue).toBe(VENTA.preparacion.maximo)
+      expect(h.minValue + t.minValue).toBe(VENTA.entrega.minimo)
+      expect(h.maxValue + t.maxValue).toBe(VENTA.entrega.maximo)
+      expect(h.minValue).toBeLessThanOrEqual(h.maxValue)
       expect(t.minValue).toBeLessThanOrEqual(t.maxValue)
     })
 

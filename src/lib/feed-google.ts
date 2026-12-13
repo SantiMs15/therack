@@ -23,7 +23,7 @@ import {
   type Producto,
   type Variante,
 } from '../data/schema'
-import { CONFIG, VENTA } from '../config'
+import { CONFIG, TRANSPORTE, VENTA } from '../config'
 
 export interface OpcionesFeed {
   productos: readonly Producto[]
@@ -158,8 +158,10 @@ function envioXml(): string {
     '      <g:shipping>',
     `        <g:country>${VENTA.pais}</g:country>`,
     `        <g:price>${precio(VENTA.envio.costo)}</g:price>`,
-    `        <g:min_transit_time>${VENTA.entrega.minimo}</g:min_transit_time>`,
-    `        <g:max_transit_time>${VENTA.entrega.maximo}</g:max_transit_time>`,
+    `        <g:min_handling_time>${VENTA.preparacion.minimo}</g:min_handling_time>`,
+    `        <g:max_handling_time>${VENTA.preparacion.maximo}</g:max_handling_time>`,
+    `        <g:min_transit_time>${TRANSPORTE.minimo}</g:min_transit_time>`,
+    `        <g:max_transit_time>${TRANSPORTE.maximo}</g:max_transit_time>`,
     '      </g:shipping>',
   ].join('\n')
 }
