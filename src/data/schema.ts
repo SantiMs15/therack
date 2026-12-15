@@ -433,6 +433,11 @@ export const MarcaSchema = z.strictObject({
   portada: ImagenMarcaSchema.extend({
     /** Ruta en public/. La foto queda de poster y para quien pide menos movimiento. */
     video: z.string().startsWith('/').optional(),
+    /**
+     * Que altura de la foto se ve cuando la portada la recorta: '0%' es el
+     * borde de arriba, '100%' el de abajo. Sin ella, el centro.
+     */
+    encuadre: z.string().regex(/^\d{1,3}%$/, "encuadre: un porcentaje, como '30%'").optional(),
   }).optional(),
   /** SVG en blanco en src/assets/marcas/: sustituye al nombre sobre la portada. */
   logo: z.string().min(1).optional(),

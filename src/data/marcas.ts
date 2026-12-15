@@ -354,6 +354,12 @@ const archivo: unknown[] = [
 
   {
     nombre: 'Nude Project',
+    portada: {
+      archivo: 'nude-project-portada.webp',
+      alt: 'Oso de peluche con gorra de Nude Project, gafas de sol y traje café, sentado en un sofá claro delante de bolsas de la marca',
+      // Por encima del centro: que se vea la cara y el nombre caiga debajo.
+      encuadre: '28%',
+    },
     ficha: {
       pais: 'España',
       ciudad: 'Barcelona',

@@ -146,6 +146,7 @@ const fichaJson = ficha
       class="marca__foto"
       src={portada.datos}
       alt={portada.alt}
+      style={marca.portada?.encuadre && `object-position: 50% ${marca.portada.encuadre}`}
       widths={[640, 960, 1280, 1600, 1800]}
       sizes="100vw"
       loading="eager"
